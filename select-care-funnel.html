@@ -238,7 +238,7 @@
     <p class="fx-tag">Case study: the Select Care campaign</p>
     <h1>From Instagram comment to enrolled member</h1>
     <p class="fx-lede">I designed and built this funnel for Unified, the gym I own in Guam. A comment on a post starts a ManyChat conversation. The conversation sends people to an enrollment page on our site, and every submission lands with the team. Tap through the six steps to see what each tool does and where a person still has to step in.</p>
-    <p class="fx-built">Built with ManyChat, Meta Pixel, Google Apps Script, Google Sheets and Glofox</p>
+    <p class="fx-built">Built with ManyChat, Meta Pixel, Google Apps Script, Google Sheets and a gym management platform with a built-in CRM (like Wodify, Mindbody or Glofox)</p>
     <div class="fx-results">
       <p class="fx-rlabel">First two days live, November 25 to 27, 2026</p>
       <div class="fx-rgrid">
@@ -256,7 +256,7 @@
     </div>
     <div class="fx-mapbox">
       <div class="fx-map" id="map"><svg id="wires" aria-hidden="true"></svg></div>
-      <div class="fx-legend"><span><i></i>Automated, active in this step</span><span><i class="w"></i>Manual hand-off by staff</span><span>The 2027 plan adds Apps Script to Glofox and back to ManyChat</span></div>
+      <div class="fx-legend"><span><i></i>Automated, active in this step</span><span><i class="w"></i>Manual hand-off by staff</span><span>The 2027 plan adds Apps Script to the CRM and back to ManyChat</span></div>
     </div>
   </section>
 
@@ -303,7 +303,7 @@
       <thead><tr><th>Touchpoint</th><th>Today</th><th>2027 plan</th></tr></thead>
       <tbody id="road"></tbody>
     </table>
-    <p class="fx-small">The 2027 items are proposals. The member system connection depends on confirming API or integration access with Glofox.</p>
+    <p class="fx-small">The 2027 items are proposals. The member system connection depends on confirming API or integration access with the CRM platform.</p>
   </section>
 
   <p class="fx-note">The posts, ManyChat captures and campaign pages come from the live Unified build. The chat, form and sheet screens in the phone are simplified samples with test data. Select Care and its logo belong to Calvo's SelectCare.</p>
@@ -328,7 +328,7 @@ var N=[
  {id:'as',b:'Apps Script',s:'Checks and routes',x:71,y:52},
  {id:'sh',b:'Google Sheet',s:'Tab per plan',x:91,y:20},
  {id:'em',b:'Team inbox',s:'PDF and photos',x:91,y:50},
- {id:'gf',b:'Glofox',s:'Class booking',x:91,y:80}
+ {id:'gf',b:'Gym CRM',s:'Members, booking',x:91,y:80}
 ];
 var E=[
  {a:'ig',b:'mc',t:'auto'},{a:'fb',b:'mc',t:'auto'},
@@ -370,20 +370,20 @@ var S=[
  {k:'Process',d:'Back office',nodes:['ef','as','sh','em','gf'],edges:['ef-as','as-sh','as-em','em-gf','as-gf'],screen:'sheet',
   live:false,hint:'Preview only. This is what lands in the inbox and the sheet.',
   kick:'Step 5 of 6',h:'Every submission lands in two places',
-  p:'A Google Apps Script receives the form, checks it, emails the signed PDF and card photos to the team inbox, and writes a row to the Select Care sheet on the tab for that plan. This is where manual work starts today: staff read the email and unlock class booking in Glofox by hand.',
+  p:'A Google Apps Script receives the form, checks it, emails the signed PDF and card photos to the team inbox, and writes a row to the Select Care sheet on the tab for that plan. This is where manual work starts today: staff read the email and unlock class booking in the CRM by hand.',
   chips:['Email with attachments','Sheet row per plan tab','Protected file for billed plans'],
-  now:[['a','Email and sheet row created instantly.'],['m','Staff read the email and unlock booking in Glofox.'],['m','Billed plans: staff set up billing by hand.']],
-  fut:[['a','Email and sheet row created instantly.'],['p','Member record created and booking unlocked in Glofox automatically.'],['p','Billed plans flow to the payment system without re-keying.']]},
+  now:[['a','Email and sheet row created instantly.'],['m','Staff read the email and unlock booking in the CRM.'],['m','Billed plans: staff set up billing by hand.']],
+  fut:[['a','Email and sheet row created instantly.'],['p','Member record created and booking unlocked in the CRM automatically.'],['p','Billed plans flow to the payment system without re-keying.']]},
  {k:'Nurture',d:'Follow-up and renewals',nodes:['mc','px','ig','fb','gf','as'],edges:['px-ig','px-fb','as-mc','em-gf'],screen:'nurture',
   live:false,hint:'Preview only. This plays out over days, not seconds.',
   kick:'Step 6 of 6',h:'Follow-up that does not depend on memory',
   p:'Today ManyChat sends one follow-up 20 hours after the link if it was not clicked, which keeps it inside the 24-hour messaging window on Instagram. The Pixel keeps the offer in front of people who visited. After enrollment, BASE booking and plan-year renewals still rely on staff. In 2027 the enrollment itself starts an onboarding sequence.',
   chips:['20-hour follow-up','Retargeting audiences','BASE upsell','Renewal by plan year'],
-  now:[['a','A 20-hour follow-up goes out if the link was not clicked.'],['m','BASE booking is handled in a follow-up conversation.'],['m','Renewals: members resubmit and staff update Glofox (Federal in January, Gov Guam in October).']],
+  now:[['a','A 20-hour follow-up goes out if the link was not clicked.'],['m','BASE booking is handled in a follow-up conversation.'],['m','Renewals: members resubmit and staff update the CRM (Federal in January, Gov Guam in October).']],
   fut:[['p','Enrollment sends a welcome DM and a first-class booking link.'],['p','The BASE offer and a reminder go out on a schedule to members tagged new.'],['p','Renewal reminders go out ahead of each plan year with a prefilled link.'],['p','No booking in 14 days triggers a check-in.']]}
 ];
 var R=[
- ['Unlock class booking','Staff read the email and update Glofox','Member record and booking access set on submit'],
+ ['Unlock class booking','Staff read the email and update the CRM','Member record and booking access set on submit'],
  ['Billed plan setup','Staff key in billing details by hand','Direct hand-off to the payment system'],
  ['BASE upsell','Asked in a follow-up conversation','Scheduled offer, booking link and one reminder'],
  ['Plan-year renewals','Member resubmits, staff update records','Reminders before January and October with a prefilled link'],
@@ -488,10 +488,10 @@ function screen(){
   '<tr><td>Sample</td><td>Row</td><td>0000</td><td>'+tabs[on]+'</td><td>11/14/2026</td></tr>'+
   '<tr class="new"><td>TEST</td><td>Member</td><td>0000</td><td>'+tabs[on]+'</td><td>11/27/2026</td></tr></table></div>'+
   '<div class="fx-stabs">'+tabs.map(function(t,i){return '<span class="'+(i===on?'on':'')+'">'+t+'</span>';}).join('')+'</div>'+
-  '<div class="fx-mail" style="border-left:4px solid '+(mode==='now'?'#FF9F1C':'#3563F5')+'">'+(mode==='now'?'<b>Next: staff action</b><br>Open Glofox, find the member, unlock class booking.':'<b>Glofox updated automatically</b><br>Booking unlocked. Welcome DM queued.')+'</div>';
+  '<div class="fx-mail" style="border-left:4px solid '+(mode==='now'?'#FF9F1C':'#3563F5')+'">'+(mode==='now'?'<b>Next: staff action</b><br>Open the CRM, find the member, unlock class booking.':'<b>CRM updated automatically</b><br>Booking unlocked. Welcome DM queued.')+'</div>';
  }
  if(v==='nurture'){
-  var now=[['p','0 hours','Enrollment link sent in DM'],['p','20 hours','Follow-up if the link was not clicked'],['p','Ongoing','Pixel audience sees retargeting ads'],['m','After enrolling','Staff follow up about BASE'],['m','Plan year','Member resubmits, staff update Glofox']];
+  var now=[['p','0 hours','Enrollment link sent in DM'],['p','20 hours','Follow-up if the link was not clicked'],['p','Ongoing','Pixel audience sees retargeting ads'],['m','After enrolling','Staff follow up about BASE'],['m','Plan year','Member resubmits, staff update the CRM']];
   var fut=[['p','0 hours','Enrollment link sent in DM'],['p','20 hours','Follow-up if the link was not clicked'],['n','On submit','Booking unlocked, welcome DM with first-class link'],['n','Day 2','BASE offer for members tagged new'],['n','Day 5','BASE reminder if not booked'],['n','Day 14','Check-in if no class booked'],['n','Before Jan or Oct','Renewal reminder with prefilled link']];
   sc.innerHTML=head+'<div class="fx-tl">'+(mode==='now'?now:fut).map(function(r){return '<div class="'+(r[0]==='m'?'m':r[0]==='n'?'p':'')+'"><b>'+r[1]+'</b>'+r[2]+'</div>';}).join('')+'</div>';
  }
