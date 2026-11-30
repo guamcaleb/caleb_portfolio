@@ -237,8 +237,8 @@
   <section class="fx-hero">
     <p class="fx-tag">Case study: the Select Care campaign</p>
     <h1>From Instagram comment to enrolled member</h1>
-    <p class="fx-lede">I designed and built this funnel for Unified, the gym I own in Guam. A comment on a post starts a ManyChat conversation. The conversation sends people to an enrollment page on our site, and every submission lands with the team. Tap through the six steps to see what each tool does and where a person still has to step in.</p>
-    <p class="fx-built">Built with ManyChat, Meta Pixel, Google Apps Script, Google Sheets and a gym management platform with a built-in CRM (like Wodify, Mindbody or Glofox)</p>
+    <p class="fx-lede">I designed and built this funnel for Unified, the gym I own in Guam. A comment on Instagram or Facebook starts a ManyChat conversation, and every person who starts one is captured as a lead. The conversation sends them to an enrollment page on our site. From there each lead goes into the CRM, where it is qualified and moved into an email marketing flow. Tap through the six steps to see what each tool does and where a person still has to step in.</p>
+    <p class="fx-built">Built with ManyChat, Meta Pixel, Google Apps Script, Google Sheets, CRM email automations and a gym management platform with a built-in CRM (like Wodify, Mindbody or Glofox)</p>
     <div class="fx-results">
       <p class="fx-rlabel">First two days live, November 25 to 27, 2026</p>
       <div class="fx-rgrid">
@@ -328,14 +328,15 @@ var N=[
  {id:'as',b:'Apps Script',s:'Checks and routes',x:71,y:52},
  {id:'sh',b:'Google Sheet',s:'Tab per plan',x:91,y:20},
  {id:'em',b:'Team inbox',s:'PDF and photos',x:91,y:50},
- {id:'gf',b:'Gym CRM',s:'Members, booking',x:91,y:80}
+ {id:'gf',b:'Gym CRM',s:'Leads, members, booking',x:91,y:80},
+ {id:'en',b:'Email flow',s:'Qualified leads',x:71,y:86}
 ];
 var E=[
  {a:'ig',b:'mc',t:'auto'},{a:'fb',b:'mc',t:'auto'},
  {a:'mc',b:'ef',t:'auto'},{a:'lp',b:'ef',t:'auto'},{a:'ef',b:'px',t:'auto'},
  {a:'px',b:'ig',t:'auto',c:1},{a:'px',b:'fb',t:'auto'},
  {a:'ef',b:'as',t:'auto'},{a:'as',b:'sh',t:'auto'},{a:'as',b:'em',t:'auto'},
- {a:'em',b:'gf',t:'manual',now:1},
+ {a:'em',b:'gf',t:'manual',now:1},{a:'gf',b:'en',t:'auto'},
  {a:'as',b:'gf',t:'auto',future:1},{a:'as',b:'mc',t:'auto',future:1,c:1}
 ];
 var S=[
@@ -349,9 +350,9 @@ var S=[
  {k:'Trigger',d:'Keyword caught',nodes:['ig','fb','mc'],edges:['ig-mc','fb-mc'],screen:'comment',
   live:false,hint:'Just watch. This plays on its own, then press Next step.',
   kick:'Step 2 of 6',h:'One word starts the conversation',
-  p:'ManyChat watches comments, DMs and story replies for the keyword SELECT. When it sees one, it replies publicly so others can see the offer is real, then opens a private DM. Nobody on staff has to be online.',
-  chips:['Comment trigger','DM trigger','Story reply trigger','Public auto-reply'],
-  now:[['a','Keyword detected on comments, DMs and story replies.'],['a','Public reply posted and DM opened within seconds.']],
+  p:'ManyChat watches comments, DMs and story replies for the keyword SELECT. When it sees one, it replies publicly so others can see the offer is real, then opens a private DM. That person is now a lead in ManyChat, saved with their source. Nobody on staff has to be online.',
+  chips:['Comment trigger','DM trigger','Story reply trigger','Public auto-reply','Lead captured'],
+  now:[['a','Keyword detected on comments, DMs and story replies.'],['a','Public reply posted and DM opened within seconds.'],['a','Every person who starts the DM is saved as a lead.']],
   fut:[['a','Same, on both platforms.']]},
  {k:'Qualify',d:'DM flow',nodes:['mc'],edges:[],screen:'dm',
   live:true,hint:'Your turn. Tap a reply below to answer as the member.',
@@ -367,19 +368,19 @@ var S=[
   chips:['Plan prefilled from the link','UTM tracking','Protected payment step','Bot protection','Meta Pixel'],
   now:[['a','The form opens set to the right plan, with the source tracked.'],['a','Weekday Wellness redirects to class booking a few seconds after submit.'],['a','Visitors who do not finish go into a retargeting audience.']],
   fut:[['a','Same, with stronger bot protection.'],['p','Unfinished forms trigger a reminder DM inside the 24-hour window.']]},
- {k:'Process',d:'Back office',nodes:['ef','as','sh','em','gf'],edges:['ef-as','as-sh','as-em','em-gf','as-gf'],screen:'sheet',
+ {k:'Process',d:'Back office',nodes:['ef','as','sh','em','gf','en'],edges:['ef-as','as-sh','as-em','em-gf','as-gf','gf-en'],screen:'sheet',
   live:false,hint:'Preview only. This is what lands in the inbox and the sheet.',
-  kick:'Step 5 of 6',h:'Every submission lands in two places',
+  kick:'Step 5 of 6',h:'Every submission lands in two places, then the CRM',
   p:'A Google Apps Script receives the form, checks it, emails the signed PDF and card photos to the team inbox, and writes a row to the Select Care sheet on the tab for that plan. This is where manual work starts today: staff read the email and unlock class booking in the CRM by hand.',
-  chips:['Email with attachments','Sheet row per plan tab','Protected file for billed plans'],
-  now:[['a','Email and sheet row created instantly.'],['m','Staff read the email and unlock booking in the CRM.'],['m','Billed plans: staff set up billing by hand.']],
+  chips:['Email with attachments','Sheet row per plan tab','Lead qualified in the CRM','Protected file for billed plans'],
+  now:[['a','Email and sheet row created instantly.'],['m','Staff read the email and unlock booking in the CRM.'],['a','In the CRM, the lead is qualified and moved into the right email flow.'],['m','Billed plans: staff set up billing by hand.']],
   fut:[['a','Email and sheet row created instantly.'],['p','Member record created and booking unlocked in the CRM automatically.'],['p','Billed plans flow to the payment system without re-keying.']]},
- {k:'Nurture',d:'Follow-up and renewals',nodes:['mc','px','ig','fb','gf','as'],edges:['px-ig','px-fb','as-mc','em-gf'],screen:'nurture',
+ {k:'Nurture',d:'Follow-up and renewals',nodes:['mc','px','ig','fb','gf','as','en'],edges:['px-ig','px-fb','as-mc','em-gf','gf-en'],screen:'nurture',
   live:false,hint:'Preview only. This plays out over days, not seconds.',
-  kick:'Step 6 of 6',h:'Follow-up that does not depend on memory',
-  p:'Today ManyChat sends one follow-up 20 hours after the link if it was not clicked, which keeps it inside the 24-hour messaging window on Instagram. The Pixel keeps the offer in front of people who visited. After enrollment, BASE booking and plan-year renewals still rely on staff. In 2027 the enrollment itself starts an onboarding sequence.',
-  chips:['20-hour follow-up','Retargeting audiences','BASE upsell','Renewal by plan year'],
-  now:[['a','A 20-hour follow-up goes out if the link was not clicked.'],['m','BASE booking is handled in a follow-up conversation.'],['m','Renewals: members resubmit and staff update the CRM (Federal in January, Gov Guam in October).']],
+  kick:'Step 6 of 6',h:'Email and DM follow-up that does not depend on memory',
+  p:'Today ManyChat sends one follow-up 20 hours after the link if it was not clicked, which keeps it inside the 24-hour messaging window on Instagram. Qualified leads in the CRM move into an email marketing flow that keeps nurturing them toward joining and staying. The Pixel keeps the offer in front of people who visited. After enrollment, BASE booking and plan-year renewals still rely on staff. In 2027 the enrollment itself starts an onboarding sequence.',
+  chips:['20-hour follow-up','CRM email flow','Retargeting audiences','BASE upsell','Renewal by plan year'],
+  now:[['a','A 20-hour follow-up goes out if the link was not clicked.'],['a','Qualified leads get the CRM email marketing flow.'],['m','BASE booking is handled in a follow-up conversation.'],['m','Renewals: members resubmit and staff update the CRM (Federal in January, Gov Guam in October).']],
   fut:[['p','Enrollment sends a welcome DM and a first-class booking link.'],['p','The BASE offer and a reminder go out on a schedule to members tagged new.'],['p','Renewal reminders go out ahead of each plan year with a prefilled link.'],['p','No booking in 14 days triggers a check-in.']]}
 ];
 var R=[
@@ -403,7 +404,7 @@ function place(){
  var W=map.clientWidth,nw=Math.floor(Math.min(100,(W-14)/3)),rows={};
  N.forEach(function(n){(rows[n.x]=rows[n.x]||[]).push(n);});
  N.forEach(function(n){var el=$('n-'+n.id);
-  if(narrow){el.style.width=(n.hub?nw+12:nw)+'px';var g=rows[n.x],half=el.offsetWidth/2+2,px=g.length===3?W/2+(g.indexOf(n)-1)*(nw+6):((n.y-50)*1.12+50)/100*W;px=Math.max(half,Math.min(W-half,px));el.style.left=px+'px';el.style.top=(n.x*0.92+4)+'%';}
+  if(narrow){el.style.width=(n.hub?nw+12:nw)+'px';var g=rows[n.x],half=el.offsetWidth/2+2,px=g.length===3?W/2+(g.indexOf(n)-1)*(nw+6):g.length===2?W/2+(g.indexOf(n)-0.5)*(nw+14):((n.y-50)*1.12+50)/100*W;px=Math.max(half,Math.min(W-half,px));el.style.left=px+'px';el.style.top=(n.x*0.92+4)+'%';}
   else{el.style.width='';el.style.left=n.x+'%';el.style.top=n.y+'%';}});
  draw();
 }
@@ -491,8 +492,8 @@ function screen(){
   '<div class="fx-mail" style="border-left:4px solid '+(mode==='now'?'#FF9F1C':'#3563F5')+'">'+(mode==='now'?'<b>Next: staff action</b><br>Open the CRM, find the member, unlock class booking.':'<b>CRM updated automatically</b><br>Booking unlocked. Welcome DM queued.')+'</div>';
  }
  if(v==='nurture'){
-  var now=[['p','0 hours','Enrollment link sent in DM'],['p','20 hours','Follow-up if the link was not clicked'],['p','Ongoing','Pixel audience sees retargeting ads'],['m','After enrolling','Staff follow up about BASE'],['m','Plan year','Member resubmits, staff update the CRM']];
-  var fut=[['p','0 hours','Enrollment link sent in DM'],['p','20 hours','Follow-up if the link was not clicked'],['n','On submit','Booking unlocked, welcome DM with first-class link'],['n','Day 2','BASE offer for members tagged new'],['n','Day 5','BASE reminder if not booked'],['n','Day 14','Check-in if no class booked'],['n','Before Jan or Oct','Renewal reminder with prefilled link']];
+  var now=[['p','0 hours','Enrollment link sent in DM'],['p','20 hours','Follow-up if the link was not clicked'],['p','Ongoing','Pixel audience sees retargeting ads'],['p','After qualifying','CRM email marketing flow starts'],['m','After enrolling','Staff follow up about BASE'],['m','Plan year','Member resubmits, staff update the CRM']];
+  var fut=[['p','0 hours','Enrollment link sent in DM'],['p','20 hours','Follow-up if the link was not clicked'],['n','On submit','Booking unlocked, welcome DM with first-class link'],['p','After qualifying','CRM email marketing flow starts'],['n','Day 2','BASE offer for members tagged new'],['n','Day 5','BASE reminder if not booked'],['n','Day 14','Check-in if no class booked'],['n','Before Jan or Oct','Renewal reminder with prefilled link']];
   sc.innerHTML=head+'<div class="fx-tl">'+(mode==='now'?now:fut).map(function(r){return '<div class="'+(r[0]==='m'?'m':r[0]==='n'?'p':'')+'"><b>'+r[1]+'</b>'+r[2]+'</div>';}).join('')+'</div>';
  }
 }
