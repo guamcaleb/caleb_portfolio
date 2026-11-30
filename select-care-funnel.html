@@ -48,6 +48,8 @@
 .fx-rnote{margin:18px 0 0;font-size:15px;opacity:.9;}
 .fx-sys{margin-top:clamp(40px,5vw,60px);font-size:clamp(28px,3.2vw,42px) !important;}
 @media(max-width:800px){.fx-rgrid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:400px){.fx-rgrid b{font-size:40px;}.fx-rgrid span{font-size:15px;}}
+@media(max-width:350px){.fx-rgrid{grid-template-columns:minmax(0,1fr);}}
 
 .fx-mode button{font-family:var(--cond);font-weight:800;font-size:19px;text-transform:uppercase;letter-spacing:.06em;line-height:1;padding:15px 30px;min-height:50px;border:0;background:var(--iron);color:var(--grey);clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);}
 .fx-mode button:hover{color:var(--chalk);}
@@ -237,17 +239,17 @@
   <section class="fx-hero">
     <p class="fx-tag">Case study: the Select Care campaign</p>
     <h1>From Instagram comment to enrolled member</h1>
-    <p class="fx-lede">I designed and built this funnel for Unified, the gym I own in Guam. A comment on Instagram or Facebook starts a ManyChat conversation, and every person who starts one is captured as a lead. The conversation sends them to an enrollment page on our site. From there each lead goes into the CRM, where it is qualified and moved into an email marketing flow. Tap through the six steps to see what each tool does and where a person still has to step in.</p>
+    <p class="fx-lede">I designed and built this funnel for Unified, the gym I own in Guam. It runs a niche campaign: it targets only Select Care insurance holders, during their open enrollment window. A comment on Instagram or Facebook starts a ManyChat conversation, and every person who starts one is captured as a lead. The conversation sends them to an enrollment page on our site. From there each lead goes into the CRM, where it is qualified and moved into an email marketing flow. Tap through the six steps to see what each tool does and where a person still has to step in.</p>
     <p class="fx-built">Built with ManyChat, Meta Pixel, Google Apps Script, Google Sheets, CRM email automations and a gym management platform with a built-in CRM (like Wodify, Mindbody or Glofox)</p>
     <div class="fx-results">
-      <p class="fx-rlabel">First two days live, November 25 to 27, 2026</p>
+      <p class="fx-rlabel">First five days live, November 25 to 30, 2026</p>
       <div class="fx-rgrid">
-        <div><b>4</b><span>people started the DM from a comment, message or story reply</span></div>
+        <div><b>62</b><span>people started the DM from a comment, message or story reply</span></div>
         <div><b>100%</b><span>answered both qualifying questions</span></div>
-        <div><b>3 of 4</b><span>tapped through to the enrollment page</span></div>
+        <div><b>40 of 62</b><span>tapped through to the enrollment page, about 65%</span></div>
         <div><b>Seconds</b><span>from comment to reply, with nobody on staff online</span></div>
       </div>
-      <p class="fx-rnote">Early and small, and read straight from ManyChat. I update these as the campaign runs.</p>
+      <p class="fx-rnote">This is a niche audience. The campaign only speaks to Select Care insurance holders, and only during their open enrollment window. Numbers are read straight from ManyChat, and I update them as the campaign runs.</p>
     </div>
     <h2 class="fx-sys">How the system is wired</h2>
     <div class="fx-mode" role="group" aria-label="View">
@@ -274,7 +276,7 @@
   <section class="fx-sec" id="real-flow">
     <p class="fx-tag">The real thing</p>
     <h2>Inside the live ManyChat flow</h2>
-    <p class="fx-lede">This is the automation called "SELECT Care Enrollment" as it runs in ManyChat. Every message, branch, delay and tag below is the real one, and the counts on each step are live numbers from the first two days. Swipe through the pieces underneath.</p>
+    <p class="fx-lede">This is the automation called "SELECT Care Enrollment" as it runs in ManyChat. Every message, branch, delay and tag below is the real one, and the counts on each step are real. This capture is from the first two days, so its numbers are lower than the totals above. Swipe through the pieces underneath.</p>
     <div class="fx-pan" tabindex="0" role="group" aria-label="The full flow, scroll sideways on a small screen"><img class="fx-flowhero" src="images/funnel/panorama-live.jpg" width="1580" height="540" alt="The full SELECT Care Enrollment automation in the ManyChat flow builder, showing the plan branch, the experience branch, the content cards and the delay logic" loading="lazy"></div>
     <p class="fx-small">Live in the Unified ManyChat account, captured November 27, 2026. The close-ups below were taken at launch, before the first sends, so their counters read zero.</p>
     <div class="fx-flegend">
