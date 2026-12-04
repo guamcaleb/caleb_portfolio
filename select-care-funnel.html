@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comment to enrolled member: the Select Care funnel | Caleb Barretto</title>
-<meta name="description" content="A case study of the Instagram and Facebook funnel I built for Unified: a ManyChat conversation that qualifies people, sends them to an enrollment page, and routes every submission to the team. Includes the live flow and the 2027 automation plan.">
+<meta name="description" content="A walkthrough of the Instagram and Facebook funnel I built for Unified: a ManyChat conversation that qualifies people, sends them to an enrollment page, and routes every submission to the team. Includes the live flow.">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -237,28 +237,14 @@
 
 <main class="fx wrap">
   <section class="fx-hero">
-    <p class="fx-tag">Case study: the Select Care campaign</p>
+    <p class="fx-tag">Funnel walkthrough: the Select Care campaign</p>
     <h1>From Instagram comment to enrolled member</h1>
     <p class="fx-lede">I designed and built this funnel for Unified, the gym I own in Guam. It runs a niche campaign: it targets only Select Care insurance holders, during their open enrollment window. A comment on Instagram or Facebook starts a ManyChat conversation, and every person who starts one is captured as a lead. The conversation sends them to an enrollment page on our site. From there each lead goes into the CRM, where it is qualified and moved into an email marketing flow. Tap through the six steps to see what each tool does and where a person still has to step in.</p>
     <p class="fx-built">Built with ManyChat, Meta Pixel, Google Apps Script, Google Sheets, CRM email automations and a gym management platform with a built-in CRM (like Wodify, Mindbody or Glofox)</p>
-    <div class="fx-results">
-      <p class="fx-rlabel">First five days live, November 25 to 30, 2026</p>
-      <div class="fx-rgrid">
-        <div><b>62</b><span>people started the DM from a comment, message or story reply</span></div>
-        <div><b>100%</b><span>answered both qualifying questions</span></div>
-        <div><b>49 of 62</b><span>tapped through to the enrollment page, about 79%</span></div>
-        <div><b>Seconds</b><span>to get an automatic reply, any hour of the day</span></div>
-      </div>
-      <p class="fx-rnote">This is a niche audience. The campaign only speaks to Select Care insurance holders, and only during their open enrollment window. Numbers are read straight from ManyChat, and I update them as the campaign runs.</p>
-    </div>
     <h2 class="fx-sys">How the system is wired</h2>
-    <div class="fx-mode" role="group" aria-label="View">
-      <button id="m-now" type="button" aria-pressed="true">Today</button>
-      <button id="m-27" type="button" aria-pressed="false">2027 plan</button>
-    </div>
     <div class="fx-mapbox">
       <div class="fx-map" id="map"><svg id="wires" aria-hidden="true"></svg></div>
-      <div class="fx-legend"><span><i></i>Automated, active in this step</span><span><i class="w"></i>Manual hand-off by staff</span><span>The 2027 plan adds Apps Script to the CRM and back to ManyChat</span></div>
+      <div class="fx-legend"><span><i></i>Automated, active in this step</span><span><i class="w"></i>Manual hand-off by staff</span></div>
     </div>
   </section>
 
@@ -270,6 +256,19 @@
         <div class="fx-phone"><div class="fx-screen" id="screen"></div></div>
       </div>
       <div class="fx-notes" id="notes" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="fx-sec" id="results">
+    <div class="fx-results">
+      <p class="fx-rlabel">First five days live, November 25 to 30, 2026</p>
+      <div class="fx-rgrid">
+        <div><b>62</b><span>people started the DM from a comment, message or story reply</span></div>
+        <div><b>100%</b><span>answered both qualifying questions</span></div>
+        <div><b>49 of 62</b><span>tapped through to the enrollment page, about 79%</span></div>
+        <div><b>Seconds</b><span>to get an automatic reply, any hour of the day</span></div>
+      </div>
+      <p class="fx-rnote">This is a niche audience. The campaign only speaks to Select Care insurance holders, and only during their open enrollment window. Numbers are read straight from ManyChat, and I update them as the campaign runs.</p>
     </div>
   </section>
 
@@ -295,17 +294,6 @@
       <figure class="fx-slide wide"><span class="fx-flabel">Branch logic</span><img src="images/funnel/step4b.jpg" width="900" height="230" alt="Message sent to people who chose to go straight to class" loading="lazy"><figcaption>"Straight to class" sets expectations about the learning curve, then sends the same enrollment link.</figcaption></figure>
       <figure class="fx-slide wide"><span class="fx-flabel timing">Timing lever</span><img src="images/funnel/delaycondition.jpg" width="1060" height="190" alt="A seasonal flask offer, then a 20 hour smart delay, a click condition and the follow-up message" loading="lazy"><figcaption>Every path merges into a Smart Delay: wait 20 hours, check whether the enroll link was clicked, and message only the people who have not clicked. A seasonal offer, a free flask for registering before a date, sits just ahead of it.</figcaption></figure>
     </div>
-  </section>
-
-  <section class="fx-sec" id="plan-2027">
-    <p class="fx-tag">What I would build next</p>
-    <h2>2027: routine follow-up runs itself</h2>
-    <p class="fx-lede">Today the front of the funnel is automated and the back half still depends on staff reading emails and updating systems. These are the hand-offs I would close next. People stay in the loop for real questions, not data entry.</p>
-    <table class="fx-road fx-stack">
-      <thead><tr><th>Touchpoint</th><th>Today</th><th>2027 plan</th></tr></thead>
-      <tbody id="road"></tbody>
-    </table>
-    <p class="fx-small">The 2027 items are proposals. The member system connection depends on confirming API or integration access with the CRM platform.</p>
   </section>
 
   <p class="fx-note">The posts, ManyChat captures and campaign pages come from the live Unified build. The chat, form and sheet screens in the phone are simplified samples with test data. Select Care and its logo belong to Calvo's SelectCare.</p>
@@ -380,7 +368,7 @@ var S=[
  {k:'Nurture',d:'Follow-up and renewals',nodes:['mc','px','ig','fb','gf','as','en'],edges:['px-ig','px-fb','as-mc','em-gf','gf-en'],screen:'nurture',
   live:false,hint:'Preview only. This plays out over days, not seconds.',
   kick:'Step 6 of 6',h:'Email and DM follow-up that does not depend on memory',
-  p:'Today ManyChat sends one follow-up 20 hours after the link if it was not clicked, which keeps it inside the 24-hour messaging window on Instagram. Qualified leads in the CRM move into an email marketing flow that keeps nurturing them toward joining and staying. The Pixel keeps the offer in front of people who visited. After enrollment, BASE booking and plan-year renewals still rely on staff. In 2027 the enrollment itself starts an onboarding sequence.',
+  p:'Today ManyChat sends one follow-up 20 hours after the link if it was not clicked, which keeps it inside the 24-hour messaging window on Instagram. Qualified leads in the CRM move into an email marketing flow that keeps nurturing them toward joining and staying. The Pixel keeps the offer in front of people who visited. After enrollment, BASE booking and plan-year renewals still rely on staff.',
   chips:['20-hour follow-up','CRM email flow','Retargeting audiences','BASE upsell','Renewal by plan year'],
   now:[['a','A 20-hour follow-up goes out if the link was not clicked.'],['a','Qualified leads get the CRM email marketing flow.'],['m','BASE booking is handled in a follow-up conversation.'],['m','Renewals: members resubmit and staff update the CRM (Federal in January, Gov Guam in October).']],
   fut:[['p','Enrollment sends a welcome DM and a first-class booking link.'],['p','The BASE offer and a reminder go out on a schedule to members tagged new.'],['p','Renewal reminders go out ahead of each plan year with a prefilled link.'],['p','No booking in 14 days triggers a check-in.']]}
@@ -436,9 +424,9 @@ function notes(){
   '<div class="fx-chips">'+s.chips.map(function(c){return '<span>'+c+'</span>';}).join('')+'</div>'+
   '<h3>'+(mode==='now'?'How it runs today':'How it runs in 2027')+'</h3>'+
   '<ul class="fx-items">'+list.map(function(it){return '<li><span class="fx-lab '+it[0]+'">'+lab[it[0]]+'</span><span>'+it[1]+'</span></li>';}).join('')+'</ul>'+
-  '<div class="fx-nav"><button type="button" id="prev"'+(step===0?' disabled':'')+'>Back</button><button type="button" class="go" id="next">'+(step===S.length-1?(mode==='now'?'See the 2027 plan':'Start over'):'Next step')+'</button></div>';
+  '<div class="fx-nav"><button type="button" id="prev"'+(step===0?' disabled':'')+'>Back</button><button type="button" class="go" id="next">'+(step===S.length-1?'Start over':'Next step')+'</button></div>';
  $('prev').onclick=function(){go(step-1);};
- $('next').onclick=function(){if(step<S.length-1)go(step+1);else if(mode==='now')setMode('27');else go(0);};
+ $('next').onclick=function(){if(step<S.length-1)go(step+1);else go(0);};
 }
 var head='<div class="fx-bar"><span class="fx-av"></span>unifiedfitguam</div>';
 function screen(){
@@ -536,14 +524,11 @@ function setMode(m){
  mode=m;$('m-now').setAttribute('aria-pressed',String(m==='now'));$('m-27').setAttribute('aria-pressed',String(m==='27'));
  notes();if(S[step].screen==='sheet'||S[step].screen==='nurture')screen();draw();
 }
-$('m-now').onclick=function(){setMode('now');};
-$('m-27').onclick=function(){setMode('27');};
 document.addEventListener('keydown',function(e){
  var t=e.target;if(t!==document.body&&!(t.closest&&t.closest('#rail')))return;
  if(e.key==='ArrowRight'&&step<S.length-1){go(step+1);if(t!==document.body){var nb=$('t'+step);if(nb)nb.focus();}}
  if(e.key==='ArrowLeft'&&step>0){go(step-1);if(t!==document.body){var pb=$('t'+step);if(pb)pb.focus();}}
 });
-$('road').innerHTML=R.map(function(r){return '<tr><td data-l="Touchpoint">'+r[0]+'</td><td class="t" data-l="Today">'+r[1]+'</td><td class="n" data-l="2027 plan">'+r[2]+'</td></tr>';}).join('');
 rail();notes();screen();hint();place();
 })();
 </script>
