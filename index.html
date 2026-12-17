@@ -84,7 +84,13 @@
     </div>
     <div class="hm-cards">
       <article class="hm-card">
-        <div class="hm-pic"><img src="images/team-hub-phone.jpg" width="420" height="872" alt="The Unified Team Hub on a phone, showing a greeting, the coach's next shift and the pinned update" loading="lazy"></div>
+        <div class="hm-pic live pl-a" role="img" aria-label="Screen recording of the Unified Team Hub on a phone: a coach scrolls the updates, an alert arrives and the schedule opens">
+          <div class="fit"><div class="grid"></div><span class="tag">Live demo</span>
+            <video muted loop playsinline autoplay preload="metadata" poster="images/team-hub-demo.jpg" width="560" height="1166"><source src="images/team-hub-demo.mp4" type="video/mp4"></video>
+            <div class="side s1"><b>Publish</b>One update to every coach</div>
+            <div class="side s2"><b>Ping</b>Alert on every phone</div>
+          </div>
+        </div>
         <div class="hm-body">
           <h3>Watch a phone light up</h3>
           <p>One staff hub for the schedule, updates and alerts. Publish an update and see the coach's phone ping.</p>
@@ -92,7 +98,18 @@
         </div>
       </article>
       <article class="hm-card">
-        <div class="hm-pic flow"><img src="images/manychat-season-flow.png" width="2000" height="617" alt="A ManyChat automation with message, tag and delay steps" loading="lazy"></div>
+        <div class="hm-pic live pl-b" role="img" aria-label="Animated sequence: a keyword comment starts a DM that qualifies the lead, a landing page educates, a form captures them, then cold leads get a nurture drip and warm leads get direct sales">
+          <div class="fit"><div class="grid"></div><div class="rows">
+            <div class="fl-row fl-r0"><span class="a"></span><span class="d"></span><span class="fl-n">1</span><div class="fl-t"><b>Comment BRIK</b><span>Instagram and Facebook</span></div><span class="fl-chip">Keyword</span></div>
+            <div class="fl-row fl-r1"><span class="a"></span><span class="d"></span><span class="fl-n">2</span><div class="fl-t"><b>DM qualifies</b><span>Two quick questions</span></div><span class="fl-chip">Fit</span></div>
+            <div class="fl-row fl-r2"><span class="a"></span><span class="d"></span><span class="fl-n">3</span><div class="fl-t"><b>Landing page</b><span>Educates on the offer</span></div><span class="fl-chip">Read</span></div>
+            <div class="fl-row fl-r3"><span class="a"></span><span class="d"></span><span class="fl-n">4</span><div class="fl-t"><b>Form</b><span>Lead enters the CRM</span></div><span class="fl-chip">Captured</span></div>
+            <div class="fl-fork fl-r4">
+              <div class="fl-cell cold"><span class="a"></span><small>Cold lead</small><b>Nurture drip</b><span>Needs more education</span></div>
+              <div class="fl-cell warm"><span class="a"></span><small>Warm lead</small><b>Direct sales</b><span>Ready to buy</span></div>
+            </div>
+          </div></div>
+        </div>
         <div class="hm-body">
           <h3>From keyword to follow-up</h3>
           <p>A comment starts a DM that checks the lead fits. A landing page educates them and a form captures them. Cold leads get a nurture drip. Warm leads get a direct sales follow-up.</p>
@@ -100,7 +117,31 @@
         </div>
       </article>
       <article class="hm-card">
-        <div class="hm-pic sw" aria-hidden="true"><span class="hm-toggle"><i></i></span><span class="hm-toggle off"><i></i></span><span class="hm-toggle"><i></i></span></div>
+        <div class="hm-pic live pl-c" role="img" aria-label="A landing page above an admin panel with three promo switches. Flipping a switch turns that promo on or off on the page">
+          <div class="fit"><div class="grid"></div>
+            <div class="lp-win">
+              <div class="lp-bar"><i></i><i></i><i></i><span>unifiedguam.com/offer</span></div>
+              <div class="lp-page">
+                <div class="lp-ban">Black Friday early access is live</div>
+                <div class="lp-nav"><b></b><i></i><i></i><i></i></div>
+                <div class="lp-hero"><h4>One page.<br><em>One offer.</em></h4><span class="lp-cta">Claim your spot</span></div>
+                <div class="lp-tiles">
+                  <div class="lp-tile t1"><div class="f"><b>BRIK</b><span>Program</span></div></div>
+                  <div class="lp-tile t2"><div class="f"><b>Black Friday</b><span>Early access</span></div></div>
+                  <div class="lp-tile t3"><div class="f"><b>Holiday</b><span>Free classes</span></div></div>
+                </div>
+              </div>
+            </div>
+            <span class="lp-conn c1"></span><span class="lp-conn c2"></span><span class="lp-conn c3"></span>
+            <div class="lp-adm"><h5>Admin: promo switches</h5>
+              <div class="cols">
+                <div class="lp-sw sw1"><label>BRIK</label><span class="trk"><i></i></span></div>
+                <div class="lp-sw sw2"><label>Black Friday</label><span class="trk"><i></i></span></div>
+                <div class="lp-sw sw3"><label>Holiday</label><span class="trk"><i></i></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
         <div class="hm-body">
           <h3>Landing pages and funnels</h3>
           <p>One page per offer, with an admin switch that turns each promo on or off in seconds.</p>
@@ -183,6 +224,19 @@
       });
     },{threshold:0.5});
     io.observe(b);
+  });
+})();
+</script>
+<script>
+(function(){
+  var plates=[].slice.call(document.querySelectorAll(".hm-pic.live"));
+  function fit(){plates.forEach(function(p){var f=p.querySelector(".fit");if(f){f.style.setProperty("--s",(p.clientWidth/560).toFixed(4));}});}
+  fit();window.addEventListener("resize",fit);
+  if(window.ResizeObserver){plates.forEach(function(p){new ResizeObserver(fit).observe(p);});}
+  var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  [].slice.call(document.querySelectorAll(".pl-a video")).forEach(function(v){
+    if(calm){v.removeAttribute("autoplay");v.pause();return;}
+    if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var pr=v.play();if(pr&&pr.catch){pr.catch(function(){});}}else{v.pause();}});},{threshold:.2}).observe(v);}
   });
 })();
 </script>
