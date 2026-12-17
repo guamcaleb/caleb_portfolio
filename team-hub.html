@@ -40,6 +40,17 @@
 .th-intro p{margin:0 0 12px;color:#D9D9D4;font-size:clamp(18px,1.6vw,21px);max-width:38em;}
 .th-note{font-family:var(--cond);font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.05em;color:var(--spark);}
 .th-demo{padding-bottom:clamp(48px,8vw,96px);}
+/* Pose strip under the demo */
+.th-pose{padding-bottom:clamp(48px,8vw,96px);max-width:74rem;}
+.th-pose h2{font-size:clamp(34px,4.6vw,60px);line-height:.98;margin:0 0 16px;}
+.th-pose .lede{color:#D9D9D4;font-size:clamp(17px,1.5vw,20px);max-width:40em;margin:0 0 30px;}
+.th-pose .pz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin:0 0 30px;}
+.th-pose figure{margin:0;}
+.th-pose img{display:block;width:100%;height:auto;background:var(--coal);clip-path:polygon(0 0,100% 0,100% calc(100% - 26px),calc(100% - 26px) 100%,0 100%);}
+.th-pose figcaption{font-family:var(--cond);font-weight:700;font-size:20px;letter-spacing:.03em;margin-top:12px;color:var(--chalk);}
+.th-pose figcaption span{display:block;font-family:var(--body);font-weight:400;font-size:15px;letter-spacing:0;color:#B8B8B2;margin-top:2px;}
+.th-pose .lim{border-left:4px solid var(--spark);padding:4px 0 4px 18px;max-width:46em;color:#D9D9D4;font-size:16px;margin:0;}
+@media(max-width:760px){.th-pose .pz{grid-template-columns:1fr;}}
 /* The site's global .phone, .try and .flow rules (used by the funnel demo on Systems) would otherwise leak into the demo block. */
 .ut .phone{display:block;min-height:0;}
 .ut .try{grid-column:auto;margin-top:0;}
@@ -442,6 +453,7 @@ window.__UT=window.__UT||utMakeStore();
         <iframe id="ut-f-staff" title="Team page demo" allow="camera; microphone; autoplay" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
+&lt;script&gt;window.__SAMPLE_IMG=&quot;images/pose-sample.jpg&quot;;&lt;/script&gt;
 &lt;script&gt;window.__UT_STAFF=true;&lt;/script&gt;
 &lt;script&gt;
 
@@ -756,6 +768,10 @@ function utMakeStore(){
   .car::-webkit-scrollbar{display:none}
   .car button{flex:none;scroll-snap-align:center;background:none;border:0;color:#d6d6d4;font:inherit;font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
   .car button.on{background:rgba(255,255,255,.14);color:var(--hot)}
+  .ph{display:none;justify-content:center;gap:6px;flex-wrap:wrap;padding:0 16px}
+  .ph.on{display:flex}
+  .ph button{border:1px solid rgba(255,255,255,.25);background:rgba(40,40,38,.65);color:#d6d6d4;font:inherit;font-size:12px;font-weight:800;letter-spacing:.1em;border-radius:999px;padding:9px 14px;cursor:pointer}
+  .ph button.on{background:var(--hot);border-color:var(--hot);color:#06201a}
   .vz{display:none;justify-content:center;gap:6px}
   .vz.on{display:flex}
   .vz button{min-width:42px;height:42px;border-radius:50%;border:0;background:rgba(40,40,38,.65);color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
@@ -783,17 +799,21 @@ function utMakeStore(){
   &lt;div class=&quot;top&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;cb&quot; id=&quot;camx&quot; aria-label=&quot;Close camera&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M6 6l12 12M18 6L6 18&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class=&quot;stat&quot; id=&quot;camstat&quot;&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;cb&quot; id=&quot;camopt&quot; aria-label=&quot;Line, watermark and logo options&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M4 7h10M18 7h2M4 17h2M10 17h10&quot;/&gt;&lt;circle cx=&quot;16&quot; cy=&quot;7&quot; r=&quot;2&quot;/&gt;&lt;circle cx=&quot;8&quot; cy=&quot;17&quot; r=&quot;2&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
   &lt;div class=&quot;vf&quot;&gt;&lt;canvas id=&quot;camv&quot;&gt;&lt;/canvas&gt;&lt;video id=&quot;camsrc&quot; playsinline muted autoplay style=&quot;position:absolute;width:1px;height:1px;opacity:0;pointer-events:none&quot;&gt;&lt;/video&gt;&lt;div class=&quot;cerr&quot; id=&quot;camerr&quot;&gt;&lt;/div&gt;&lt;/div&gt;
   &lt;div class=&quot;bot&quot;&gt;
+    &lt;div class=&quot;ph&quot; id=&quot;camph&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;vz&quot; id=&quot;camz&quot;&gt;&lt;/div&gt;
     &lt;div class=&quot;srow&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;thumb&quot; id=&quot;camthumb&quot; aria-label=&quot;Last capture&quot; style=&quot;visibility:hidden&quot;&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;shut&quot; id=&quot;shut&quot; aria-label=&quot;Capture&quot;&gt;&lt;i&gt;&lt;/i&gt;&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;cb&quot; id=&quot;camflip&quot; aria-label=&quot;Switch camera&quot;&gt;&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;&lt;path d=&quot;M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2M20 4v4h-4M4 20v-4h4&quot;/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/div&gt;
-    &lt;div class=&quot;car&quot; id=&quot;car&quot;&gt;&lt;button type=&quot;button&quot; data-f=&quot;video&quot;&gt;Video&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;photo&quot; class=&quot;on&quot;&gt;Photo&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;slomo&quot;&gt;Slo-mo&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;line&quot;&gt;Line&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;wm&quot;&gt;Watermark&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;logo&quot;&gt;Logo&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;q&quot;&gt;HD&lt;/button&gt;&lt;/div&gt;
+    &lt;div class=&quot;car&quot; id=&quot;car&quot;&gt;&lt;button type=&quot;button&quot; data-f=&quot;video&quot;&gt;Video&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;photo&quot; class=&quot;on&quot;&gt;Photo&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;slomo&quot;&gt;Slo-mo&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;line&quot;&gt;Line&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;pose&quot;&gt;Pose&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;sample&quot;&gt;Sample&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;wm&quot;&gt;Watermark&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;logo&quot;&gt;Logo&lt;/button&gt;&lt;button type=&quot;button&quot; data-f=&quot;q&quot;&gt;HD&lt;/button&gt;&lt;/div&gt;
   &lt;/div&gt;
   &lt;div class=&quot;copt&quot; id=&quot;copt&quot;&gt;
     &lt;h4&gt;Line&lt;/h4&gt;&lt;label class=&quot;sw&quot; style=&quot;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700&quot;&gt;Vertical line (frontal plane)&lt;input type=&quot;checkbox&quot; id=&quot;o_line&quot; style=&quot;width:44px;height:26px;accent-color:var(--hot)&quot;&gt;&lt;/label&gt;&lt;div style=&quot;font-size:13px;color:var(--dim);margin:8px 2px 4px&quot;&gt;Drag on the picture to move it sideways. It stays true vertical when you tilt the phone, and it is part of the photo or video.&lt;/div&gt;
+    &lt;h4&gt;Pose tracking&lt;/h4&gt;&lt;label class=&quot;sw&quot; style=&quot;display:flex;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700&quot;&gt;Joint dots and lines&lt;input type=&quot;checkbox&quot; id=&quot;o_pose&quot; style=&quot;width:44px;height:26px;accent-color:var(--hot)&quot;&gt;&lt;/label&gt;
+    &lt;div class=&quot;row&quot; style=&quot;margin-top:8px&quot;&gt;&lt;select id=&quot;o_lift&quot;&gt;&lt;/select&gt;&lt;/div&gt;&lt;input type=&quot;text&quot; id=&quot;o_title&quot; maxlength=&quot;32&quot; placeholder=&quot;Title above the lifter (optional)&quot; style=&quot;margin-top:8px&quot;&gt;
+    &lt;div style=&quot;font-size:13px;color:var(--dim);margin:8px 2px 4px&quot;&gt;Film from the side with the whole body in frame and the phone still. Tap a phase under the shutter while the lifter moves through it. The dots and lines are part of the photo or video. Everything runs on this phone and nothing is uploaded.&lt;/div&gt;
     &lt;h4&gt;Watermark&lt;/h4&gt;&lt;select id=&quot;o_wm&quot;&gt;&lt;/select&gt;&lt;input type=&quot;text&quot; id=&quot;o_custom&quot; maxlength=&quot;40&quot; placeholder=&quot;Type your text&quot; style=&quot;margin-top:8px;display:none&quot;&gt;&lt;div class=&quot;row&quot; style=&quot;margin-top:8px&quot;&gt;&lt;select id=&quot;o_wpos&quot;&gt;&lt;option value=&quot;tl&quot;&gt;Top left&lt;/option&gt;&lt;option value=&quot;tr&quot;&gt;Top right&lt;/option&gt;&lt;option value=&quot;bl&quot;&gt;Bottom left&lt;/option&gt;&lt;option value=&quot;br&quot;&gt;Bottom right&lt;/option&gt;&lt;option value=&quot;bc&quot;&gt;Bottom center&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
     &lt;h4&gt;Unified logo&lt;/h4&gt;&lt;div class=&quot;row&quot;&gt;&lt;select id=&quot;o_logo&quot;&gt;&lt;option value=&quot;lockup&quot;&gt;Logo&lt;/option&gt;&lt;option value=&quot;mark&quot;&gt;Palm mark&lt;/option&gt;&lt;option value=&quot;none&quot;&gt;None&lt;/option&gt;&lt;/select&gt;&lt;select id=&quot;o_lpos&quot;&gt;&lt;option value=&quot;tl&quot;&gt;Top left&lt;/option&gt;&lt;option value=&quot;tr&quot;&gt;Top right&lt;/option&gt;&lt;option value=&quot;bl&quot;&gt;Bottom left&lt;/option&gt;&lt;option value=&quot;br&quot;&gt;Bottom right&lt;/option&gt;&lt;option value=&quot;bc&quot;&gt;Bottom center&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
     &lt;button type=&quot;button&quot; class=&quot;btn pri&quot; id=&quot;copt_done&quot; style=&quot;width:100%;margin-top:16px&quot;&gt;Done&lt;/button&gt;
   &lt;/div&gt;
-  &lt;div class=&quot;cres&quot; id=&quot;cres&quot;&gt;&lt;div id=&quot;cresm&quot;&gt;&lt;/div&gt;&lt;div class=&quot;chips&quot; id=&quot;cspd&quot; style=&quot;display:none;justify-content:center;margin:0&quot;&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn pri&quot; id=&quot;cressave&quot;&gt;Save / Share&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;cresx&quot;&gt;Retake&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;cres&quot; id=&quot;cres&quot;&gt;&lt;div id=&quot;cresm&quot;&gt;&lt;/div&gt;&lt;div class=&quot;chips&quot; id=&quot;cspd&quot; style=&quot;display:none;justify-content:center;margin:0&quot;&gt;&lt;/div&gt;&lt;div id=&quot;cspw&quot; style=&quot;display:none;width:100%;max-width:420px;color:#d6d6d4;font-size:13px;font-weight:800;letter-spacing:.1em&quot;&gt;&lt;div style=&quot;display:flex;justify-content:space-between;margin-bottom:6px&quot;&gt;&lt;span&gt;SPEED&lt;/span&gt;&lt;b id=&quot;cspv&quot; style=&quot;color:var(--hot)&quot;&gt;1×&lt;/b&gt;&lt;/div&gt;&lt;input type=&quot;range&quot; id=&quot;cspr&quot; min=&quot;0.1&quot; max=&quot;2&quot; step=&quot;0.05&quot; value=&quot;1&quot; aria-label=&quot;Playback speed&quot; style=&quot;width:100%;height:32px;accent-color:var(--hot)&quot;&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;btn pri&quot; id=&quot;cressave&quot;&gt;Save / Share&lt;/button&gt;&lt;button type=&quot;button&quot; class=&quot;btn&quot; id=&quot;cresx&quot;&gt;Retake&lt;/button&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;div id=&quot;toast&quot; role=&quot;status&quot;&gt;&lt;/div&gt;&lt;canvas id=&quot;fxc&quot;&gt;&lt;/canvas&gt;&lt;div id=&quot;ptr&quot;&gt;Release to refresh&lt;/div&gt;
 &lt;div id=&quot;lock&quot; class=&quot;lock&quot; style=&quot;display:none&quot;&gt;&lt;h1&gt;Team page&lt;/h1&gt;&lt;p&gt;This page needs your team link. Open the full link that was shared in the staff chat (it ends in #k=...). If you added this page to your home screen, delete that icon, open the full link again in Safari, then re-add it.&lt;/p&gt;&lt;/div&gt;
@@ -1170,10 +1190,10 @@ function utMakeStore(){
 
   /* ---------- camera ---------- */
   var CAM={stream:null,track:null,raf:0,devs:[],di:-1,mode:&#x27;photo&#x27;,rec:null,chunks:[],recT:0,tm:0,res:null,resUrl:&#x27;&#x27;,logos:{},opt:null,facing:&#x27;environment&#x27;,mirrorSet:null,orient:null,zoomCur:1,ovc:null,ovk:&#x27;&#x27;,ctx:null,rv:0};
-  (function(){ var o={}; try{ o=JSON.parse(ls(&#x27;ubCamOpt&#x27;)||&#x27;{}&#x27;); }catch(e){} var v2=o.v===2; CAM.opt={v:2,wm:(o.wm&amp;&amp;o.wm!==&#x27;unified&#x27;)?o.wm:&#x27;coach&#x27;,custom:o.custom||&#x27;&#x27;,wpos:v2?o.wpos:&#x27;tl&#x27;,logo:o.logo||&#x27;lockup&#x27;,lpos:v2?o.lpos:&#x27;tr&#x27;,line:!!o.line,lx:typeof o.lx===&#x27;number&#x27;?o.lx:.5,q:o.q||&#x27;hd&#x27;}; })();
+  (function(){ var o={}; try{ o=JSON.parse(ls(&#x27;ubCamOpt&#x27;)||&#x27;{}&#x27;); }catch(e){} var v2=o.v===2; CAM.opt={v:2,wm:(o.wm&amp;&amp;o.wm!==&#x27;unified&#x27;)?o.wm:&#x27;coach&#x27;,custom:o.custom||&#x27;&#x27;,wpos:v2?o.wpos:&#x27;tl&#x27;,logo:o.logo||&#x27;lockup&#x27;,lpos:v2?o.lpos:&#x27;tr&#x27;,line:!!o.line,lx:typeof o.lx===&#x27;number&#x27;?o.lx:.5,q:o.q||&#x27;hd&#x27;,pose:!!o.pose,lift:o.lift||&#x27;press&#x27;,title:o.title||&#x27;&#x27;}; })();
   function saveOpt(){ ls(&#x27;ubCamOpt&#x27;,JSON.stringify(CAM.opt)); }
   function wmText(){ var o=CAM.opt, n=name; if(o.wm===&#x27;none&#x27;) return &#x27;&#x27;; if(o.wm===&#x27;custom&#x27;) return o.custom; if(o.wm===&#x27;name&#x27;) return (n||&#x27;Unified&#x27;)+&#x27; · Unified&#x27;; return n?&#x27;Coach &#x27;+n+&quot;&#x27;s Vision&quot;:&quot;Coach&#x27;s Vision&quot;; }
-  function fillWm(){ var o=CAM.opt, n=name; $(&#x27;o_wm&#x27;).innerHTML=&#x27;&lt;option value=&quot;coach&quot;&gt;&#x27;+esc(n?&#x27;Coach &#x27;+n+&quot;&#x27;s Vision&quot;:&quot;Coach&#x27;s Vision&quot;)+&#x27;&lt;/option&gt;&lt;option value=&quot;name&quot;&gt;&#x27;+esc((n||&#x27;Unified&#x27;)+&#x27; · Unified&#x27;)+&#x27;&lt;/option&gt;&lt;option value=&quot;custom&quot;&gt;Custom text&lt;/option&gt;&lt;option value=&quot;none&quot;&gt;No watermark&lt;/option&gt;&#x27;; $(&#x27;o_wm&#x27;).value=o.wm; $(&#x27;o_custom&#x27;).style.display=o.wm===&#x27;custom&#x27;?&#x27;block&#x27;:&#x27;none&#x27;; $(&#x27;o_custom&#x27;).value=o.custom; $(&#x27;o_wpos&#x27;).value=o.wpos; $(&#x27;o_logo&#x27;).value=o.logo; $(&#x27;o_lpos&#x27;).value=o.lpos; $(&#x27;o_line&#x27;).checked=o.line; }
+  function fillWm(){ var o=CAM.opt, n=name; $(&#x27;o_wm&#x27;).innerHTML=&#x27;&lt;option value=&quot;coach&quot;&gt;&#x27;+esc(n?&#x27;Coach &#x27;+n+&quot;&#x27;s Vision&quot;:&quot;Coach&#x27;s Vision&quot;)+&#x27;&lt;/option&gt;&lt;option value=&quot;name&quot;&gt;&#x27;+esc((n||&#x27;Unified&#x27;)+&#x27; · Unified&#x27;)+&#x27;&lt;/option&gt;&lt;option value=&quot;custom&quot;&gt;Custom text&lt;/option&gt;&lt;option value=&quot;none&quot;&gt;No watermark&lt;/option&gt;&#x27;; $(&#x27;o_wm&#x27;).value=o.wm; $(&#x27;o_custom&#x27;).style.display=o.wm===&#x27;custom&#x27;?&#x27;block&#x27;:&#x27;none&#x27;; $(&#x27;o_custom&#x27;).value=o.custom; $(&#x27;o_wpos&#x27;).value=o.wpos; $(&#x27;o_logo&#x27;).value=o.logo; $(&#x27;o_lpos&#x27;).value=o.lpos; $(&#x27;o_line&#x27;).checked=o.line; $(&#x27;o_pose&#x27;).checked=o.pose; $(&#x27;o_title&#x27;).value=o.title; $(&#x27;o_lift&#x27;).innerHTML=LIFTS.map(function(l){ return &#x27;&lt;option value=&quot;&#x27;+l.id+&#x27;&quot;&gt;&#x27;+esc(l.n)+&#x27;&lt;/option&gt;&#x27;; }).join(&#x27;&#x27;); $(&#x27;o_lift&#x27;).value=o.lift; }
   function loadLogo(k,src){ if(CAM.logos[k]) return; var im=new Image(); im.src=src; CAM.logos[k]=im; }
   function place(pos,W,H,w,h,m){ var x=(pos===&#x27;tr&#x27;||pos===&#x27;br&#x27;)?W-w-m:(pos===&#x27;bc&#x27;?(W-w)/2:m), y=(pos===&#x27;bl&#x27;||pos===&#x27;br&#x27;||pos===&#x27;bc&#x27;)?H-h-m:m; return {x:x,y:y}; }
   function isMirror(){ return CAM.mirrorSet!==null?CAM.mirrorSet:(CAM.facing===&#x27;user&#x27;); }
@@ -1237,12 +1257,95 @@ function utMakeStore(){
     if(CAM.ovk!==k||!CAM.ovc){ var c=CAM.ovc||document.createElement(&#x27;canvas&#x27;); c.width=W; c.height=H; var x=c.getContext(&#x27;2d&#x27;); x.clearRect(0,0,W,H); overlays(x,W,H,false); CAM.ovc=c; CAM.ovk=k; }
     return CAM.ovc;
   }
+  /* ---------- pose tracking overlay (runs on the phone, nothing is uploaded) ---------- */
+  // Lifts: colors and phase labels are plain data. Edit names and phases here.
+  var LIFTS=[
+    {id:&#x27;press&#x27;,n:&#x27;Shoulder press&#x27;,arm:&#x27;#FF4D4D&#x27;,leg:&#x27;#FF9F43&#x27;,ph:[&#x27;SET&#x27;,&#x27;PRESS&#x27;,&#x27;LOCKOUT&#x27;]},
+    {id:&#x27;pushpress&#x27;,n:&#x27;Push press&#x27;,arm:&#x27;#2ED573&#x27;,leg:&#x27;#B07CFF&#x27;,ph:[&#x27;DIP&#x27;,&#x27;DRIVE&#x27;,&#x27;PRESS&#x27;]},
+    {id:&#x27;jerk&#x27;,n:&#x27;Push jerk&#x27;,arm:&#x27;#4DA3FF&#x27;,leg:&#x27;#B07CFF&#x27;,ph:[&#x27;DIP&#x27;,&#x27;DRIVE&#x27;,&#x27;CATCH&#x27;]},
+    {id:&#x27;squat&#x27;,n:&#x27;Squat&#x27;,arm:&#x27;#4DA3FF&#x27;,leg:&#x27;#FF9F43&#x27;,ph:[&#x27;DESCEND&#x27;,&#x27;BOTTOM&#x27;,&#x27;DRIVE&#x27;]},
+    {id:&#x27;dl&#x27;,n:&#x27;Deadlift&#x27;,arm:&#x27;#4DA3FF&#x27;,leg:&#x27;#FF9F43&#x27;,ph:[&#x27;SET&#x27;,&#x27;PULL&#x27;,&#x27;LOCKOUT&#x27;]},
+    {id:&#x27;free&#x27;,n:&#x27;Full body (no phases)&#x27;,arm:&#x27;#4DA3FF&#x27;,leg:&#x27;#FF9F43&#x27;,ph:[]}
+  ];
+  var PBASE=&#x27;https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14&#x27;, PMODEL=&#x27;https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task&#x27;;
+  var POSE={lm:null,loading:false,t:0,vt:-1,gap:50,errs:0,P:[],phase:-1,side:&#x27;L&#x27;};
+  var JL={L:[11,13,15,23,25,27],R:[12,14,16,24,26,28]};   // shoulder, elbow, wrist, hip, knee, ankle
+  function liftNow(){ for(var i=0;i&lt;LIFTS.length;i++) if(LIFTS[i].id===CAM.opt.lift) return LIFTS[i]; return LIFTS[0]; }
+  function poseOff(msg){ CAM.opt.pose=false; saveOpt(); if(msg) FX.toast(msg); carSync(); }
+  function poseLoad(){
+    if(SAMPLE.on||POSE.lm||POSE.loading) return; POSE.loading=true; FX.toast(&#x27;Loading pose tracking. This takes a few seconds the first time.&#x27;);
+    import(PBASE+&#x27;/vision_bundle.mjs&#x27;).then(function(m){
+      return m.FilesetResolver.forVisionTasks(PBASE+&#x27;/wasm&#x27;).then(function(fs){
+        function mk(d){ return m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:PMODEL,delegate:d},runningMode:&#x27;VIDEO&#x27;,numPoses:1}); }
+        return mk(&#x27;GPU&#x27;).catch(function(){ return mk(&#x27;CPU&#x27;); });
+      });
+    }).then(function(lm){ POSE.lm=lm; POSE.loading=false; POSE.errs=0; FX.toast(&#x27;Pose tracking is on. Keep the whole body in frame.&#x27;); })
+      .catch(function(){ POSE.loading=false; poseOff(&#x27;Pose tracking could not load. Check the connection and try again.&#x27;); });
+  }
+  function phaseBuild(){
+    var el=$(&#x27;camph&#x27;), l=liftNow(), on=CAM.opt.pose&amp;&amp;l.ph.length; el.classList.toggle(&#x27;on&#x27;,!!on);
+    el.innerHTML=on?l.ph.map(function(p,i){ return &#x27;&lt;button type=&quot;button&quot; data-p=&quot;&#x27;+i+&#x27;&quot;&#x27;+(i===POSE.phase?&#x27; class=&quot;on&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+esc(p)+&#x27;&lt;/button&gt;&#x27;; }).join(&#x27;&#x27;):&#x27;&#x27;;
+  }
+  $(&#x27;camph&#x27;).addEventListener(&#x27;click&#x27;,function(e){ var b=e.target.closest(&#x27;button[data-p]&#x27;); if(!b) return; var i=+b.getAttribute(&#x27;data-p&#x27;); POSE.phase=(POSE.phase===i)?-1:i; phaseBuild(); FX.snd(&#x27;tick&#x27;); FX.buzz(6); });
+  // read the newest pose, smooth each joint, hold it through short gaps (plates in front of the arms)
+  function poseStep(v){
+    if(!CAM.opt.pose||!POSE.lm||CAM.fps&gt;70) return; var now=performance.now();
+    if(now-POSE.t&lt;POSE.gap||v.currentTime===POSE.vt) return; POSE.vt=v.currentTime; POSE.t=now;
+    try{
+      var r=POSE.lm.detectForVideo(v,now), lm=r&amp;&amp;r.landmarks&amp;&amp;r.landmarks[0]; POSE.errs=0;
+      POSE.gap=(performance.now()-now)&gt;70?130:50;                      // slow phone: track less often
+      for(var i=0;i&lt;33;i++){ var p=POSE.P[i]||(POSE.P[i]={x:0,y:0,v:0,age:99}), q=lm&amp;&amp;lm[i];
+        if(q&amp;&amp;(q.visibility==null||q.visibility&gt;=0.4)){ if(p.age&gt;12){ p.x=q.x; p.y=q.y; } else { p.x+=(q.x-p.x)*0.55; p.y+=(q.y-p.y)*0.55; } p.v=q.visibility==null?1:q.visibility; p.age=0; }
+        else p.age++; }
+      var sl=0, sr=0; JL.L.forEach(function(k){ sl+=POSE.P[k]&amp;&amp;POSE.P[k].age&lt;=12?1:0; }); JL.R.forEach(function(k){ sr+=POSE.P[k]&amp;&amp;POSE.P[k].age&lt;=12?1:0; });
+      if(sr&gt;sl+1) POSE.side=&#x27;R&#x27;; else if(sl&gt;sr+1) POSE.side=&#x27;L&#x27;;        // follow the side facing the camera
+    }catch(e){ if(++POSE.errs&gt;=5){ POSE.lm=null; poseOff(&#x27;Pose tracking stopped on this phone.&#x27;); } }
+  }
+  function drawPose(ctx,W,H){
+    var o=CAM.opt; if(!o.pose) return; var l=liftNow(), mir=isMirror(), P=POSE.P, ids=JL[POSE.side];
+    function pt(k){ var p=P[k]; if(!p||p.age&gt;12) return null; return {x:(mir?1-p.x:p.x)*W,y:p.y*H}; }
+    var lw=Math.max(4,H*0.005), r=Math.max(5,H*0.009), s=pt(ids[0]),e=pt(ids[1]),w=pt(ids[2]),h=pt(ids[3]),k=pt(ids[4]),a=pt(ids[5]);
+    ctx.save(); ctx.lineCap=&#x27;round&#x27;; ctx.lineJoin=&#x27;round&#x27;;
+    function seg(pts,col){ var g=pts.filter(Boolean); if(g.length&lt;pts.length||g.length&lt;2) return; ctx.strokeStyle=col; ctx.lineWidth=lw; ctx.beginPath(); ctx.moveTo(g[0].x,g[0].y); for(var i=1;i&lt;g.length;i++) ctx.lineTo(g[i].x,g[i].y); ctx.stroke(); }
+    function dot(p,col){ if(!p) return; ctx.fillStyle=col; ctx.strokeStyle=&#x27;#fff&#x27;; ctx.lineWidth=Math.max(2,H*0.0025); ctx.beginPath(); ctx.arc(p.x,p.y,r,0,6.3); ctx.fill(); ctx.stroke(); }
+    ctx.shadowColor=&#x27;rgba(0,0,0,.5)&#x27;; ctx.shadowBlur=H*0.006;
+    seg([s,h],&#x27;rgba(255,255,255,.55)&#x27;); seg([s,e,w],l.arm); seg([h,k,a],l.leg);
+    ctx.shadowBlur=0; [s,e,w].forEach(function(p){ dot(p,l.arm); }); [h,k,a].forEach(function(p){ dot(p,l.leg); });
+    var fs=Math.round(Math.min(W,H)*0.04);
+    if(o.title){ ctx.font=&#x27;800 &#x27;+Math.round(fs*1.15)+&#x27;px Inter,Helvetica,Arial,sans-serif&#x27;; ctx.textAlign=&#x27;center&#x27;; ctx.textBaseline=&#x27;middle&#x27;; ctx.lineWidth=fs*0.28; ctx.strokeStyle=&#x27;rgba(0,0,0,.6)&#x27;; ctx.strokeText(o.title.toUpperCase(),W/2,H*0.12); ctx.fillStyle=&#x27;#fff&#x27;; ctx.fillText(o.title.toUpperCase(),W/2,H*0.12); }
+    if(l.ph.length){ ctx.font=&#x27;800 &#x27;+Math.round(fs*0.8)+&#x27;px Inter,Helvetica,Arial,sans-serif&#x27;; ctx.textAlign=&#x27;left&#x27;; ctx.textBaseline=&#x27;middle&#x27;;
+      var gap=fs*0.9, ws=l.ph.map(function(t){ return ctx.measureText(t).width+fs*1.1; }), tot=ws.reduce(function(x,y){ return x+y; },0)+gap*(l.ph.length-1), x=(W-tot)/2, y=H*(o.title?0.19:0.13);
+      l.ph.forEach(function(t,i){ var on=i===POSE.phase; ctx.fillStyle=on?l.arm:&#x27;rgba(255,255,255,.35)&#x27;; ctx.beginPath(); ctx.arc(x+fs*0.3,y,fs*0.3,0,6.3); ctx.fill(); ctx.fillStyle=on?&#x27;#fff&#x27;:&#x27;rgba(255,255,255,.6)&#x27;; ctx.shadowColor=&#x27;rgba(0,0,0,.7)&#x27;; ctx.shadowBlur=H*0.006; ctx.fillText(t,x+fs*0.8,y); ctx.shadowBlur=0; x+=ws[i]+gap; }); }
+    ctx.restore();
+  }
+
+  /* ---- demo only: sample photo so the pose feature works without a camera ---- */
+  var SAMPLE={on:false,img:null,raf:0,
+    pts:{11:[.444,.357],13:[.412,.484],15:[.408,.592],23:[.365,.46],25:[.452,.55],27:[.45,.762],
+         12:[.444,.357],14:[.412,.484],16:[.408,.592],24:[.365,.46],26:[.452,.55],28:[.45,.762]}};
+  function sampleStop(){ SAMPLE.on=false; cancelAnimationFrame(SAMPLE.raf); CAM.mirrorSet=null; }
+  function sampleToggle(){
+    if(SAMPLE.on){ sampleStop(); carSync(); startStream(); return; }
+    if(CAM.rec) return;
+    SAMPLE.on=true; CAM.mode=&#x27;photo&#x27;; CAM.mirrorSet=false; CAM.opt.pose=true; CAM.opt.lift=&#x27;dl&#x27;; CAM.opt.title=&#x27;Deadlift setup&#x27;; POSE.phase=1; POSE.side=&#x27;R&#x27;;
+    for(var k in SAMPLE.pts){ POSE.P[+k]={x:SAMPLE.pts[k][0],y:SAMPLE.pts[k][1],v:1,age:0}; }
+    stopStream(); camErr(&#x27;&#x27;); fillWm();
+    if(!SAMPLE.img){ SAMPLE.img=new Image(); SAMPLE.img.src=window.__SAMPLE_IMG; }
+    carSync(); FX.toast(&#x27;Sample photo. Try the phases, the lift list and the line.&#x27;);
+    (function lp(){ if(!SAMPLE.on) return; paint(); SAMPLE.raf=requestAnimationFrame(lp); })();
+  }
+  function samplePaint(){
+    var im=SAMPLE.img; if(!im||!im.naturalWidth) return; var cv=$(&#x27;camv&#x27;), W=im.naturalWidth, H=im.naturalHeight;
+    if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; CAM.ctx=null; }
+    var c=CAM.ctx||(CAM.ctx=cv.getContext(&#x27;2d&#x27;)); c.drawImage(im,0,0,W,H); c.drawImage(overlayLayer(W,H),0,0); drawPose(c,W,H); drawLine(c,W,H,true);
+  }
   function paint(){
+    if(SAMPLE.on){ samplePaint(); return; }
     var v=$(&#x27;camsrc&#x27;), cv=$(&#x27;camv&#x27;); if(!v.videoWidth||!v.videoHeight||v.readyState&lt;2) return;
     if(CAM.fps&gt;70){ var nw=performance.now(); if(nw-(CAM.lp||0)&lt;15) return; CAM.lp=nw; }
     var W=v.videoWidth, H=v.videoHeight; if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; CAM.ctx=null; }
     var ctx=CAM.ctx||(CAM.ctx=cv.getContext(&#x27;2d&#x27;,{alpha:false,desynchronized:true}));
-    drawVid(ctx,v,W,H); ctx.drawImage(overlayLayer(W,H),0,0); drawLine(ctx,W,H,!CAM.rec);
+    drawVid(ctx,v,W,H); ctx.drawImage(overlayLayer(W,H),0,0); poseStep(v); drawPose(ctx,W,H); drawLine(ctx,W,H,!CAM.rec);
   }
   // draw only when the camera has a new frame (no wasted work, no judder)
   function camLoop(){
@@ -1300,21 +1403,24 @@ function utMakeStore(){
     $(&#x27;cam&#x27;).classList.add(&#x27;on&#x27;); document.body.style.overflow=&#x27;hidden&#x27;; CAM.mode=&#x27;photo&#x27;; CAM.facing=&#x27;environment&#x27;; CAM.exact=false; CAM.mirrorSet=null; $(&#x27;cam&#x27;).classList.remove(&#x27;vid&#x27;); carSync(); startStream();
     setTimeout(function(){ var p=document.querySelector(&#x27;#car [data-f=photo]&#x27;); if(p&amp;&amp;p.scrollIntoView) try{ p.scrollIntoView({inline:&#x27;center&#x27;,block:&#x27;nearest&#x27;}); }catch(e){} },60);
   }
-  function closeCam(){ tiltStop(); if(CAM.rec){ try{ CAM.rec.onstop=null; CAM.rec.stop(); }catch(e){} CAM.rec=null; } clearInterval(CAM.tm); stopStream(); $(&#x27;cam&#x27;).classList.remove(&#x27;on&#x27;,&#x27;recording&#x27;); $(&#x27;copt&#x27;).classList.remove(&#x27;on&#x27;); $(&#x27;cres&#x27;).classList.remove(&#x27;on&#x27;); $(&#x27;camstat&#x27;).className=&#x27;stat&#x27;; $(&#x27;camstat&#x27;).textContent=&#x27;&#x27;; document.body.style.overflow=&#x27;&#x27;; FX.snd(&#x27;close&#x27;); }
+  function closeCam(){ if(SAMPLE.on) sampleStop(); tiltStop(); if(CAM.rec){ try{ CAM.rec.onstop=null; CAM.rec.stop(); }catch(e){} CAM.rec=null; } clearInterval(CAM.tm); stopStream(); $(&#x27;cam&#x27;).classList.remove(&#x27;on&#x27;,&#x27;recording&#x27;); $(&#x27;copt&#x27;).classList.remove(&#x27;on&#x27;); $(&#x27;cres&#x27;).classList.remove(&#x27;on&#x27;); $(&#x27;camstat&#x27;).className=&#x27;stat&#x27;; $(&#x27;camstat&#x27;).textContent=&#x27;&#x27;; document.body.style.overflow=&#x27;&#x27;; FX.snd(&#x27;close&#x27;); }
   // carousel below the shutter: Video, Photo, Mirror, Line, Watermark, Logo, Quality
   function fpsChip(){ var c=$(&#x27;camstat&#x27;); if(CAM.rec) return; c.className=&#x27;stat&#x27;; c.textContent=CAM.mode===&#x27;slomo&#x27;?(CAM.fps+&#x27; FPS&#x27;):&#x27;&#x27;; }
   function carSync(){
-    var o=CAM.opt, on={video:CAM.mode===&#x27;video&#x27;,photo:CAM.mode===&#x27;photo&#x27;,slomo:CAM.mode===&#x27;slomo&#x27;,line:o.line,wm:o.wm!==&#x27;none&#x27;,logo:o.logo!==&#x27;none&#x27;,q:o.q===&#x27;4k&#x27;}, bs=$(&#x27;car&#x27;).children;
+    var o=CAM.opt, on={sample:SAMPLE.on,video:CAM.mode===&#x27;video&#x27;,photo:CAM.mode===&#x27;photo&#x27;,slomo:CAM.mode===&#x27;slomo&#x27;,line:o.line,pose:o.pose,wm:o.wm!==&#x27;none&#x27;,logo:o.logo!==&#x27;none&#x27;,q:o.q===&#x27;4k&#x27;}, bs=$(&#x27;car&#x27;).children;
     for(var i=0;i&lt;bs.length;i++){ var f=bs[i].getAttribute(&#x27;data-f&#x27;); bs[i].classList.toggle(&#x27;on&#x27;,!!on[f]); if(f===&#x27;q&#x27;) bs[i].textContent=o.q===&#x27;4k&#x27;?&#x27;4K&#x27;:&#x27;HD&#x27;; }
     $(&#x27;cam&#x27;).classList.toggle(&#x27;vid&#x27;,CAM.mode===&#x27;video&#x27;||CAM.mode===&#x27;slomo&#x27;);
+    if(o.pose) poseLoad(); phaseBuild();
   }
   function camMode(m){ if(CAM.rec||CAM.mode===m) return; var restart=(m===&#x27;slomo&#x27;)||(CAM.mode===&#x27;slomo&#x27;); CAM.mode=m; carSync(); if(restart){ CAM.slowNote=false; startStream(CAM.track&amp;&amp;CAM.track.getSettings().deviceId); } else fpsChip(); }
   $(&#x27;car&#x27;).addEventListener(&#x27;click&#x27;,function(e){
     var b=e.target.closest(&#x27;button[data-f]&#x27;); if(!b) return; var f=b.getAttribute(&#x27;data-f&#x27;), o=CAM.opt;
     try{ b.scrollIntoView({inline:&#x27;center&#x27;,block:&#x27;nearest&#x27;,behavior:&#x27;smooth&#x27;}); }catch(x){}
     FX.snd(&#x27;tick&#x27;); FX.buzz(6);
+    if(f===&#x27;sample&#x27;){ sampleToggle(); return; }
     if(f===&#x27;video&#x27;||f===&#x27;photo&#x27;||f===&#x27;slomo&#x27;) return camMode(f);
     if(f===&#x27;line&#x27;){ o.line=!o.line; saveOpt(); }
+    else if(f===&#x27;pose&#x27;){ o.pose=!o.pose; POSE.phase=-1; saveOpt(); }
     else if(f===&#x27;wm&#x27;||f===&#x27;logo&#x27;){ fillWm(); $(&#x27;copt&#x27;).classList.add(&#x27;on&#x27;); }
     else if(f===&#x27;q&#x27;){ if(CAM.rec||CAM.mode===&#x27;slomo&#x27;) return; o.q=o.q===&#x27;4k&#x27;?&#x27;hd&#x27;:&#x27;4k&#x27;; saveOpt(); carSync(); startStream(CAM.track&amp;&amp;CAM.track.getSettings().deviceId); return; }
     carSync();
@@ -1329,8 +1435,8 @@ function utMakeStore(){
   });
   $(&#x27;camopt&#x27;).addEventListener(&#x27;click&#x27;,function(){ fillWm(); $(&#x27;copt&#x27;).classList.add(&#x27;on&#x27;); FX.snd(&#x27;tick&#x27;); });
   $(&#x27;copt_done&#x27;).addEventListener(&#x27;click&#x27;,function(){ $(&#x27;copt&#x27;).classList.remove(&#x27;on&#x27;); carSync(); });
-  function optChange(){ var o=CAM.opt; o.wm=$(&#x27;o_wm&#x27;).value; o.custom=$(&#x27;o_custom&#x27;).value; o.wpos=$(&#x27;o_wpos&#x27;).value; o.logo=$(&#x27;o_logo&#x27;).value; o.lpos=$(&#x27;o_lpos&#x27;).value; o.line=$(&#x27;o_line&#x27;).checked; $(&#x27;o_custom&#x27;).style.display=o.wm===&#x27;custom&#x27;?&#x27;block&#x27;:&#x27;none&#x27;; saveOpt(); carSync(); }
-  [&#x27;o_wm&#x27;,&#x27;o_custom&#x27;,&#x27;o_wpos&#x27;,&#x27;o_logo&#x27;,&#x27;o_lpos&#x27;,&#x27;o_line&#x27;].forEach(function(id){ $(id).addEventListener(&#x27;input&#x27;,optChange); $(id).addEventListener(&#x27;change&#x27;,optChange); });
+  function optChange(){ var o=CAM.opt; o.wm=$(&#x27;o_wm&#x27;).value; o.custom=$(&#x27;o_custom&#x27;).value; o.wpos=$(&#x27;o_wpos&#x27;).value; o.logo=$(&#x27;o_logo&#x27;).value; o.lpos=$(&#x27;o_lpos&#x27;).value; o.line=$(&#x27;o_line&#x27;).checked; o.pose=$(&#x27;o_pose&#x27;).checked; if(o.lift!==$(&#x27;o_lift&#x27;).value) POSE.phase=-1; o.lift=$(&#x27;o_lift&#x27;).value; o.title=$(&#x27;o_title&#x27;).value; $(&#x27;o_custom&#x27;).style.display=o.wm===&#x27;custom&#x27;?&#x27;block&#x27;:&#x27;none&#x27;; saveOpt(); carSync(); }
+  [&#x27;o_wm&#x27;,&#x27;o_custom&#x27;,&#x27;o_wpos&#x27;,&#x27;o_logo&#x27;,&#x27;o_lpos&#x27;,&#x27;o_line&#x27;,&#x27;o_pose&#x27;,&#x27;o_lift&#x27;,&#x27;o_title&#x27;].forEach(function(id){ $(id).addEventListener(&#x27;input&#x27;,optChange); $(id).addEventListener(&#x27;change&#x27;,optChange); });
   window.addEventListener(&#x27;resize&#x27;,function(){ if(!$(&#x27;cam&#x27;).classList.contains(&#x27;on&#x27;)||CAM.rec||!CAM.stream) return; var p=innerHeight&gt;innerWidth; if(p!==CAM.orient){ CAM.ovk=&#x27;&#x27;; clearTimeout(CAM.rt); CAM.rt=setTimeout(function(){ startStream(CAM.track&amp;&amp;CAM.track.getSettings().deviceId); },350); } });
   (function(){ var cv=$(&#x27;camv&#x27;), drag=false;
     function setX(e){ var r=cv.getBoundingClientRect(), W=cv.width, H=cv.height; if(!W||!H) return; var sc=Math.min(r.width/W,r.height/H), off=(r.width-W*sc)/2, x=(e.clientX-r.left-off)/(W*sc); CAM.opt.lx=Math.max(0,Math.min(1,x)); }
@@ -1339,18 +1445,22 @@ function utMakeStore(){
     cv.addEventListener(&#x27;pointerup&#x27;,function(){ if(drag){ drag=false; saveOpt(); } });
     cv.addEventListener(&#x27;pointercancel&#x27;,function(){ drag=false; }); })();
   function stamp(){ return &#x27;unified-vision-&#x27;+new Date(Date.now()+10*3600*1000).toISOString().replace(/[-:T]/g,&#x27;&#x27;).slice(0,14); }
-  function exportCanvas(){ var v=$(&#x27;camsrc&#x27;), f=frameSize(v), c=document.createElement(&#x27;canvas&#x27;); c.width=f.W; c.height=f.H; var x=c.getContext(&#x27;2d&#x27;); drawVid(x,v,f.W,f.H); x.drawImage(overlayLayer(f.W,f.H),0,0); drawLine(x,f.W,f.H,false); return c; }
+  function exportCanvas(){ if(SAMPLE.on){ var c9=document.createElement(&#x27;canvas&#x27;), im=SAMPLE.img; c9.width=im.naturalWidth; c9.height=im.naturalHeight; var x9=c9.getContext(&#x27;2d&#x27;); x9.drawImage(im,0,0); x9.drawImage(overlayLayer(c9.width,c9.height),0,0); drawPose(x9,c9.width,c9.height); drawLine(x9,c9.width,c9.height,false); return c9; } var v=$(&#x27;camsrc&#x27;), f=frameSize(v), c=document.createElement(&#x27;canvas&#x27;); c.width=f.W; c.height=f.H; var x=c.getContext(&#x27;2d&#x27;); drawVid(x,v,f.W,f.H); x.drawImage(overlayLayer(f.W,f.H),0,0); drawPose(x,f.W,f.H); drawLine(x,f.W,f.H,false); return c; }
   function showRes(blob,type,ext){ CAM.res={blob:blob,name:stamp()+&#x27;.&#x27;+ext,type:type}; if(CAM.resUrl) URL.revokeObjectURL(CAM.resUrl); var url=URL.createObjectURL(blob); CAM.resUrl=url; $(&#x27;cresm&#x27;).innerHTML=type.indexOf(&#x27;video&#x27;)===0?&#x27;&lt;video src=&quot;&#x27;+url+&#x27;&quot; controls playsinline autoplay loop muted&gt;&lt;/video&gt;&#x27;:&#x27;&lt;img src=&quot;&#x27;+url+&#x27;&quot; alt=&quot;&quot;&gt;&#x27;; $(&#x27;cres&#x27;).classList.add(&#x27;on&#x27;);
     var sp=$(&#x27;cspd&#x27;), isv=type.indexOf(&#x27;video&#x27;)===0;
     if(isv&amp;&amp;CAM.recSlo){ var base=Math.min(1,30/(CAM.recFps||30)), opts=[1,0.5,0.25,0.125], pick=opts.reduce(function(a,b){ return Math.abs(b-base)&lt;Math.abs(a-base)?b:a; });
       sp.innerHTML=opts.map(function(x){ return &#x27;&lt;button type=&quot;button&quot; data-r=&quot;&#x27;+x+&#x27;&quot;&#x27;+(x===pick?&#x27; class=&quot;on&quot;&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+(x===1?&#x27;1\u00d7&#x27;:(x===0.5?&#x27;\u00bd\u00d7&#x27;:(x===0.25?&#x27;\u00bc\u00d7&#x27;:&#x27;\u215b\u00d7&#x27;)))+&#x27;&lt;/button&gt;&#x27;; }).join(&#x27;&#x27;); sp.style.display=&#x27;flex&#x27;;
       var vv=$(&#x27;cresm&#x27;).querySelector(&#x27;video&#x27;); if(vv){ vv.playbackRate=pick; vv.addEventListener(&#x27;loadedmetadata&#x27;,function(){ vv.playbackRate=pick; }); } }
     else { sp.style.display=&#x27;none&#x27;; sp.innerHTML=&#x27;&#x27;; }
+    var sw=$(&#x27;cspw&#x27;); if(isv){ var v0=$(&#x27;cresm&#x27;).querySelector(&#x27;video&#x27;), r0=(isv&amp;&amp;CAM.recSlo)?v0.playbackRate:1; sw.style.display=&#x27;block&#x27;; setSpd(r0,false); } else sw.style.display=&#x27;none&#x27;;
     var t=$(&#x27;camthumb&#x27;); t.style.visibility=&#x27;visible&#x27;; if(type.indexOf(&#x27;image&#x27;)===0) t.style.backgroundImage=&#x27;url(&#x27;+url+&#x27;)&#x27;; else t.style.backgroundImage=&#x27;none&#x27;; }
-  $(&#x27;cspd&#x27;).addEventListener(&#x27;click&#x27;,function(e){ var b=e.target.closest(&#x27;button[data-r]&#x27;); if(!b) return; var vv=$(&#x27;cresm&#x27;).querySelector(&#x27;video&#x27;); if(vv) vv.playbackRate=parseFloat(b.getAttribute(&#x27;data-r&#x27;)); var bs=$(&#x27;cspd&#x27;).children; for(var i=0;i&lt;bs.length;i++) bs[i].classList.toggle(&#x27;on&#x27;,bs[i]===b); FX.snd(&#x27;tick&#x27;); });
+  // slider: drag to slow the review down (0.1x) or speed it up (2x)
+  function setSpd(r,apply){ r=Math.max(0.1,Math.min(2,r)); $(&#x27;cspr&#x27;).value=r; $(&#x27;cspv&#x27;).textContent=(Math.round(r*100)/100)+&#x27;×&#x27;; if(apply!==false){ var vv=$(&#x27;cresm&#x27;).querySelector(&#x27;video&#x27;); if(vv) vv.playbackRate=r; } }
+  $(&#x27;cspr&#x27;).addEventListener(&#x27;input&#x27;,function(){ setSpd(parseFloat(this.value)); var bs=$(&#x27;cspd&#x27;).children; for(var i=0;i&lt;bs.length;i++) bs[i].classList.remove(&#x27;on&#x27;); });
+  $(&#x27;cspd&#x27;).addEventListener(&#x27;click&#x27;,function(e){ var b=e.target.closest(&#x27;button[data-r]&#x27;); if(!b) return; var vv=$(&#x27;cresm&#x27;).querySelector(&#x27;video&#x27;); if(vv) vv.playbackRate=parseFloat(b.getAttribute(&#x27;data-r&#x27;)); setSpd(parseFloat(b.getAttribute(&#x27;data-r&#x27;)),false); var bs=$(&#x27;cspd&#x27;).children; for(var i=0;i&lt;bs.length;i++) bs[i].classList.toggle(&#x27;on&#x27;,bs[i]===b); FX.snd(&#x27;tick&#x27;); });
   $(&#x27;camthumb&#x27;).addEventListener(&#x27;click&#x27;,function(){ if(CAM.res) $(&#x27;cres&#x27;).classList.add(&#x27;on&#x27;); });
   $(&#x27;shut&#x27;).addEventListener(&#x27;click&#x27;,function(){
-    if(!CAM.stream) return; FX.unlock();
+    if(!CAM.stream&amp;&amp;!SAMPLE.on) return; FX.unlock();
     if(CAM.mode===&#x27;photo&#x27;){ FX.snd(&#x27;tick&#x27;); FX.buzz(15); var cv=$(&#x27;camv&#x27;); cv.style.opacity=.3; setTimeout(function(){ cv.style.opacity=1; },90); exportCanvas().toBlob(function(b){ if(b) showRes(b,&#x27;image/jpeg&#x27;,&#x27;jpg&#x27;); },&#x27;image/jpeg&#x27;,.93); return; }
     if(CAM.rec){ CAM.rec.stop(); return; }
     if(!window.MediaRecorder||!$(&#x27;camv&#x27;).captureStream){ camErr(&#x27;Video recording is not supported in this browser. Use Photo, or update your browser.&#x27;); return; }
@@ -2904,7 +3014,7 @@ footer{background:var(--panel); border-top:1px solid var(--line); padding:80px 0
       <li><b>Centralized communication.</b> Updates, coach notes (no more separate notes app) and the weekly schedule in one place, edited from a staff dashboard.</li>
       <li><b>Alerts that actually arrive.</b> Publishing sends a push alert to installed phones and an email to every coach, with a plain-language list of what changed.</li>
       <li><b>Floor timer built for group fitness.</b> AMRAP, EMOM and countdown clocks with sound, for when a coach is away from the wall clock. The native phone timer could not do this.</li>
-      <li><b>Coach's eye camera.</b> Built because stock phone camera apps fell short. A vertical reference plane (a movable line) demonstrates effective coaching on every lift, with mirror and zoom, so coaches can record technique for clients.</li>
+      <li><b>Coach's eye camera.</b> Built because stock phone camera apps fell short. A vertical reference plane (a movable line) demonstrates effective coaching on every lift, with mirror and zoom, so coaches can record technique for clients. A Pose mode tracks joint positions on the phone and draws colored lines on the lifter, with tap-to-mark phases such as DIP, DRIVE and CATCH and a slider to slow a clip down for review. Nothing is uploaded. It does not measure angles or flag faults yet.</li>
       <li><b>Recognition built in.</b> Clips and photos carry a watermark of the coach's name and the gym logo, so every post a coach shares on social channels builds recognition for both.</li>
       <li><b>Time off.</b> Coaches add leave from their phone, and the office is notified.</li>
       <li><b>Installs like an app.</b> Added to the home screen, signed in by a private link, with guided install steps for iPhone and Android.</li>
@@ -2919,7 +3029,7 @@ footer{background:var(--panel); border-top:1px solid var(--line); padding:80px 0
   var S=window.__UT, stage=root.querySelector('#ut-stage'), demos=root.querySelector('#ut-demos'), tryEl=root.querySelector('#ut-try');
   var paneS=root.querySelector('#pane-staff'), paneA=root.querySelector('#pane-admin'), fS=root.querySelector('#ut-f-staff'), fA=root.querySelector('#ut-f-admin');
   var TRY={
-    staff:['<b>Updates.</b> Scroll the bulletin and tap a post to read it. Pinned posts stay on top.','<b>Schedule.</b> Open the Schedule tab, browse the week and tap a class. Your own shifts are highlighted.','<b>Camera.</b> Tap Camera. It is a coach\'s eye tool: a movable reference line, mirror, zoom and a Unified watermark. Allow the camera when asked.','<b>Leave.</b> Open Leave, pick dates and add a request. It lands on the calendar. Remove it again from the list.','<b>Pick a coach.</b> Use the name picker at the top to see another coach\'s shifts.'],
+    staff:['<b>Updates.</b> Scroll the bulletin and tap a post to read it. Pinned posts stay on top.','<b>Schedule.</b> Open the Schedule tab, browse the week and tap a class. Your own shifts are highlighted.','<b>Camera.</b> Tap Camera, then <b>Sample</b> in the strip under the shutter. A deadlift photo opens with joint lines on the lifter. Tap a phase, change the lift in the sliders menu, drag the line, then press the shutter. No camera needed. Or allow your camera to track yourself live.','<b>Leave.</b> Open Leave, pick dates and add a request. It lands on the calendar. Remove it again from the list.','<b>Pick a coach.</b> Use the name picker at the top to see another coach\'s shifts.'],
     admin:['<b>Schedule.</b> Pick a week, then assign coaches to each class. Add or remove classes.','<b>Updates and notes.</b> Write a post, then press <b>Publish to Staff</b> with the alert box ticked.','<b>Staff and link.</b> See the roster, staff emails and the private team link.','<b>Leave.</b> Add or remove time off for any coach.','Switch to <b>Both, side by side</b> to watch the staff phone ping when you publish.'],
     both:['In the dashboard, open <b>Updates and notes</b>, edit or add a post.','Press <b>Publish to Staff</b> with the alert box ticked.','Watch the phone: it pings and the new update appears at the top.','On the phone, add leave, then check the dashboard\'s Leave tab.']
   };
@@ -2950,6 +3060,17 @@ footer{background:var(--panel); border-top:1px solid var(--line); padding:80px 0
 </section>
 
   </div>
+
+  <section class="th-pose" aria-labelledby="th-pose-h">
+    <h2 id="th-pose-h">Pose: joint lines on the lift</h2>
+    <p class="lede">Coach's Eye can now track a lifter's joints. The phone finds the shoulder, elbow, wrist, hip, knee and ankle and draws colored lines through them. Each lift has its own colors and phase labels, and the coach taps the phase as it happens. The lines, the coach's name and the gym logo are part of the photo or video.</p>
+    <div class="pz">
+      <figure><img src="images/pose-sample.jpg" width="1200" height="800" loading="lazy" alt="A lifter in the setup position for a deadlift, side view, with no overlay."><figcaption>The photo as shot<span>Plain sample, side view.</span></figcaption></figure>
+      <figure><img src="images/pose-deadlift.jpg" width="1200" height="800" loading="lazy" alt="The same deadlift photo with red arm lines, orange leg lines, a title, and the phases SET, PULL and LOCKOUT with PULL lit."><figcaption>Deadlift, Pose on<span>Arm in red, leg in orange. PULL is lit.</span></figcaption></figure>
+      <figure><img src="images/pose-pushpress-colors.jpg" width="1200" height="800" loading="lazy" alt="The same photo with green arm lines, purple leg lines and the phases DIP, DRIVE and PRESS."><figcaption>Push press colors<span>Green arm, purple leg. A preview of the colors and phases on the same photo.</span></figcaption></figure>
+    </div>
+    <p class="lim">Try it in the demo above: Camera, then Sample. Pose tracks joint positions on the phone and uploads nothing. It does not measure angles or flag faults yet, and live tracking is not reliable on fast Olympic lifts, where the bar and plates block the body. A review mode for recorded clips is planned.</p>
+  </section>
 </div>
 
 <section class="contact">
