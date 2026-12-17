@@ -239,7 +239,7 @@
   <section class="fx-hero">
     <p class="fx-tag">Funnel walkthrough: the Select Care campaign</p>
     <h1>From Instagram comment to enrolled member</h1>
-    <p class="fx-lede">I designed and built this funnel for Unified, the gym I own in Guam. It runs a niche campaign: it targets only Select Care insurance holders, during their open enrollment window. A comment on Instagram or Facebook starts a ManyChat conversation, and every person who starts one is captured as a lead. The conversation sends them to an enrollment page on our site. From there each lead goes into the CRM, where it is qualified and moved into an email marketing flow. Tap through the six steps to see what each tool does and where a person still has to step in.</p>
+    <p class="fx-lede">I designed and built this funnel for Unified, the gym I own in Guam. It runs a niche campaign: it targets only Select Care insurance holders, during their open enrollment window. A comment on Instagram or Facebook starts a ManyChat conversation, and every person who starts one is captured as a lead. The conversation sends them to an enrollment page on our site. From there each lead goes into the CRM and is sorted as cold or warm. Cold leads get a nurture drip. Warm leads get a direct sales sequence. Tap through the six steps to see what each tool does and where a person still has to step in.</p>
     <p class="fx-built">Built with ManyChat, Meta Pixel, Google Apps Script, Google Sheets, CRM email automations and a gym management platform with a built-in CRM (like Wodify, Mindbody or Glofox)</p>
     <h2 class="fx-sys">How the system is wired</h2>
     <div class="fx-mapbox">
@@ -354,7 +354,7 @@ var S=[
  {k:'Enroll',d:'Website landing',nodes:['mc','lp','ef','px'],edges:['mc-ef','lp-ef','ef-px'],screen:'form',
   live:false,hint:'Preview only. This is what the link opens on their phone.',
   kick:'Step 4 of 6',h:'The website is where the sale closes',
-  p:'The link opens the Select Care enrollment form with the plan already chosen. It collects the member ID, an insurance card photo and a signature. Billed plans add a payment step. A separate landing page serves the free Weekday Wellness classes, and the Meta Pixel records every visit for retargeting.',
+  p:'The link opens a landing page that explains the offer and leads into the Select Care enrollment form, with the plan already chosen. It collects the member ID, an insurance card photo and a signature. Billed plans add a payment step. A separate landing page serves the free Weekday Wellness classes, and the Meta Pixel records every visit for retargeting.',
   chips:['Plan prefilled from the link','UTM tracking','Protected payment step','Bot protection','Meta Pixel'],
   now:[['a','The form opens set to the right plan, with the source tracked.'],['a','Weekday Wellness redirects to class booking a few seconds after submit.'],['a','Visitors who do not finish go into a retargeting audience.']],
   fut:[['a','Same, with stronger bot protection.'],['p','Unfinished forms trigger a reminder DM inside the 24-hour window.']]},
@@ -362,15 +362,15 @@ var S=[
   live:false,hint:'Preview only. This is what lands in the inbox and the sheet.',
   kick:'Step 5 of 6',h:'Every submission lands in two places, then the CRM',
   p:'A Google Apps Script receives the form, checks it, emails the signed PDF and card photos to the team inbox, and writes a row to the Select Care sheet on the tab for that plan. This is where manual work starts today: staff read the email and unlock class booking in the CRM by hand.',
-  chips:['Email with attachments','Sheet row per plan tab','Lead qualified in the CRM','Protected file for billed plans'],
-  now:[['a','Email and sheet row created instantly.'],['m','Staff read the email and unlock booking in the CRM.'],['a','In the CRM, the lead is qualified and moved into the right email flow.'],['m','Billed plans: staff set up billing by hand.']],
+  chips:['Email with attachments','Sheet row per plan tab','Lead sorted cold or warm in the CRM','Protected file for billed plans'],
+  now:[['a','Email and sheet row created instantly.'],['m','Staff read the email and unlock booking in the CRM.'],['a','In the CRM, the lead is sorted as cold or warm and moved into the right flow.'],['m','Billed plans: staff set up billing by hand.']],
   fut:[['a','Email and sheet row created instantly.'],['p','Member record created and booking unlocked in the CRM automatically.'],['p','Billed plans flow to the payment system without re-keying.']]},
  {k:'Nurture',d:'Follow-up and renewals',nodes:['mc','px','ig','fb','gf','as','en'],edges:['px-ig','px-fb','as-mc','em-gf','gf-en'],screen:'nurture',
   live:false,hint:'Preview only. This plays out over days, not seconds.',
   kick:'Step 6 of 6',h:'Email and DM follow-up that does not depend on memory',
-  p:'Today ManyChat sends one follow-up 20 hours after the link if it was not clicked, which keeps it inside the 24-hour messaging window on Instagram. Qualified leads in the CRM move into an email marketing flow that keeps nurturing them toward joining and staying. The Pixel keeps the offer in front of people who visited. After enrollment, BASE booking and plan-year renewals still rely on staff.',
-  chips:['20-hour follow-up','CRM email flow','Retargeting audiences','BASE upsell','Renewal by plan year'],
-  now:[['a','A 20-hour follow-up goes out if the link was not clicked.'],['a','Qualified leads get the CRM email marketing flow.'],['m','BASE booking is handled in a follow-up conversation.'],['m','Renewals: members resubmit and staff update the CRM (Federal in January, Gov Guam in October).']],
+  p:'Today ManyChat sends one follow-up 20 hours after the link if it was not clicked, which keeps it inside the 24-hour messaging window on Instagram. In the CRM, cold leads move into a nurture drip and warm leads get a direct sales sequence. The Pixel keeps the offer in front of people who visited. After enrollment, BASE booking and plan-year renewals still rely on staff.',
+  chips:['20-hour follow-up','Nurture drip for cold leads','Direct sales for warm leads','Retargeting audiences','BASE upsell','Renewal by plan year'],
+  now:[['a','A 20-hour follow-up goes out if the link was not clicked.'],['a','Cold leads get a nurture drip. Warm leads get a direct sales sequence.'],['m','BASE booking is handled in a follow-up conversation.'],['m','Renewals: members resubmit and staff update the CRM (Federal in January, Gov Guam in October).']],
   fut:[['p','Enrollment sends a welcome DM and a first-class booking link.'],['p','The BASE offer and a reminder go out on a schedule to members tagged new.'],['p','Renewal reminders go out ahead of each plan year with a prefilled link.'],['p','No booking in 14 days triggers a check-in.']]}
 ];
 var R=[

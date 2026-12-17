@@ -71,7 +71,7 @@
     <span class="feat-copy">
       <span class="feat-t">Featured walkthrough</span>
       <span class="feat-h">From Instagram comment to enrolled member</span>
-      <span class="feat-p">Click through a funnel I built and run. Instagram and Facebook comments become leads, a DM qualifies them, and the CRM moves them into an email marketing flow. Answer the DM yourself and see each step.</span>
+      <span class="feat-p">Click through a funnel I built and run. Instagram and Facebook comments become leads, a DM sends them to a landing page that explains the offer, and a form captures them. The CRM then runs a nurture drip for cold leads and a direct sales sequence for warm ones. Answer the DM yourself and see each step.</span>
       <span class="feat-steps" aria-hidden="true"><i>Post</i><i>Trigger</i><i>Qualify</i><i>Enroll</i><i>Process</i><i>Nurture</i></span>
       <span class="feat-btn">Open the funnel walkthrough</span>
     </span>
@@ -84,8 +84,8 @@
   <section class="cap" aria-labelledby="cap-h">
     <h2 id="cap-h">What I can build, and where the proof is</h2>
     <ul class="cap-grid">
-      <li><a href="#capture"><b>Lead capture</b><span>A comment or message starts a conversation that asks two questions and offers a free class.</span><i>See the DM flow</i></a></li>
-      <li><a href="select-care-funnel.html"><b>Lifecycle and email follow-up</b><span>Qualified leads move from ManyChat into the CRM and an email marketing flow.</span><i>Open the walkthrough</i></a></li>
+      <li><a href="#capture"><b>Lead capture</b><span>A comment or message starts a DM that sends people to a landing page and a form.</span><i>See the DM flow</i></a></li>
+      <li><a href="select-care-funnel.html"><b>Lifecycle and email follow-up</b><span>Cold leads get a nurture drip. Warm leads get a direct sales sequence.</span><i>Open the walkthrough</i></a></li>
       <li><a href="#season"><b>Seasonal campaigns</b><span>One keyword, one landing page and a timed follow-up for people who have not acted.</span><i>See the flow</i></a></li>
       <li><a href="#site"><b>Landing pages and offers</b><span>One page per offer, switched on and off from an admin screen.</span><i>See the site</i></a></li>
       <li><a href="#enroll"><b>Enrollment and billing</b><span>Sign-up, waivers and fee from a phone, plus a set path for failed payments.</span><i>See enrollment</i></a></li>
@@ -96,22 +96,22 @@
   <section class="block" id="capture">
     <div>
       <p class="tag">Lead capture and follow-up</p>
-      <h2>An Instagram DM that qualifies and books</h2>
-      <p>People ask about a program in the comments or in a DM. I built the automation that answers right away, asks two questions, and offers a free Test Drive class, so a coach only steps in when someone is ready.</p>
+      <h2>From an Instagram keyword to a form</h2>
+      <p>People comment a keyword or send a DM. I built the automation that answers right away and sends them to a landing page that explains the offer. The page leads into a form, and the CRM follows up based on whether the lead is cold or warm.</p>
       <p>Each offer has its own keyword in ManyChat: the BRIK program, Black Friday early access, three free holiday classes, and coach hiring.</p>
     </div>
     <ol class="flow">
       <li><span class="n">1</span><div><h3>A keyword starts it</h3><p>Someone comments or messages the word BRIK.</p></div></li>
-      <li><span class="n">2</span><div><h3>Two quick taps</h3><p>The first question asks their goal. The second asks where they are in their training.</p><div class="chips"><span>Get stronger</span><span>Build my engine</span><span>Train for HYROX</span><span>All of it</span></div></div></li>
-      <li><span class="n">3</span><div><h3>A plain explanation</h3><p>The reply changes with their answers and explains what BRIK is and who it fits.</p></div></li>
-      <li><span class="n">4</span><div><h3>One clear offer</h3><p>Book a Test Drive, ask a question, or not right now.</p></div></li>
-      <li><span class="n">5</span><div><h3>Hand-off and a nudge</h3><p>The lead is tagged, a coach is notified and a phone number is captured. A day later, anyone who has not booked gets a short reminder.</p></div></li>
+      <li><span class="n">2</span><div><h3>A DM sends the link</h3><p>ManyChat replies right away and sends the person to the landing page for that offer.</p></div></li>
+      <li><span class="n">3</span><div><h3>A page that explains</h3><p>The landing page explains what the program is and who it fits.</p></div></li>
+      <li><span class="n">4</span><div><h3>A short form</h3><p>The page leads into a form. Submitting it adds the person to the CRM.</p></div></li>
+      <li><span class="n">5</span><div><h3>Cold or warm</h3><p>Cold leads get a nurture drip. Warm leads get a direct sales sequence.</p></div></li>
     </ol>
     <div class="try" id="try">
       <div class="try-head">
         <p class="tag">Try it</p>
         <h3>Tap through the DM</h3>
-        <p>A simplified version of the live flow. Pick an answer and watch what the system does behind the scenes.</p>
+        <p>A simplified version of the live flow. Tap through it and watch what the system does behind the scenes.</p>
       </div>
       <div class="try-grid">
         <div class="phone" role="group" aria-label="Example direct message conversation">
@@ -283,23 +283,13 @@
         log=document.getElementById("log"),again=document.getElementById("again");
     if(!thread||!replies||!log||!again){return;}
     var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var GOALS=[
-      {k:"strength",t:"Get stronger",r:"BRIK is Unified's group program. It puts strength first and builds conditioning on top of it. The free Strength Primer explains how our coaches think about it."},
-      {k:"engine",t:"Build my engine",r:"BRIK is Unified's group program for hybrid training, so strength and conditioning share the same week."},
-      {k:"hyrox",t:"Train for HYROX",r:"BRIK suits HYROX preparation. The Saturday Tester sessions are built around race prep."},
-      {k:"all",t:"All of it",r:"BRIK is Unified's group program for hybrid training. It covers strength, conditioning and HYROX style preparation."}
+    var PAGE=[{t:"Open the page"}];
+    var FORM=[{t:"Fill in the form"}];
+    var LEADS=[
+      {t:"Show a cold lead",r:"Thanks for signing up. You will get a series of short emails that explain how the program works.",l:["Tagged cold","Nurture drip starts"]},
+      {t:"Show a warm lead",r:"Thanks for signing up. A direct offer to start is on its way.",l:["Tagged warm","Direct sales sequence starts"]}
     ];
-    var LEVELS=[
-      {t:"Just starting",r:"New to this? Start with a Test Drive class and a coach will place you."},
-      {t:"Already training",r:"If you already train, a coach will show you where you fit."},
-      {t:"Training for an event",r:"If you have an event coming up, tell the coach the date."}
-    ];
-    var OFFERS=[
-      {t:"Book a Test Drive",r:"Great. Pick a time on the booking page and a coach will confirm.",l:["Coach notified","Phone number captured","No reminder needed"]},
-      {t:"Ask a question",r:"Send it here and a coach will reply.",l:["Coach notified","Phone number captured"]},
-      {t:"Not right now",r:"No problem. The offer stays open if you change your mind.",l:["Phone number captured","Reminder queued for the next day"]}
-    ];
-    var goal=null,level=null,timer=null;
+    var timer=null;
     function say(who,text){
       var b=document.createElement("p");b.className="bub "+who;b.textContent=text;thread.appendChild(b);
       thread.scrollTop=thread.scrollHeight;
@@ -325,21 +315,19 @@
       timer=setTimeout(function(){thread.removeChild(d);say("bot",text);if(next){next();}},650);
     }
     function start(){
-      clearTimeout(timer);thread.innerHTML="";log.innerHTML="";clearReplies();again.hidden=true;goal=null;level=null;
+      clearTimeout(timer);thread.innerHTML="";log.innerHTML="";clearReplies();again.hidden=true;
       say("me","BRIK");note("Keyword BRIK received");
-      bot("Thanks for asking about BRIK. What are you after?",function(){
-        choices(GOALS,function(g){
-          goal=g;say("me",g.t);note("Goal saved: "+g.t);
-          bot("Got it. Where are you in your training?",function(){
-            choices(LEVELS,function(l){
-              level=l;say("me",l.t);note("Training level saved: "+l.t);
-              bot(goal.r+" "+level.r,function(){
-                bot("What would you like to do next?",function(){
-                  choices(OFFERS,function(o){
-                    say("me",o.t);clearReplies();
-                    o.l.forEach(note);
-                    bot(o.r,function(){again.hidden=false;});
-                  });
+      bot("Thanks for asking about BRIK. This short page explains what it is and who it fits.",function(){
+        choices(PAGE,function(p){
+          say("me",p.t);note("Landing page opened");
+          bot("The page explains the program, then asks for a few details so we can follow up.",function(){
+            choices(FORM,function(f){
+              say("me",f.t);note("Form submitted");note("Lead added to the CRM");
+              bot("Thanks. You are in. What happens next depends on the lead.",function(){
+                choices(LEADS,function(o){
+                  say("me",o.t);clearReplies();
+                  o.l.forEach(note);
+                  bot(o.r,function(){again.hidden=false;});
                 });
               });
             });
