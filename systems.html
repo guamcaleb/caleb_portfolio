@@ -71,7 +71,7 @@
     <span class="feat-copy">
       <span class="feat-t">Featured walkthrough</span>
       <span class="feat-h">From Instagram comment to enrolled member</span>
-      <span class="feat-p">Click through a funnel I built and run. Instagram and Facebook comments become leads, a DM sends them to a landing page that explains the offer, and a form captures them. The CRM then runs a nurture drip for cold leads and a direct sales sequence for warm ones. Answer the DM yourself and see each step.</span>
+      <span class="feat-p">Click through a funnel I built and run. Instagram and Facebook comments become leads, a DM asks a couple of questions to check they fit, a landing page educates them, and a form captures them. The CRM then runs a nurture drip for cold leads, who need more information, and a direct sales sequence for warm leads, who are ready to buy. Answer the DM yourself and see each step.</span>
       <span class="feat-steps" aria-hidden="true"><i>Post</i><i>Trigger</i><i>Qualify</i><i>Enroll</i><i>Process</i><i>Nurture</i></span>
       <span class="feat-btn">Open the funnel walkthrough</span>
     </span>
@@ -84,8 +84,8 @@
   <section class="cap" aria-labelledby="cap-h">
     <h2 id="cap-h">What I can build, and where the proof is</h2>
     <ul class="cap-grid">
-      <li><a href="#capture"><b>Lead capture</b><span>A comment or message starts a DM that sends people to a landing page and a form.</span><i>See the DM flow</i></a></li>
-      <li><a href="select-care-funnel.html"><b>Lifecycle and email follow-up</b><span>Cold leads get a nurture drip. Warm leads get a direct sales sequence.</span><i>Open the walkthrough</i></a></li>
+      <li><a href="#capture"><b>Lead capture</b><span>A comment or message starts a DM that checks whether the person fits, then sends them to a landing page and a form.</span><i>See the DM flow</i></a></li>
+      <li><a href="select-care-funnel.html"><b>Lifecycle and email follow-up</b><span>Cold leads need more education and get a nurture drip. Warm leads are ready to buy and get a direct sales sequence.</span><i>Open the walkthrough</i></a></li>
       <li><a href="#season"><b>Seasonal campaigns</b><span>One keyword, one landing page and a timed follow-up for people who have not acted.</span><i>See the flow</i></a></li>
       <li><a href="#site"><b>Landing pages and offers</b><span>One page per offer, switched on and off from an admin screen.</span><i>See the site</i></a></li>
       <li><a href="#enroll"><b>Enrollment and billing</b><span>Sign-up, waivers and fee from a phone, plus a set path for failed payments.</span><i>See enrollment</i></a></li>
@@ -97,15 +97,16 @@
     <div>
       <p class="tag">Lead capture and follow-up</p>
       <h2>From an Instagram keyword to a form</h2>
-      <p>People comment a keyword or send a DM. I built the automation that answers right away and sends them to a landing page that explains the offer. The page leads into a form, and the CRM follows up based on whether the lead is cold or warm.</p>
-      <p>Each offer has its own keyword in ManyChat: the BRIK program, Black Friday early access, three free holiday classes, and coach hiring.</p>
+      <p>People comment a keyword or send a DM. I built the automation that answers right away and asks a couple of questions to see if the person is a fit. Qualified people go to a landing page that educates them on the offer. The page leads into a form, and the CRM follows up based on whether the lead is cold or warm.</p>
+      <p>Each offer has its own keyword in the ManyChat/CRM platform: the BRIK program, Black Friday early access, three free holiday classes, and coach hiring.</p>
     </div>
     <ol class="flow">
       <li><span class="n">1</span><div><h3>A keyword starts it</h3><p>Someone comments or messages the word BRIK.</p></div></li>
-      <li><span class="n">2</span><div><h3>A DM sends the link</h3><p>ManyChat replies right away and sends the person to the landing page for that offer.</p></div></li>
-      <li><span class="n">3</span><div><h3>A page that explains</h3><p>The landing page explains what the program is and who it fits.</p></div></li>
+      <li><span class="n">2</span><div><h3>Two quick questions</h3><p>The DM asks a couple of taps to check the person fits the program.</p></div></li>
+      <li><span class="n">3</span><div><h3>A page that educates</h3><p>Fits go to the landing page, which explains what the program is and who it is for.</p></div></li>
       <li><span class="n">4</span><div><h3>A short form</h3><p>The page leads into a form. Submitting it adds the person to the CRM.</p></div></li>
-      <li><span class="n">5</span><div><h3>Cold or warm</h3><p>Cold leads get a nurture drip. Warm leads get a direct sales sequence.</p></div></li>
+      <li><span class="n">5</span><div><h3>Cold leads: nurture</h3><p>They are interested but need more information and convincing, so they get a nurture drip.</p></div></li>
+      <li><span class="n">6</span><div><h3>Warm leads: direct sales</h3><p>They are ready to buy and comparing options, so they get a direct sales sequence.</p></div></li>
     </ol>
     <div class="try" id="try">
       <div class="try-head">
@@ -125,7 +126,7 @@
           <button class="again" id="again" type="button" hidden>Start over</button>
         </div>
       </div>
-      <p class="try-cap">Illustration. The wording is simplified. The live flow runs in ManyChat.</p>
+      <p class="try-cap">Illustration. The wording is simplified. The live flow runs in the ManyChat/CRM platform.</p>
     </div>
     <a class="case" href="select-care-funnel.html" data-goatcounter-click="funnel-open">
       <span class="case-t">Funnel walkthrough</span>
@@ -283,10 +284,12 @@
         log=document.getElementById("log"),again=document.getElementById("again");
     if(!thread||!replies||!log||!again){return;}
     var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var GOALS=[{t:"Lose weight"},{t:"Build strength"},{t:"Get fit for sport"}];
+    var LEVELS=[{t:"Brand new"},{t:"Some experience"},{t:"Trained for years"}];
     var PAGE=[{t:"Open the page"}];
     var FORM=[{t:"Fill in the form"}];
     var LEADS=[
-      {t:"Show a cold lead",r:"Thanks for signing up. You will get a series of short emails that explain how the program works.",l:["Tagged cold","Nurture drip starts"]},
+      {t:"Show a cold lead",r:"Thanks for signing up. You will get a series of short emails that explain how the program works and answer common questions.",l:["Tagged cold","Nurture drip starts"]},
       {t:"Show a warm lead",r:"Thanks for signing up. A direct offer to start is on its way.",l:["Tagged warm","Direct sales sequence starts"]}
     ];
     var timer=null;
@@ -317,7 +320,13 @@
     function start(){
       clearTimeout(timer);thread.innerHTML="";log.innerHTML="";clearReplies();again.hidden=true;
       say("me","BRIK");note("Keyword BRIK received");
-      bot("Thanks for asking about BRIK. This short page explains what it is and who it fits.",function(){
+      bot("Thanks for asking about BRIK. What is your main goal?",function(){
+       choices(GOALS,function(g){
+        say("me",g.t);note("Goal: "+g.t);
+        bot("And how much training experience do you have?",function(){
+         choices(LEVELS,function(lv){
+          say("me",lv.t);note("Experience: "+lv.t);note("Qualified as a fit");
+          bot("Good fit. This short page explains the program and who it is for.",function(){
         choices(PAGE,function(p){
           say("me",p.t);note("Landing page opened");
           bot("The page explains the program, then asks for a few details so we can follow up.",function(){
@@ -333,6 +342,10 @@
             });
           });
         });
+         });
+        });
+       });
+      });
       });
     }
     again.addEventListener("click",start);

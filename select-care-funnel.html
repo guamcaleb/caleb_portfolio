@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comment to enrolled member: the Select Care funnel | Caleb Barretto</title>
-<meta name="description" content="A walkthrough of the Instagram and Facebook funnel I built for Unified: a ManyChat conversation that qualifies people, sends them to an enrollment page, and routes every submission to the team. Includes the live flow.">
+<meta name="description" content="A walkthrough of the Instagram and Facebook funnel I built for Unified: a ManyChat/CRM platform conversation that qualifies people, sends them to an enrollment page, and routes every submission to the team. Includes the live flow.">
 <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
@@ -17,7 +17,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://caleb-barretto.com/select-care-funnel.html">
 <meta property="og:title" content="Comment to enrolled member: the Select Care funnel | Caleb Barretto">
-<meta property="og:description" content="The ManyChat and website funnel I built for Unified, click by click, with the real flow and the plan to automate what is still manual.">
+<meta property="og:description" content="The ManyChat/CRM platform and website funnel I built for Unified, click by click, with the real flow and the plan to automate what is still manual.">
 <meta property="og:image" content="https://caleb-barretto.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -239,8 +239,8 @@
   <section class="fx-hero">
     <p class="fx-tag">Funnel walkthrough: the Select Care campaign</p>
     <h1>From Instagram comment to enrolled member</h1>
-    <p class="fx-lede">I designed and built this funnel for Unified, the gym I own in Guam. It runs a niche campaign: it targets only Select Care insurance holders, during their open enrollment window. A comment on Instagram or Facebook starts a ManyChat conversation, and every person who starts one is captured as a lead. The conversation sends them to an enrollment page on our site. From there each lead goes into the CRM and is sorted as cold or warm. Cold leads get a nurture drip. Warm leads get a direct sales sequence. Tap through the six steps to see what each tool does and where a person still has to step in.</p>
-    <p class="fx-built">Built with ManyChat, Meta Pixel, Google Apps Script, Google Sheets, CRM email automations and a gym management platform with a built-in CRM (like Wodify, Mindbody or Glofox)</p>
+    <p class="fx-lede">I designed and built this funnel for Unified, the gym I own in Guam. It runs a niche campaign: it targets only Select Care insurance holders, during their open enrollment window. A comment on Instagram or Facebook starts a ManyChat conversation, and every person who starts one is captured as a lead. The conversation sends them to an enrollment page on our site. From there each lead goes into the CRM and is sorted as cold or warm. Cold leads are interested but need more education, so they get a nurture drip. Warm leads are ready to buy and comparing options, so they get a direct sales sequence. Tap through the six steps to see what each tool does and where a person still has to step in.</p>
+    <p class="fx-built">Built with a ManyChat/CRM platform, Meta Pixel, Google Apps Script, Google Sheets, CRM email automations and a gym management platform with a built-in CRM (like Wodify, Mindbody or Glofox)</p>
     <h2 class="fx-sys">How the system is wired</h2>
     <div class="fx-mapbox">
       <div class="fx-map" id="map"><svg id="wires" aria-hidden="true"></svg></div>
@@ -311,7 +311,7 @@ var P="images/funnel/";
 var N=[
  {id:'ig',b:'Instagram',s:'Carousel, stories',x:8,y:26},
  {id:'fb',b:'Facebook',s:'Same posts',x:8,y:74},
- {id:'mc',b:'ManyChat',s:'Keyword SELECT',x:29,y:50,hub:1},
+ {id:'mc',b:'ManyChat/CRM',s:'Keyword SELECT',x:29,y:50,hub:1},
  {id:'lp',b:'Landing page',s:'/select-care',x:50,y:18},
  {id:'ef',b:'Enroll form',s:'/select-care-enroll',x:50,y:52},
  {id:'px',b:'Meta Pixel',s:'Retargeting',x:50,y:86},
@@ -319,11 +319,11 @@ var N=[
  {id:'sh',b:'Google Sheet',s:'Tab per plan',x:91,y:20},
  {id:'em',b:'Team inbox',s:'PDF and photos',x:91,y:50},
  {id:'gf',b:'Gym CRM',s:'Leads, members, booking',x:91,y:80},
- {id:'en',b:'Email flow',s:'Qualified leads',x:71,y:86}
+ {id:'en',b:'Follow-up flows',s:'Cold drip, warm sales',x:71,y:86}
 ];
 var E=[
  {a:'ig',b:'mc',t:'auto'},{a:'fb',b:'mc',t:'auto'},
- {a:'mc',b:'ef',t:'auto'},{a:'lp',b:'ef',t:'auto'},{a:'ef',b:'px',t:'auto'},
+ {a:'mc',b:'lp',t:'auto'},{a:'lp',b:'ef',t:'auto'},{a:'ef',b:'px',t:'auto'},
  {a:'px',b:'ig',t:'auto',c:1},{a:'px',b:'fb',t:'auto'},
  {a:'ef',b:'as',t:'auto'},{a:'as',b:'sh',t:'auto'},{a:'as',b:'em',t:'auto'},
  {a:'em',b:'gf',t:'manual',now:1},{a:'gf',b:'en',t:'auto'},
@@ -351,7 +351,7 @@ var S=[
   chips:['Plan: Gov Guam, Federal, employer','Experience branch','Tags for every answer','Human hand-off keyword'],
   now:[['a','Answers saved as tags such as select-govguam, select-new and select-link-sent.'],['a','Link built per plan, so the form opens on the right one.'],['h','Anyone can type a keyword to reach a person.']],
   fut:[['a','Same flow and tags.'],['p','Tags sync to the member record so onboarding knows who chose BASE.'],['h','The human hand-off stays, by design.']]},
- {k:'Enroll',d:'Website landing',nodes:['mc','lp','ef','px'],edges:['mc-ef','lp-ef','ef-px'],screen:'form',
+ {k:'Enroll',d:'Website landing',nodes:['mc','lp','ef','px'],edges:['mc-lp','lp-ef','ef-px'],screen:'form',
   live:false,hint:'Preview only. This is what the link opens on their phone.',
   kick:'Step 4 of 6',h:'The website is where the sale closes',
   p:'The link opens a landing page that explains the offer and leads into the Select Care enrollment form, with the plan already chosen. It collects the member ID, an insurance card photo and a signature. Billed plans add a payment step. A separate landing page serves the free Weekday Wellness classes, and the Meta Pixel records every visit for retargeting.',
