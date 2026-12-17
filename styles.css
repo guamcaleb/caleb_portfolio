@@ -568,3 +568,52 @@ footer{background:var(--black);color:var(--grey);padding-top:22px;padding-bottom
 .tiles.two{grid-template-columns:repeat(2,minmax(0,1fr));}
 .tiles.two .tile{min-height:260px;}
 @media (max-width:900px){.tiles.two{grid-template-columns:1fr;}}
+
+/* home rebuild: proof band, build cards, story timeline */
+.hm-proof{background:var(--hot);color:var(--on-hot);padding:clamp(36px,5vw,64px) 0;}
+.hm-proof .score div{border-left-color:rgba(255,255,255,.6);}
+.hm-proof .score b::after{background:#fff;}
+.hm-proof .score span{color:#fff;}
+.hm-proof .score-note{color:#fff;opacity:.92;margin-top:26px;}
+.hm-build{padding:clamp(56px,8vw,104px) 0 clamp(48px,7vw,88px);}
+.hm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 48px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px);}
+.hm-head .sec-h{margin:0;max-width:12em;}
+.hm-more,.hm-links a{font-family:var(--cond);font-weight:800;font-size:19px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:#2748D0;border-bottom:3px solid var(--hot);padding-bottom:3px;}
+.hm-more:hover,.hm-links a:hover{background:var(--hot);color:var(--on-hot);}
+.hm-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);}
+.hm-card{background:var(--black);color:var(--chalk);display:flex;flex-direction:column;}
+.hm-pic{aspect-ratio:4 / 3;background:var(--iron);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.hm-pic img{width:100%;height:100%;object-fit:cover;object-position:50% 14%;display:block;}
+.hm-pic.flow{background:#fff;padding:14px;box-sizing:border-box;}
+.hm-pic.flow img{object-fit:contain;object-position:center;}
+.hm-pic.sw{background:var(--hot);gap:18px;flex-direction:column;}
+.hm-toggle{display:block;width:150px;height:46px;border-radius:23px;background:var(--spark);position:relative;}
+.hm-toggle i{position:absolute;top:5px;right:5px;width:36px;height:36px;border-radius:50%;background:#fff;}
+.hm-toggle.off{background:rgba(255,255,255,.35);}
+.hm-toggle.off i{right:auto;left:5px;}
+.hm-body{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:14px;flex:1;}
+.hm-body h3{font-size:clamp(28px,2.6vw,36px);line-height:1.05;margin:0;}
+.hm-body p{margin:0;font-size:18px;line-height:1.55;color:#D8D8D2;flex:1;}
+.hm-body a{align-self:flex-start;font-family:var(--cond);font-weight:800;font-size:19px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--chalk);border-bottom:3px solid var(--spark);padding-bottom:3px;}
+.hm-body a:hover{background:var(--spark);color:var(--black);}
+.hm-also{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px 36px;border-top:2px solid var(--black);padding-top:22px;}
+.hm-also a{font-family:var(--cond);font-weight:800;font-size:19px;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;color:var(--black);border-bottom:3px solid var(--hot);padding-bottom:2px;}
+.hm-also a:hover{background:var(--hot);color:var(--on-hot);}
+.hm-story{background:#E6E6E0;color:var(--black);padding:clamp(56px,8vw,96px) 0;}
+.hm-story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(32px,6vw,72px);}
+.hm-story-copy p{margin:18px 0 26px;font-size:20px;line-height:1.55;color:#3A3A40;max-width:24em;}
+.hm-links{display:flex;flex-wrap:wrap;gap:16px 32px;}
+.hm-jobs{list-style:none;margin:0;padding:0;}
+.hm-jobs li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:26px 0;border-top:2px solid var(--black);}
+.hm-jobs span{font-family:var(--cond);font-weight:800;font-size:22px;letter-spacing:.06em;color:#2748D0;text-transform:uppercase;}
+.hm-jobs h3{font-size:clamp(24px,2.4vw,30px);line-height:1.1;margin:0 0 8px;}
+.hm-jobs p{margin:0;font-size:18px;line-height:1.55;color:#3A3A40;}
+@media (max-width:900px){
+  .hm-cards{grid-template-columns:1fr;}
+  .hm-story-grid{grid-template-columns:1fr;}
+  .hm-jobs li{grid-template-columns:1fr;gap:6px;}
+}
+
+/* stat numbers: the count-up spans inside <b> must not pick up the label style */
+.score b span{display:inline;margin:0;font-family:inherit;font-weight:inherit;font-size:inherit;line-height:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;}
+.score b{font-size:clamp(28px,2.7vw,39px);white-space:nowrap;}
