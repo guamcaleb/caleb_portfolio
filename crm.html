@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The CRM I built for a gym on Guam | Caleb Barretto</title>
+<meta name="description" content="Guam is a US territory that finance platforms treat as international, and Stripe does not serve it. I built the Unified CRM around those limits: scheduling, memberships, lead capture, follow-up journeys and reports.">
+<link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://caleb-barretto.com/crm.html">
+<meta name="theme-color" content="#0A0A0B">
+<meta name="author" content="Caleb Barretto">
+<meta property="og:site_name" content="Caleb Barretto">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://caleb-barretto.com/crm.html">
+<meta property="og:title" content="The CRM I built for a gym on Guam">
+<meta property="og:description" content="Built for an island Stripe will not serve: scheduling, memberships, lead capture, follow-up journeys and reports.">
+<meta property="og:image" content="https://caleb-barretto.com/og-image.jpg">
+<script data-goatcounter="https://caleb-barretto.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="cr-page">
+
+<div class="wrap">
+  <header class="site">
+    <a class="mark" href="index.html" aria-label="Caleb Barretto, home"><span class="mk"><img src="images/caleb-mark.jpg" width="52" height="52" alt=""></span><span>Caleb Barretto</span></a>
+    <nav aria-label="Main">
+      <a href="story.html">Story</a>
+      <a href="systems.html">Systems</a>
+      <a href="crm.html" aria-current="page">CRM</a>
+      <a href="resume.html">Resume</a>
+      <a class="btn" href="mailto:caleb@unifiedguam.com" data-goatcounter-click="email-click">Contact</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+<section class="cr-top">
+  <div class="wrap">
+    <p class="cr-kick">The CRM I built for Unified</p>
+    <h1>Built for an island <span class="r">Stripe won't serve.</span></h1>
+    <p class="cr-lede">Guam is a US territory, but the financial industry treats it as international. Stripe does not serve businesses here, and a lot of nurture tooling assumes it. I built the CRM for Unified around those limits.</p>
+  </div>
+</section>
+
+<section class="cr-tour" aria-label="A tour of the CRM">
+  <div class="wrap">
+    <div class="cr-grid" data-tour>
+      <div class="cr-tabs" role="tablist" aria-label="CRM screens" aria-orientation="vertical">
+      <button class="cr-tab" role="tab" id="crt0" aria-selected="true" aria-controls="crp0" tabindex="0"><b>Calendar</b><span>Classes and open gym on one grid</span><i></i></button>
+      <button class="cr-tab" role="tab" id="crt1" aria-selected="false" aria-controls="crp1" tabindex="-1"><b>Clients</b><span>209 records, one search</span><i></i></button>
+      <button class="cr-tab" role="tab" id="crt2" aria-selected="false" aria-controls="crp2" tabindex="-1"><b>Memberships</b><span>22 plans and passes</span><i></i></button>
+      <button class="cr-tab" role="tab" id="crt3" aria-selected="false" aria-controls="crp3" tabindex="-1"><b>Journeys</b><span>19 lifecycle workflows</span><i></i></button>
+      <button class="cr-tab" role="tab" id="crt4" aria-selected="false" aria-controls="crp4" tabindex="-1"><b>Social DMs</b><span>One automation per campaign</span><i></i></button>
+      <button class="cr-tab" role="tab" id="crt5" aria-selected="false" aria-controls="crp5" tabindex="-1"><b>Flow editor</b><span>Build the DM, track each step</span><i></i></button>
+      </div>
+      <div class="cr-stage">
+        <div class="cr-panel on" role="tabpanel" id="crp0" aria-labelledby="crt0">
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-calendar.jpg" width="1440" height="727" alt="The Unified CRM weekly calendar with class blocks, open gym blocks and trainer and class filters"></div>
+          <div class="cr-cap"><p class="cr-what">The weekly class calendar. Coached classes and open gym blocks sit on one grid, with filters for 10 trainers and 9 class types.</p><p class="cr-proof">Shows scheduling logic for a gym that runs coached classes and open gym side by side.</p></div>
+        </div>
+        <div class="cr-panel" role="tabpanel" id="crp1" aria-labelledby="crt1" hidden>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-clients.jpg" width="1440" height="727" alt="The Unified CRM client list with blurred personal details and columns for membership, expiration, credits and bookings" loading="lazy"></div>
+          <div class="cr-cap"><p class="cr-what">209 client records with membership, expiration, credits and booking counts. Names, emails and phone numbers are blurred.</p><p class="cr-proof">Shows clean member data that the follow-up journeys can segment.</p></div>
+        </div>
+        <div class="cr-panel" role="tabpanel" id="crp2" aria-labelledby="crt2" hidden>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-memberships.jpg" width="1440" height="727" alt="The Unified CRM memberships list with plan counts, price ranges and plan types" loading="lazy"></div>
+          <div class="cr-cap"><p class="cr-what">22 memberships and passes: paid in full, credit packs, recurring and trial plans, plus private plans for groups like base and government, and employee benefits.</p><p class="cr-proof">Shows pricing built around prepaid packs and group plans, which is how this market buys.</p></div>
+        </div>
+        <div class="cr-panel" role="tabpanel" id="crp3" aria-labelledby="crt3" hidden>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-journeys.jpg" width="1440" height="727" alt="The Unified CRM automations page listing journeys for leads, cold leads, trials, members and first booking" loading="lazy"></div>
+          <div class="cr-cap"><p class="cr-what">19 journey workflows that follow a lead or member through their stages, including Leads, Cold leads, Trials and First booking. Two are switched on today.</p><p class="cr-proof">Shows nurture design by lifecycle stage, and a separate path for cold leads.</p></div>
+        </div>
+        <div class="cr-panel" role="tabpanel" id="crp4" aria-labelledby="crt4" hidden>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-social.jpg" width="1440" height="727" alt="The Unified CRM social automations list with keyword triggers, runs and click-through rates" loading="lazy"></div>
+          <div class="cr-cap"><p class="cr-what">Instagram keyword automations for each campaign, such as the December Deal, Black Friday Early Access and SELECT Care Enrollment, with runs and click rate for each.</p><p class="cr-proof">Shows lead capture tied to a keyword and measured per campaign.</p></div>
+        </div>
+        <div class="cr-panel" role="tabpanel" id="crp5" aria-labelledby="crt5" hidden>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-flow.jpg" width="1440" height="727" alt="The Unified CRM flow editor showing the December Deal Instagram automation with trigger, offer message and reply buttons" loading="lazy"></div>
+          <div class="cr-cap"><p class="cr-what">The December Deal flow in the editor. A keyword trigger sends a message with the offer image, then buttons that track who clicks. The flow runs live in ManyChat.</p><p class="cr-proof">Shows I can design a conversation visually and read the numbers behind each step.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="cr-note">These are screens from the live system. Client and staff details are blurred.</p>
+  </div>
+</section>
+
+<section class="light cr-why" id="why">
+  <div class="wrap">
+    <h2 class="sec-h">Why it had to be custom</h2>
+    <div class="cr-tiles">
+      <article class="cr-tile">
+        <h3>A US territory, filed as international</h3>
+        <p>Guam is a US territory. Finance and payment platforms still treat it as international.</p>
+      </article>
+      <article class="cr-tile">
+        <h3>No Stripe</h3>
+        <p>Stripe signs up US businesses in the 50 states, Washington, D.C. and Puerto Rico. It lists other US territories as not supported.</p>
+        <a href="https://support.stripe.com/questions/stripe-availability-for-outlying-territories-of-supported-countries" target="_blank" rel="noopener">Stripe's own page on territories</a>
+      </article>
+      <article class="cr-tile">
+        <h3>Tools that assume both</h3>
+        <p>Most CRMs build their billing and follow-up around a card gateway and a supported country. I can use part of that toolkit on Guam, not all of it.</p>
+      </article>
+    </div>
+    <p class="cr-answer">So I built the parts that do not depend on a gateway myself: scheduling, memberships, lead capture, follow-up and reporting.</p>
+  </div>
+</section>
+
+<section class="cr-proof-band" aria-label="The system in numbers">
+  <div class="wrap cr-stats">
+    <div><b>209</b><span>client records</span></div>
+    <div><b>22</b><span>memberships and passes</span></div>
+    <div><b>19</b><span>journey workflows</span></div>
+    <div><b>10</b><span>trainers on one calendar</span></div>
+  </div>
+</section>
+
+<section class="cr-flow" id="lead-path">
+  <div class="wrap">
+    <h2 class="sec-h">How a lead moves through it</h2>
+    <ol class="cr-path">
+      <li class="cp0"><b>Keyword</b><span>A comment or DM on Instagram, like SELECT or DECEMBER</span></li>
+      <li class="cp1"><b>DM flow</b><span>Designed in the CRM, live in ManyChat</span></li>
+      <li class="cp2"><b>Lead record</b><span>The person lands in the CRM as a lead</span></li>
+      <li class="cp3"><b>Journey</b><span>Follow-up by stage, cold or warm</span></li>
+      <li class="cp4"><b>Booking</b><span>A first class, then a membership</span></li>
+    </ol>
+    <ul class="cr-journeys" aria-label="Journeys in the CRM">
+      <li><b>Leads</b><span>9 steps</span></li>
+      <li><b>Cold leads</b><span>2 steps</span></li>
+      <li><b>Trials</b><span>5 steps</span></li>
+      <li><b>First booking</b><span>1 step</span></li>
+    </ul>
+    <p class="cr-more">The same funnel from the Instagram side: <a href="select-care-funnel.html">walk through the Select Care campaign</a>.</p>
+  </div>
+</section>
+
+<section class="light cr-skills" id="skills">
+  <div class="wrap cr-skills-grid">
+    <div>
+      <h2 class="sec-h">What it shows about how I work in a CRM</h2>
+      <ul class="cr-list">
+        <li><h3>I model the business</h3><p>Paid in full, credit packs, recurring and trial plans, and private plans for groups.</p></li>
+        <li><h3>I segment and follow up</h3><p>Journeys by lifecycle stage, with cold leads on their own path.</p></li>
+        <li><h3>I capture and measure</h3><p>One keyword automation per campaign, with runs and click rate for each.</p></li>
+        <li><h3>I report on money and retention</h3><p>Money owed, failed payments, expiring and lost members, class performance and coach pay.</p></li>
+      </ul>
+      <p class="cr-rule">I build the full set of journeys, then switch on the ones I can deliver from Guam. Two are live today.</p>
+    </div>
+    <figure class="cr-menu">
+      <img src="images/crm/crm-report-menu.jpg" width="214" height="727" alt="The report menu in the Unified CRM, listing revenue, membership and operations reports" loading="lazy">
+      <figcaption>The reports menu</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<section class="contact">
+  <span class="q" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="contact-copy">
+    <h2>Want to see it live?</h2>
+    <p class="sub">I can walk you through the CRM on a call.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:caleb@unifiedguam.com" data-goatcounter-click="email-click">Email Caleb</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/caleb-barretto" target="_blank" rel="noopener" data-goatcounter-click="linkedin-click">LinkedIn</a>
+      <a class="btn alt" href="Caleb-Barretto-Resume.pdf" download data-goatcounter-click="resume-pdf">Resume PDF</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap">© 2026 Caleb Barretto. Claremont, California.</div></footer>
+
+<script>
+(function(){
+  "use strict";
+  var root=document.querySelector("[data-tour]");if(!root){return;}
+  var tabs=[].slice.call(root.querySelectorAll(".cr-tab")),panels=[].slice.call(root.querySelectorAll(".cr-panel"));
+  var calm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var auto=!calm;if(!auto){root.classList.add("manual");}
+  function show(i,fromUser){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute("aria-selected",on?"true":"false");t.tabIndex=on?0:-1;});
+    panels.forEach(function(p,k){var on=k===i;p.classList.toggle("on",on);if(on){p.hidden=false;}else{p.hidden=true;}});
+    if(fromUser){auto=false;root.classList.add("manual");}
+    else if(auto){var t=tabs[i],bar=t.querySelector("i");bar.style.animation="none";void bar.offsetWidth;bar.style.animation="";}
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener("click",function(){show(i,true);});
+    t.addEventListener("keydown",function(e){
+      var k=e.key,n=-1;
+      if(k==="ArrowDown"||k==="ArrowRight"){n=(i+1)%tabs.length;}
+      else if(k==="ArrowUp"||k==="ArrowLeft"){n=(i-1+tabs.length)%tabs.length;}
+      if(n>-1){e.preventDefault();show(n,true);tabs[n].focus();}
+    });
+    t.querySelector("i").addEventListener("animationend",function(){if(auto&&t.getAttribute("aria-selected")==="true"){show((i+1)%tabs.length,false);}});
+  });
+})();
+</script>
+</body>
+</html>

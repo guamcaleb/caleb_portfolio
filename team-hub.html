@@ -54,6 +54,7 @@
     <nav aria-label="Main">
       <a href="story.html">Story</a>
       <a href="systems.html" aria-current="page">Systems</a>
+      <a href="crm.html">CRM</a>
       <a href="resume.html">Resume</a>
       <a class="btn" href="mailto:caleb@unifiedguam.com" data-goatcounter-click="email-click">Contact</a>
     </nav>
@@ -1004,7 +1005,7 @@ function utMakeStore(){
   function opts(){ return &#x27;&lt;option value=&quot;&quot;&gt;Choose your name&lt;/option&gt;&#x27;+((T&amp;&amp;T.roster)||[]).map(function(n){ return &#x27;&lt;option&#x27;+(n===name?&#x27; selected&#x27;:&#x27;&#x27;)+&#x27;&gt;&#x27;+esc(n)+&#x27;&lt;/option&gt;&#x27;; }).join(&#x27;&#x27;); }
   function drawWho(){
     $(&#x27;who&#x27;).innerHTML=&#x27;&lt;select id=&quot;whoSel&quot; class=&quot;whosel&quot; aria-label=&quot;Your name&quot;&gt;&#x27;+opts()+&#x27;&lt;/select&gt;&#x27;;
-    $(&#x27;banner&#x27;).innerHTML=name?&#x27;&#x27;:&#x27;&lt;div class=&quot;pick&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;Hafa adai&lt;/div&gt;&lt;b&gt;Who is training with us?&lt;/b&gt;&lt;div class=&quot;hint&quot; style=&quot;color:var(--dim);font-size:14px;margin:0 0 14px&quot;&gt;Pick your name to see your shifts and request leave.&lt;/div&gt;&lt;select id=&quot;whoSel2&quot; class=&quot;whosel big&quot; aria-label=&quot;Your name&quot;&gt;&#x27;+opts()+&#x27;&lt;/select&gt;&lt;/div&gt;&#x27;;
+    $(&#x27;banner&#x27;).innerHTML=name?&#x27;&#x27;:&#x27;&lt;div class=&quot;pick&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;Staff sign-in&lt;/div&gt;&lt;b&gt;Hafa adai, coach. Who’s this?&lt;/b&gt;&lt;div class=&quot;hint&quot; style=&quot;color:var(--dim);font-size:14px;margin:0 0 14px&quot;&gt;Pick your name to see your shifts and request leave.&lt;/div&gt;&lt;select id=&quot;whoSel2&quot; class=&quot;whosel big&quot; aria-label=&quot;Your name&quot;&gt;&#x27;+opts()+&#x27;&lt;/select&gt;&lt;/div&gt;&#x27;;
   }
   document.addEventListener(&#x27;change&#x27;,function(e){
     var el=e.target; if(!el||(el.id!==&#x27;whoSel&#x27;&amp;&amp;el.id!==&#x27;whoSel2&#x27;)) return;
