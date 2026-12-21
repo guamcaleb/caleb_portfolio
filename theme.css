@@ -261,3 +261,21 @@ html .hm-jobs li span{font-family:var(--mono);font-size:14px;color:var(--cobalt-
 html .hm-jobs li h3{color:#F2F2EE;}
 html .hm-jobs li p{color:#A9ADB4;}
 }
+@media screen{
+html .sc{background:radial-gradient(60% 50% at 100% 0%,rgba(53,99,245,.28) 0%,rgba(53,99,245,0) 65%),var(--plate);border:1px solid var(--edge-dark);border-radius:32px;padding:6px clamp(20px,3vw,44px);color:#F2F2EE;}
+html .sc li{border-top:1px solid rgba(255,255,255,.14);}
+html .sc li:first-child{border-top:0;}
+html .sc li:last-child{border-bottom:0;}
+html .sc h3{color:#F2F2EE;}
+html .sc h3 small{color:#A9ADB4;}
+html .sc .num{font-size:clamp(20px,2vw,28px);line-height:1.15;color:#F2F2EE;overflow-wrap:normal;}
+html .sc .num::after{background:var(--cobalt-lite);transform:none;height:4px;width:28px;border-radius:4px;}
+html .sc p{color:#C9CCD2;}
+html .ch .what{background:radial-gradient(70% 60% at 100% 0%,rgba(53,99,245,.22) 0%,rgba(53,99,245,0) 60%),var(--plate);border:1px solid var(--edge-dark);border-radius:28px;padding:clamp(22px,3vw,36px);margin-bottom:clamp(16px,2.4vw,26px);padding-bottom:clamp(22px,3vw,36px);color:#F2F2EE;}
+html .ch .what h2{color:#F2F2EE;}
+html .ch .what p{color:#C9CCD2;max-width:40em;}
+html .ch .what a{color:var(--cobalt-lite);}
+html .ch .what img{border-radius:14px;}
+html .ch .what figcaption{color:#A9ADB4;}
+html .ch .rail::before{background:var(--edge-light);}
+}
