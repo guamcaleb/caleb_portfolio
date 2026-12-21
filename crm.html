@@ -51,6 +51,7 @@
     <div class="cr-grid" data-tour>
       <div class="cr-tabs" role="tablist" aria-label="CRM screens" aria-orientation="vertical">
       <button class="cr-tab" role="tab" id="crt0" aria-selected="true" aria-controls="crp0" tabindex="0"><b>Calendar</b><span>Classes and open gym on one grid</span><i></i></button>
+      <button class="cr-tab" role="tab" id="crtL" aria-selected="false" aria-controls="crpL" tabindex="-1"><b>Leads</b><span>Every lead and where it came from</span><i></i></button>
       <button class="cr-tab" role="tab" id="crt1" aria-selected="false" aria-controls="crp1" tabindex="-1"><b>Clients</b><span>209 records, one search</span><i></i></button>
       <button class="cr-tab" role="tab" id="crt2" aria-selected="false" aria-controls="crp2" tabindex="-1"><b>Memberships</b><span>22 plans and passes</span><i></i></button>
       <button class="cr-tab" role="tab" id="crt3" aria-selected="false" aria-controls="crp3" tabindex="-1"><b>Journeys</b><span>19 lifecycle workflows</span><i></i></button>
@@ -59,32 +60,36 @@
       </div>
       <div class="cr-stage">
         <div class="cr-panel on" role="tabpanel" id="crp0" aria-labelledby="crt0">
-          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-calendar.jpg" width="1440" height="727" alt="The Unified CRM weekly calendar with class blocks, open gym blocks and trainer and class filters"></div>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-calendar.jpg" width="1309" height="712" alt="The Unified CRM weekly calendar with class blocks, open gym blocks and trainer and class filters"></div>
           <div class="cr-cap"><p class="cr-what">The weekly class calendar. Coached classes and open gym blocks sit on one grid, with filters for 10 trainers and 9 class types.</p><p class="cr-proof">Shows scheduling logic for a gym that runs coached classes and open gym side by side.</p></div>
         </div>
+        <div class="cr-panel" role="tabpanel" id="crpL" aria-labelledby="crtL" hidden>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-leads.jpg" width="1309" height="712" alt="The Unified CRM leads list showing when each lead was added, the registration point such as a reel comment or free trial form, status and a Make client button" loading="lazy"></div>
+          <div class="cr-cap"><p class="cr-what">The leads list. Each lead shows when it came in and where it registered, such as a comment on a reel or the free trial form, with a status and a one-click Make client button. The rows shown are sample data.</p><p class="cr-proof">Shows lead capture tied to its source, and a clean handoff from lead to client.</p></div>
+        </div>
         <div class="cr-panel" role="tabpanel" id="crp1" aria-labelledby="crt1" hidden>
-          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-clients.jpg" width="1440" height="727" alt="The Unified CRM client list with blurred personal details and columns for membership, expiration, credits and bookings" loading="lazy"></div>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-clients.jpg" width="1309" height="712" alt="The Unified CRM client list with blurred personal details and columns for membership, expiration, credits and bookings" loading="lazy"></div>
           <div class="cr-cap"><p class="cr-what">209 client records with membership, expiration, credits and booking counts. Names, emails and phone numbers are blurred.</p><p class="cr-proof">Shows clean member data that the follow-up journeys can segment.</p></div>
         </div>
         <div class="cr-panel" role="tabpanel" id="crp2" aria-labelledby="crt2" hidden>
-          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-memberships.jpg" width="1440" height="727" alt="The Unified CRM memberships list with plan counts, price ranges and plan types" loading="lazy"></div>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-memberships.jpg" width="1309" height="712" alt="The Unified CRM memberships list with plan counts, price ranges and plan types" loading="lazy"></div>
           <div class="cr-cap"><p class="cr-what">22 memberships and passes: paid in full, credit packs, recurring and trial plans, plus private plans for groups like base and government, and employee benefits.</p><p class="cr-proof">Shows pricing built around prepaid packs and group plans, which is how this market buys.</p></div>
         </div>
         <div class="cr-panel" role="tabpanel" id="crp3" aria-labelledby="crt3" hidden>
-          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-journeys.jpg" width="1440" height="727" alt="The Unified CRM automations page listing journeys for leads, cold leads, trials, members and first booking" loading="lazy"></div>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-journeys.jpg" width="1309" height="712" alt="The Unified CRM automations page listing journeys for leads, cold leads, trials, members and first booking" loading="lazy"></div>
           <div class="cr-cap"><p class="cr-what">19 journey workflows that follow a lead or member through their stages, including Leads, Cold leads, Trials and First booking. Two are switched on today.</p><p class="cr-proof">Shows nurture design by lifecycle stage, and a separate path for cold leads.</p></div>
         </div>
         <div class="cr-panel" role="tabpanel" id="crp4" aria-labelledby="crt4" hidden>
-          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-social.jpg" width="1440" height="727" alt="The Unified CRM social automations list with keyword triggers, runs and click-through rates" loading="lazy"></div>
-          <div class="cr-cap"><p class="cr-what">Instagram keyword automations for each campaign, such as the December Deal, Black Friday Early Access and SELECT Care Enrollment, with runs and click rate for each.</p><p class="cr-proof">Shows lead capture tied to a keyword and measured per campaign.</p></div>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-social.jpg" width="1309" height="712" alt="The Unified CRM social automations list with keyword triggers, runs and click-through rates" loading="lazy"></div>
+          <div class="cr-cap"><p class="cr-what">Instagram keyword automations for each campaign, such as the December Deal and Black Friday Early Access, with runs and click rate for each. The Meta connection chips read Not connected in this build, because the flows run live in ManyChat.</p><p class="cr-proof">Shows lead capture tied to a keyword and measured per campaign.</p></div>
         </div>
         <div class="cr-panel" role="tabpanel" id="crp5" aria-labelledby="crt5" hidden>
-          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-flow.jpg" width="1440" height="727" alt="The Unified CRM flow editor showing the December Deal Instagram automation with trigger, offer message and reply buttons" loading="lazy"></div>
+          <div class="cr-frame"><div class="cr-bar"><i></i><i></i><i></i><span>Unified CRM</span></div><img src="images/crm/crm-flow.jpg" width="1309" height="712" alt="The Unified CRM flow editor showing the December Deal Instagram automation with trigger, offer message and reply buttons" loading="lazy"></div>
           <div class="cr-cap"><p class="cr-what">The December Deal flow in the editor. A keyword trigger sends a message with the offer image, then buttons that track who clicks. The flow runs live in ManyChat.</p><p class="cr-proof">Shows I can design a conversation visually and read the numbers behind each step.</p></div>
         </div>
       </div>
     </div>
-    <p class="cr-note">These are screens from the live system. Client and staff details are blurred.</p>
+    <p class="cr-note">These are screens from the live system. Client and staff details are blurred, and the leads shown are sample data.</p>
   </div>
 </section>
 
@@ -153,7 +158,7 @@
       <p class="cr-rule">I build the full set of journeys, then switch on the ones I can deliver from Guam. Two are live today.</p>
     </div>
     <figure class="cr-menu">
-      <img src="images/crm/crm-report-menu.jpg" width="214" height="727" alt="The report menu in the Unified CRM, listing revenue, membership and operations reports" loading="lazy">
+      <img src="images/crm/crm-report-menu.jpg" width="198" height="712" alt="The report menu in the Unified CRM, listing revenue, membership and operations reports" loading="lazy">
       <figcaption>The reports menu</figcaption>
     </figure>
   </div>
