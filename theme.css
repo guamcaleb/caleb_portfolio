@@ -279,3 +279,19 @@ html .ch .what img{border-radius:14px;}
 html .ch .what figcaption{color:#A9ADB4;}
 html .ch .rail::before{background:var(--edge-light);}
 }
+@media screen{
+html .phone,html .behind{--black:#121214;--chalk:#F2F2EE;--coal:#1A1A1E;--iron:#0E0E10;--grey:#A9ADB4;--line:rgba(255,255,255,.12);--hot-text:#6B8DFF;color:#F2F2EE;}
+html .phone{background:var(--plate);border:1px solid var(--edge-dark);border-top:1px solid var(--edge-dark);border-radius:28px;overflow:hidden;}
+html .phone-bar{color:#F2F2EE;font-family:var(--body);font-weight:600;text-transform:none;letter-spacing:0;font-size:17px;}
+html .phone-bar span{font-family:var(--mono);font-weight:400;text-transform:none;letter-spacing:0;}
+html .bub{border-radius:18px;clip-path:none;font-family:var(--body);}
+html .bub.bot{background:#1F2024;color:#F2F2EE;border-bottom-left-radius:6px;}
+html .bub.me{border-bottom-right-radius:6px;}
+html .replies button,html .again{clip-path:none;border-radius:999px;font-family:var(--body);font-weight:500;font-size:16px;text-transform:none;letter-spacing:0;padding:11px 18px;color:#F2F2EE;border:1px solid rgba(255,255,255,.28);}
+html .replies button:hover,html .again:hover{background:var(--hot);color:var(--on-hot);border-color:var(--hot);}
+html .behind{background:var(--plate);border:1px solid var(--edge-dark);border-radius:28px;}
+html .behind h4{font-family:var(--body);font-weight:600;font-size:16px;text-transform:none;letter-spacing:0;color:var(--cobalt-lite);}
+html .behind li{color:#C9CCD2;}
+html .behind li:last-child{color:#F2F2EE;}
+html .try-cap{color:#66666E;}
+}
