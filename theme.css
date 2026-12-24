@@ -310,3 +310,9 @@ html .af-more a{font-weight:500;font-size:16px;border:1px solid var(--edge-light
 html .af-more a:hover{background:var(--ink);color:#fff;}
 }
 @media screen and (max-width:900px){html .af-grid{grid-template-columns:minmax(0,1fr);}}
+@media screen{
+html .shot.scr img{filter:none;clip-path:none;border-radius:16px;border:1px solid var(--edge-dark);}
+html .shot.scr .ph::after{display:none;}
+html .shot.scr::before{display:none;}
+html .shot.tall.scr img{object-position:50% 0;}
+}

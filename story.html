@@ -43,7 +43,6 @@
       <a href="story.html" aria-current="page">Story</a>
       <a href="systems.html">Systems</a>
       <a href="crm.html">CRM</a>
-      <a href="resume.html">Resume</a>
       <a class="btn" href="mailto:caleb@unifiedguam.com" data-goatcounter-click="email-click">Contact</a>
     </nav>
   </header>
@@ -135,7 +134,9 @@
       <div class="rail"><span class="dot"></span></div>
       <div class="what">
         <h2>A seminar in a snowstorm</h2>
-        <p>I attended my first CrossFit seminar in Tokyo, in the middle of a freak snowstorm. I was a few years out of my degree in entrepreneurial studies. I left that weekend obsessed with the methodology and the education behind it.</p>
+        <p>I attended my first CrossFit seminar in Tokyo, in the middle of a freak snowstorm. I was only a few years out of my degree in entrepreneurial studies, so I had spent years learning how businesses are built. Nothing in a classroom had pulled me in the way that weekend did.</p>
+        <p>The Level 1 course made the process visible: how a coach teaches a movement, and why a program is built the way it is. I had never been that excited by how something worked. I left obsessed with the methodology and the education behind it, and I wanted to keep learning it, then practice it, and eventually teach it.</p>
+        <p>That weekend gave my business training something I cared about building. Later that year, Unified opened.</p>
         <div class="shots one small"><figure class="shot "><div class="ph"><img src="images/tokyo-snow.jpg" alt="Caleb doing a handstand on a brick path lined with snow-covered cherry trees" width="640" height="640" loading="lazy"></div><figcaption>A handstand in the Tokyo snow.</figcaption></figure></div>
         <p>Around the time I earned my CrossFit Level 1, I also started observing and training under Ed Haynes, one of the leading coaches in the Asian CrossFit community, at CrossFit CSTL (Coastal Fitness).</p>
         <div class="shots one"><figure class="shot "><div class="ph"><img src="images/cf-level1-tokyo.jpg" alt="Group photo of the Level 1 seminar attendees and staff in front of a Reebok CrossFit banner" width="960" height="653" loading="lazy"></div><figcaption>The Level 1 seminar group in Tokyo.</figcaption></figure></div>
@@ -211,14 +212,55 @@
       </div>
     </li>
 
-    <li class="ch guam">
+    <li class="ch guam" id="c-tech">
       <div class="when">Throughout</div>
       <div class="rail"><span class="dot"></span></div>
       <div class="what">
-        <h2>Building the systems</h2>
-        <p>I moved the gym across three platforms, Wodify, Mindbody and GloFox, and built the automations inside GloFox. They included a 30-day inbound lead sequence, a free class booking-to-conversion flow, and a 7-day trial workflow.</p>
-        <p>More recently I design the landing pages and automation workflows, and I use AI tools to build and test them faster before they go live. The CRM automations track attendance, engagement and service popularity. They re-engage members before they churn and flag the moments when a person needs to step in. Every month I looked at who was using their membership less than usual, and every quarter I asked members how we were doing. Over time that showed the seasons when people drift, and we planned around them. Churn stayed under 3% per quarter, and 80 to 85% of finished trials converted to paid.</p>
-        <div class="kpis"><span>Churn under 3% per quarter</span><span>80 to 85% finished trial to paid</span></div>
+        <h2>Going tech-first</h2>
+        <p>At some point I stopped treating software as the back office and started designing the gym around it. I began with a simple question: what does a person need at each step, from the first message to day thirty to year two? Then I built the system that delivers it, so staff time goes to coaching instead of chasing.</p>
+        <p>I moved the gym across three platforms, Wodify, Mindbody and GloFox, and built the automations inside GloFox. They included a 30-day inbound lead sequence, a free class booking-to-conversion flow, and a 7-day trial workflow. Each platform taught me what a gym actually needs from its software, and where the gaps were.</p>
+        <p>The data does the watching. The automations track attendance, engagement and service popularity, re-engage members before they churn, and flag the moments when a person needs to step in. Every month I looked at who was using their membership less than usual, and every quarter I asked members how we were doing. Over time that showed the seasons when people drift, and we planned around them.</p>
+        <p>I use AI tools to build and test all of it faster before it goes live, and that approach is also what lets me own the gym from California. The next three chapters are the pieces I built myself.</p>
+        <div class="kpis"><span>Churn under 3% per quarter</span><span>80 to 85% finished trial to paid</span><span>3 platforms, one playbook</span></div>
+      </div>
+    </li>
+
+    <li class="ch guam" id="c-funnel">
+      <div class="when">Built</div>
+      <div class="rail"><span class="dot"></span></div>
+      <div class="what">
+        <h2>From a comment to a member</h2>
+        <p>Most gyms lose people between the first message and the first class. I built the path that closes that gap. Someone comments a keyword or sends a message, and an automation answers right away and asks a couple of quick questions to see if they fit the program. Fits go to a landing page that explains the offer, then to a short form. The form puts them in the CRM, where cold leads get a nurture drip and warm leads go to direct sales.</p>
+        <p>Every offer gets its own keyword: the BRIK program, Black Friday early access, three free holiday classes, even coach hiring. A seasonal flow tags anyone who clicks, then 23 hours later sends the BRIK Strength Primer to those who did and a reminder to those who did not.</p>
+        <p>The front end is one static site with a page per offer, and the owner switches a page on or off from an admin screen, so a promotion ends on schedule without anyone editing code. I also built online enrollment, so a prospect can sign the waivers and pay the fee from a phone while they are still in the buying mindset.</p>
+        <div class="shots"><figure class="shot wide scr"><div class="ph"><img src="images/manychat-season-flow.png" alt="The seasonal keyword flow in the ManyChat editor, from keyword trigger through a 23 hour wait to two follow-up messages" width="2000" height="617" loading="lazy"></div><figcaption>Seasonal flow in ManyChat</figcaption></figure></div>
+        <div class="kpis"><span>One keyword per offer</span><span>One page per offer</span><span>Enrollment from a phone</span></div>
+      </div>
+    </li>
+
+    <li class="ch guam" id="c-hub">
+      <div class="when">Built</div>
+      <div class="rail"><span class="dot"></span></div>
+      <div class="what">
+        <h2>A hub for the coaching team</h2>
+        <p>The schedule lived in a spreadsheet, updates in group chats and coach notes in a separate notes app. Things got missed, and every change had to be announced by hand. I designed and built one place for all of it, a private staff app that installs on a phone like any other app.</p>
+        <p>When an update is published, every coach gets an alert and an email listing what changed. It also holds the tools coaches use on the floor: AMRAP, EMOM and countdown timers with sound, and a four-part sign-off path that takes a new coach from observing to leading a class, with the head coach confirming each step.</p>
+        <p>The part I enjoyed most is Coach's Eye, a camera built because stock phone cameras fell short for coaching. A movable reference line shows technique on every lift, and a pose mode finds the shoulder, hip, knee and ankle and draws colored lines on the lifter, with tap-to-mark phases such as dip, drive and catch. Clips carry the coach's name and the gym logo, so every post a coach shares builds recognition for both. Nothing is uploaded.</p>
+        <div class="shots"><figure class="shot tall scr"><div class="ph"><img src="images/team-hub-phone.jpg" alt="The Unified Team Hub on a phone showing the staff schedule and updates" width="420" height="872" loading="lazy"></div><figcaption>Staff hub, coach view</figcaption></figure><figure class="shot land"><div class="ph"><img src="images/pose-deadlift.jpg" alt="A deadlift with colored pose lines drawn through the joints by the Coach&#39;s Eye camera" width="1200" height="800" loading="lazy"></div><figcaption>Pose mode on a deadlift</figcaption></figure></div>
+        <div class="kpis"><span>One source of truth</span><span>Alerts by phone and email</span><span>4-step coach pathway</span></div>
+      </div>
+    </li>
+
+    <li class="ch guam" id="c-crm">
+      <div class="when">Built</div>
+      <div class="rail"><span class="dot"></span></div>
+      <div class="what">
+        <h2>A CRM built for Guam</h2>
+        <p>Guam is a US territory, but finance and payment platforms still treat it as international. Popular gateways like Stripe do not support it, which leaves most CRMs only half usable here. So I built the parts that do not depend on a gateway myself: scheduling, memberships, lead capture, follow-up and reporting.</p>
+        <p>The Unified CRM holds a weekly calendar for 10 trainers and 9 class types, 209 client records, and 22 memberships and passes, including credit packs and private plans for groups like base and government employees. Journey workflows follow a lead or member through their stages, with cold leads on their own path. Reports cover money owed, failed payments, expiring and lost members, class performance and coach pay.</p>
+        <p>It also keeps watch on member health. Monthly utilization is compared to the norm, and a dip starts an automated check-in and flags the member for staff, with quarterly CSAT surveys alongside. It is the system I would have wanted from every platform I used.</p>
+        <div class="shots"><figure class="shot wide scr"><div class="ph"><img src="images/crm/crm-journeys.jpg" alt="The CRM journeys screen listing workflows by lifecycle stage" width="1309" height="712" loading="lazy"></div><figcaption>Journeys by stage</figcaption></figure><figure class="shot wide scr"><div class="ph"><img src="images/crm/crm-flow.jpg" alt="A keyword DM flow open in the CRM editor" width="1309" height="712" loading="lazy"></div><figcaption>Keyword flow editor</figcaption></figure></div>
+        <div class="kpis"><span>209 client records</span><span>22 memberships and passes</span><span>19 journey workflows</span><span>10 trainers, 9 class types</span></div>
       </div>
     </li>
 
@@ -228,7 +270,7 @@
       <div class="what">
         <h2>Reading the market</h2>
         <p>Fitness changes fast, so I watch where athletes are heading and build offers to meet them. Unified now runs HYROX training and a free HYROX primer for new leads, alongside CrossFit. I built the BASE onboarding series so a new member starts with coaching, not a guess.</p>
-        <p>When the tools changed, I moved the gym from Wodify to Mindbody to GloFox. When AI tools got useful, I learned them and put them to work. I take part in the CrossFit Open and HYROX myself, so I hear what athletes ask for before it shows up in a report.</p>
+        <p>I take part in the CrossFit Open and HYROX myself, so I hear what athletes ask for before it shows up in a report.</p>
       </div>
     </li>
 
@@ -269,7 +311,7 @@
 <section class="wrap next" aria-label="Where to go next">
   <div class="tiles two">
     <a class="tile t2" href="systems.html"><i aria-hidden="true"></i><h3>Systems</h3><p>The funnels, CRM flows and enrollment I built for Unified, with a walkthrough you can click.</p><span class="go">See the systems</span></a>
-    <a class="tile t3" href="resume.html"><i aria-hidden="true"></i><h3>Resume</h3><p>One page, results first, ready to download.</p><span class="go">Open the resume</span></a>
+    <a class="tile t3" href="crm.html"><i aria-hidden="true"></i><h3>The CRM</h3><p>The member platform I built for Unified, with screens from the live system.</p><span class="go">See the CRM</span></a>
   </div>
 </section>
 
