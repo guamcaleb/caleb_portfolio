@@ -1,8 +1,8 @@
-/* Cloudflare Pages Function: POST /api/book
+/* POST /api/book, called from worker/index.js.
    The booking form posts here instead of straight to the email service.
    Every submission is checked before anything is forwarded to your inbox.
 
-   Optional settings, in Cloudflare Pages > Settings > Environment variables:
+   Optional settings, in Cloudflare: caleb-portfolio > Settings > Variables and Secrets:
      FORM_FORWARD_URL    The FormSubmit address to forward to. Use your private alias
                          (https://formsubmit.co/ajax/<random string>) so it is never in the code.
                          Defaults to the plain email address below.
@@ -32,7 +32,7 @@ function clean(v, max) {
 }
 function hasLink(v) { return /(https?:\/\/|www\.|\.[a-z]{2,}\/)/i.test(v); }
 
-export async function onRequestPost({ request, env }) {
+export async function handleBooking(request, env) {
   // 1. Only our own pages may post here
   const allowed = ORIGINS.concat(String(env.ALLOWED_ORIGINS || "").split(",").map(s => s.trim()).filter(Boolean));
   const origin = request.headers.get("Origin") || "";
@@ -137,8 +137,4 @@ export async function onRequestPost({ request, env }) {
     return json({ success: false, error: "forward" }, 502);
   }
   return json({ success: true });
-}
-
-export async function onRequest() {
-  return new Response("Method not allowed", { status: 405, headers: { "Allow": "POST" } });
 }
