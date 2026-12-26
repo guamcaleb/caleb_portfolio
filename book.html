@@ -83,6 +83,7 @@ html .bk-chk input:checked+span{border-color:#6B8DFF;background:rgba(107,141,255
 html .bk-chk input:focus-visible+span{outline:3px solid #6B8DFF;outline-offset:2px;}
 
 html .bk-sub{margin:16px 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#8A8D94;}
+html .bk-ts{margin-top:18px;}
 html .bk-other{display:none;margin-top:14px;max-width:340px;}
 html .bk-other.on{display:block;}
 html .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
@@ -309,6 +310,7 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
           </fieldset></div>
         </div>
         <div class="bk-hp" aria-hidden="true"><label>Leave this empty<input type="text" id="f-hp" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
+        <div id="ts" class="bk-ts"></div>
         <p class="bk-err" id="err" role="alert"></p>
         <div class="bk-nav"><button type="button" class="btn alt" data-back>Back</button><button type="button" class="btn" id="toread">Send and see where you stand</button></div>
       </section>
@@ -345,14 +347,11 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
 <script>
 (function(){
   "use strict";
-  /* FORM_ENDPOINT: where submissions are posted. This uses FormSubmit, which emails each one to you.
-       First time only: send one test submission from the live page, then click the confirm link FormSubmit emails you.
-       After confirming, FormSubmit emails you a random alias. Replace the address below with it, so your email is not in the page code.
-       To use Web3Forms or Formspree instead, change this URL, and put a Web3Forms key in ACCESS_KEY.
-       While FORM_ENDPOINT is empty, Send opens a prefilled email instead.
+  /* Submissions post to /api/book (functions/api/book.js), which checks them and forwards them to your inbox.
+     TURNSTILE_SITE_KEY: your Cloudflare Turnstile site key (public). Leave empty until you have created one.
      BOOKING_URL: a scheduling link. When set, a "Pick a time" button shows after sending. */
-  var FORM_ENDPOINT="https://formsubmit.co/ajax/caleb@unifiedguam.com";
-  var ACCESS_KEY="";
+  var ENDPOINT="/api/book";
+  var TURNSTILE_SITE_KEY="";
   var BOOKING_URL="";
   var TO="caleb@unifiedguam.com";
 
@@ -363,6 +362,16 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
   var progtxt=document.getElementById("progtxt");
   var progbar=document.getElementById("progbar");
   var cur=0;
+  var T0=Date.now();
+  var tsToken="",tsWidget=null;
+  function tsRender(){
+    if(!TURNSTILE_SITE_KEY||!window.turnstile||tsWidget!==null){return;}
+    tsWidget=window.turnstile.render("#ts",{sitekey:TURNSTILE_SITE_KEY,callback:function(t){tsToken=t;},"expired-callback":function(){tsToken="";},"error-callback":function(){tsToken="";}});
+  }
+  if(TURNSTILE_SITE_KEY){
+    window.onTurnstileLoad=tsRender;
+    var sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad";sc.async=true;sc.defer=true;document.head.appendChild(sc);
+  }
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var TEXT={
@@ -529,33 +538,37 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
     if(sending||sent){return;}
     if(val("f-hp")){sent=true;setStatus("ok","Sent.");return;}
     count("book-send");
-    if(!FORM_ENDPOINT){showFallback();return;}
     sending=true;
     setStatus("","Sending your answers to Caleb");
-    var text=build();
-    var subj="Gym inquiry: "+val("f-name")+(val("f-loc")?" ("+val("f-loc")+")":"");
+    var tries=0;
+    (function go(){
+      if(TURNSTILE_SITE_KEY&&!tsToken&&tries<24){tries++;setTimeout(go,250);return;}
+      post();
+    })();
+  }
+
+  function post(){
     var payload={
-      subject:subj,_subject:subj,
-      _template:"table",_captcha:"false",_honey:val("f-hp"),
-      from_name:"caleb-barretto.com",
-      replyto:val("f-email"),
       name:val("f-name"),email:val("f-email"),phone:val("f-phone"),
       location:val("f-loc"),software:softList(),members:val("f-members"),
       facility_sqft:val("f-sqft"),popular_membership_price:val("f-price"),ads:val("f-ads"),
-      goal:(chosen("goal")||{}).value||""
+      goal:(chosen("goal")||{}).value||"",
+      hp:val("f-hp"),elapsed:Date.now()-T0,turnstile:tsToken
     };
     scores().forEach(function(r){payload["audit_"+r.key]=LABEL[r.score]+": "+r.answer;});
     if(val("sentence")){payload.brand_sentence=val("sentence");}
-    payload.message=text;
-    if(ACCESS_KEY){payload.access_key=ACCESS_KEY;}
-    fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
-      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success===false||j.success==="false"){throw new Error("bad");}});})
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success!==true){throw new Error("bad");}});})
       .then(function(){
         sent=true;sending=false;
         setStatus("ok","Sent. Your answers are with me, and I will reply by email.");
         if(BOOKING_URL){document.getElementById("book-link").href=BOOKING_URL;document.getElementById("book-wrap").style.display="block";}
       })
-      .catch(function(){sending=false;showFallback();});
+      .catch(function(){
+        sending=false;
+        if(window.turnstile&&tsWidget!==null){try{window.turnstile.reset(tsWidget);tsToken="";}catch(e){}}
+        showFallback();
+      });
   }
 
   document.getElementById("copy").addEventListener("click",function(){
