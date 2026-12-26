@@ -84,6 +84,7 @@ html .bk-chk input:focus-visible+span{outline:3px solid #6B8DFF;outline-offset:2
 
 html .bk-sub{margin:16px 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#8A8D94;}
 html .bk-ts{margin-top:18px;}
+html.preview .bk-next,html.preview .bk-meta,html.preview .bk-grid>div:not(.bk-goal),html.preview .bk-ts{display:none;}
 html .bk-other{display:none;margin-top:14px;max-width:340px;}
 html .bk-other.on{display:block;}
 html .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
@@ -313,7 +314,7 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
               <option>Google</option>
               <option>Neither right now</option>
             </select></div>
-          <div class="full"><fieldset>
+          <div class="full bk-goal"><fieldset>
             <legend class="lb">Your immediate goal *</legend>
             <label class="opt"><input type="radio" name="goal" value="Reduce churn"><span>Reduce churn</span></label>
             <label class="opt"><input type="radio" name="goal" value="Improve acquisitions"><span>Improve acquisitions</span></label>
@@ -375,13 +376,24 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
   var progtxt=document.getElementById("progtxt");
   var progbar=document.getElementById("progbar");
   var cur=0;
+  /* book.html#preview is the portfolio version: only the goal is asked, and nothing is saved or sent. */
+  var PREVIEW=location.hash==="#preview";
+  if(PREVIEW){
+    document.documentElement.className+=" preview";
+    document.querySelector(".bk-top .seeking").innerHTML="<span>Preview</span>the audit I built for gym owners";
+    document.querySelector(".bk-top .lede").textContent="Answer as any gym you know. You will see what an owner sees: their weakest area, what it tends to cost and a first move for the week. Nothing you enter is saved or sent.";
+    document.querySelector('[data-step="5"] h2').textContent="One last question";
+    document.querySelector('[data-step="5"] .sub').textContent="A real owner also shares contact details, software, member count and price here. The goal decides which gap comes first.";
+    document.getElementById("toread").textContent="See the results";
+  }
+  window.addEventListener("hashchange",function(){location.reload();});
   var T0=Date.now();
   var tsToken="",tsWidget=null;
   function tsRender(){
     if(!TURNSTILE_SITE_KEY||!window.turnstile||tsWidget!==null){return;}
     tsWidget=window.turnstile.render("#ts",{sitekey:TURNSTILE_SITE_KEY,callback:function(t){tsToken=t;},"expired-callback":function(){tsToken="";},"error-callback":function(){tsToken="";}});
   }
-  if(TURNSTILE_SITE_KEY){
+  if(TURNSTILE_SITE_KEY&&!PREVIEW){
     window.onTurnstileLoad=tsRender;
     var sc=document.createElement("script");sc.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad";sc.async=true;sc.defer=true;document.head.appendChild(sc);
   }
@@ -506,7 +518,7 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
   function val(id){var el=document.getElementById(id);return el?el.value.trim():"";}
 
   function validateAbout(){
-    var ids=["f-name","f-email","f-phone","f-loc","f-members"];
+    var ids=PREVIEW?[]:["f-name","f-email","f-phone","f-loc","f-members"];
     var bad=null,msg="Please fill in the starred fields.";
     ids.forEach(function(id){
       var el=document.getElementById(id);
@@ -647,6 +659,7 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
   }
 
   function submit(){
+    if(PREVIEW){setStatus("","Preview only. Nothing was saved or sent.");return;}
     if(sending||sent){return;}
     if(val("f-hp")){sent=true;setStatus("ok","Sent.");return;}
     count("book-send");

@@ -309,6 +309,26 @@ html .af-more{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0;}
 html .af-more a{font-weight:500;font-size:16px;border:1px solid var(--edge-light);border-radius:999px;padding:9px 18px;color:var(--ink);text-decoration:none;}
 html .af-more a:hover{background:var(--ink);color:#fff;}
 }
+@media screen{
+html .af-plan ol{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid var(--edge-light);}
+html .af-plan li{display:grid;grid-template-columns:minmax(140px,240px) minmax(0,1fr);gap:6px 28px;padding:24px 0;border-bottom:1px solid var(--edge-light);}
+html .af-plan li>span{font-weight:500;font-size:17px;color:var(--cobalt-ink);padding-top:3px;}
+html .af-plan li h3{font-size:22px;letter-spacing:-.02em;margin:0 0 6px;color:var(--ink);}
+html .af-plan li p{margin:0;font-size:18px;line-height:1.5;color:var(--body-dark);max-width:38em;}
+html .af-tool{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;border-radius:28px;border:1px solid var(--edge-dark);padding:clamp(26px,4vw,44px);background:radial-gradient(70% 160% at 100% 0%,rgba(53,99,245,.34) 0%,rgba(53,99,245,0) 60%),var(--plate);}
+html .af-tool h3{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.03em;line-height:1.1;margin:0 0 10px;color:#F2F2EE;}
+html .af-tool p{margin:0;font-size:17px;line-height:1.5;color:#C9CCD2;max-width:36em;}
+html .af-tool .actions{margin:0;flex:none;}
+html .contact .ct-paths{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;margin-top:28px;}
+html .contact .ct-paths h3{font-size:24px;letter-spacing:-.02em;margin:0 0 8px;color:#F2F2EE;}
+html .contact .ct-paths p{margin:0 0 20px;font-size:17px;line-height:1.5;color:#CFCFC9;max-width:30em;}
+html .contact .ct-info{list-style:none;margin:40px 0 0;padding:24px 0 0;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-wrap:wrap;gap:18px 56px;font-size:17px;color:#F2F2EE;}
+html .contact .ct-info li{margin:0;}
+html .contact .ct-info span{display:block;font-size:14px;color:#A9ADB4;margin-bottom:3px;}
+html .contact .ct-info a{color:#F2F2EE;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35);}
+html .contact .contact-copy:has(.ct-paths){max-width:none;}
+}
+@media screen and (max-width:700px){html .af-plan li,html .contact .ct-paths{grid-template-columns:minmax(0,1fr);}html .af-tool{flex-direction:column;align-items:flex-start;}}
 @media screen and (max-width:900px){html .af-grid{grid-template-columns:minmax(0,1fr);}}
 @media screen{
 html .shot.scr img{filter:none;clip-path:none;border-radius:16px;border:1px solid var(--edge-dark);}
