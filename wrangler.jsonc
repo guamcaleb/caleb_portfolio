@@ -6,6 +6,8 @@
   "observability": { "enabled": true },
   // keep variables that were added in the Cloudflare dashboard
   "keep_vars": true,
+  // lets the booking form send email. Cloudflare only delivers to addresses you have verified.
+  "send_email": [{ "name": "EMAIL" }],
   "assets": {
     "directory": ".",
     "run_worker_first": ["/api/*"]

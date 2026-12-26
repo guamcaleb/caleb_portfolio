@@ -1,19 +1,21 @@
 /* POST /api/book, called from worker/index.js.
-   The booking form posts here instead of straight to the email service.
-   Every submission is checked before anything is forwarded to your inbox.
+   The booking form posts here. Every submission is checked, then emailed to you
+   through Cloudflare Email Service (the EMAIL binding in wrangler.jsonc).
 
-   Optional settings, in Cloudflare: caleb-portfolio > Settings > Variables and Secrets:
-     FORM_FORWARD_URL    The FormSubmit address to forward to. Use your private alias
-                         (https://formsubmit.co/ajax/<random string>) so it is never in the code.
-                         Defaults to the plain email address below.
-     TURNSTILE_SECRET    Cloudflare Turnstile secret key. When set, a valid Turnstile token is required.
-     ALLOWED_ORIGINS     Extra allowed origins, comma separated (for example a preview URL).
+   Set up once in Cloudflare, under Email Service:
+     1. Add this site's domain as a sending domain.
+     2. Add your inbox as a destination address and click the link it emails you.
+
+   Then in caleb-portfolio > Settings > Variables and Secrets:
+     AUDIT_TO            Required. The verified inbox that receives submissions.
+     TURNSTILE_SECRET    Optional. Turnstile secret key. When set, a valid Turnstile token is required.
+     ALLOWED_ORIGINS     Optional. Extra allowed origins, comma separated (for example a preview URL).
 */
 
-const DEFAULT_FORWARD = "https://formsubmit.co/ajax/caleb@unifiedguam.com";
+const FROM = { email: "audit@caleb-barretto.com", name: "Blind spot audit" };
 const ORIGINS = ["https://caleb-barretto.com", "https://www.caleb-barretto.com"];
 const MIN_SECONDS = 8;          // a person cannot answer four questions and a form faster than this
-const MAX_BODY = 20000;         // bytes
+const MAX_BODY = 20000;         // characters
 const AREAS = ["Brand message", "Customer journey", "Operations", "Numbers"];
 const GOALS = ["Reduce churn", "Improve acquisitions"];
 const MEMBERS = ["Not open yet", "Under 50", "50 to 100", "100 to 200", "200 to 400", "Over 400"];
@@ -84,9 +86,10 @@ export async function handleBooking(request, env) {
   const ads = clean(b.ads, 60);
   const goal = clean(b.goal, 40);
   const sentence = clean(b.brand_sentence, 240);
-  const audit = ["brand", "journey", "ops", "metrics"].map(k => [k, clean(b["audit_" + k], 220)]);
+  const audit = [["Brand message", "brand"], ["Customer journey", "journey"], ["Operations", "ops"], ["Numbers", "metrics"]]
+    .map(a => [a[0], clean(b["audit_" + a[1]], 220)]);
 
-  if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ success: false, error: "invalid" }, 400);
+  if (name.length < 2 || !/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email)) return json({ success: false, error: "invalid" }, 400);
   const digits = phone.replace(/\D/g, "");
   if (digits.length < 7 || digits.length > 15 || !/^[0-9+()\-.\s]+$/.test(phone)) return json({ success: false, error: "invalid" }, 400);
   if (location.length < 2 || !MEMBERS.includes(members) || !GOALS.includes(goal)) return json({ success: false, error: "invalid" }, 400);
@@ -113,28 +116,23 @@ export async function handleBooking(request, env) {
   if (start) lines.push("Told to start with: " + start);
   if (sentence) lines.push("", "Their message in one sentence: " + sentence);
 
-  const subject = "Gym inquiry: " + name + " (" + location + ")";
-  const out = {
-    _subject: subject, _template: "table", _captcha: "false", _replyto: email,
-    name: name, email: email, phone: phone, location: location, goal: goal, members: members,
-    message: lines.join("\n")
-  };
-
-  // 8. Forward to the inbox
+  // 8. Send it. Replying to the email goes straight to the gym owner.
+  // Failures show in Cloudflare under Observability. No personal details are logged.
+  if (!env.AUDIT_TO || !env.EMAIL) {
+    console.error("Audit email not sent: " + (env.AUDIT_TO ? "EMAIL binding" : "AUDIT_TO variable") + " is missing");
+    return json({ success: false, error: "setup" }, 502);
+  }
   try {
-    const r = await fetch(env.FORM_FORWARD_URL || DEFAULT_FORWARD, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json", "Accept": "application/json",
-        // the email service expects to see which website a form lives on
-        "Origin": origin, "Referer": origin + "/book.html"
-      },
-      body: JSON.stringify(out)
+    await env.EMAIL.send({
+      to: env.AUDIT_TO,
+      from: FROM,
+      replyTo: email,
+      subject: "Gym inquiry: " + name + " (" + location + ")",
+      text: lines.join("\n")
     });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok || j.success === false || j.success === "false") return json({ success: false, error: "forward" }, 502);
   } catch (e) {
-    return json({ success: false, error: "forward" }, 502);
+    console.error("Audit email failed: " + ((e && e.code) || "no code"));
+    return json({ success: false, error: "email" }, 502);
   }
   return json({ success: true });
 }
