@@ -82,6 +82,7 @@ html .bk-chk label:hover span{border-color:rgba(255,255,255,.4);}
 html .bk-chk input:checked+span{border-color:#6B8DFF;background:rgba(107,141,255,.16);color:#fff;}
 html .bk-chk input:focus-visible+span{outline:3px solid #6B8DFF;outline-offset:2px;}
 
+html .bk-sub{margin:16px 0 8px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#8A8D94;}
 html .bk-other{display:none;margin-top:14px;max-width:340px;}
 html .bk-other.on{display:block;}
 html .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
@@ -235,14 +236,32 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
           <div><label class="lb" for="f-phone">Contact number *</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
           <div><label class="lb" for="f-loc">Business location *</label><input type="text" id="f-loc" name="location" autocomplete="address-level2" placeholder="City and state or country" required></div>
           <div class="full"><span class="lb" id="soft-l">Software you currently use <em>(select all that apply)</em></span>
-            <div class="bk-chk" role="group" aria-labelledby="soft-l">
+            <p class="bk-sub" id="soft-g1">Gym management</p>
+            <div class="bk-chk" role="group" aria-labelledby="soft-l soft-g1">
               <label><input type="checkbox" name="software" value="Wodify"><span>Wodify</span></label>
-              <label><input type="checkbox" name="software" value="Mindbody"><span>Mindbody</span></label>
-              <label><input type="checkbox" name="software" value="Glofox"><span>Glofox</span></label>
               <label><input type="checkbox" name="software" value="PushPress"><span>PushPress</span></label>
               <label><input type="checkbox" name="software" value="Zen Planner"><span>Zen Planner</span></label>
+              <label><input type="checkbox" name="software" value="Gymdesk"><span>Gymdesk</span></label>
+              <label><input type="checkbox" name="software" value="Mindbody"><span>Mindbody</span></label>
+              <label><input type="checkbox" name="software" value="Glofox"><span>Glofox</span></label>
               <label><input type="checkbox" name="software" value="TeamUp"><span>TeamUp</span></label>
               <label><input type="checkbox" name="software" value="ABC Fitness"><span>ABC Fitness</span></label>
+              <label><input type="checkbox" name="software" value="Zenoti"><span>Zenoti</span></label>
+              <label><input type="checkbox" name="software" value="Mariana Tek"><span>Mariana Tek</span></label>
+              <label><input type="checkbox" name="software" value="WellnessLiving"><span>WellnessLiving</span></label>
+              <label><input type="checkbox" name="software" value="GymMaster"><span>GymMaster</span></label>
+              <label><input type="checkbox" name="software" value="Hapana"><span>Hapana</span></label>
+              <label><input type="checkbox" name="software" value="Gym Assistant"><span>Gym Assistant</span></label>
+            </div>
+            <p class="bk-sub" id="soft-g2">Marketing, CRM and messaging</p>
+            <div class="bk-chk" role="group" aria-labelledby="soft-l soft-g2">
+              <label><input type="checkbox" name="software" value="GoHighLevel"><span>GoHighLevel</span></label>
+              <label><input type="checkbox" name="software" value="ManyChat"><span>ManyChat</span></label>
+              <label><input type="checkbox" name="software" value="HubSpot"><span>HubSpot</span></label>
+              <label><input type="checkbox" name="software" value="Mailchimp"><span>Mailchimp</span></label>
+            </div>
+            <p class="bk-sub" id="soft-g3">Something else</p>
+            <div class="bk-chk" role="group" aria-labelledby="soft-l soft-g3">
               <label><input type="checkbox" name="software" value="Spreadsheets or paper"><span>Spreadsheets or paper</span></label>
               <label><input type="checkbox" name="software" value="Other" id="soft-other"><span>Other</span></label>
               <label><input type="checkbox" name="software" value="None"><span>None</span></label>
