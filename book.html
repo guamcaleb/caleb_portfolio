@@ -112,7 +112,11 @@ html .read .pill.s1{color:#E8C877;}
 html .read .pill.s0{color:#F4A294;}
 html .read p{margin:0;font-size:16px;line-height:1.5;color:#D3D5DA;}
 html .read-sum{font-size:clamp(18px,1.8vw,21px);color:#F2F2EE;margin:0 0 20px;max-width:30em;}
-html .bk-sent a.btn{display:inline-block;text-decoration:none;}
+html .bk-card a.btn{display:inline-block;text-decoration:none;}
+html .bk-status{margin:0 0 18px;font-size:16px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#D3D5DA;}
+html .bk-status.ok{border-color:rgba(143,217,176,.4);color:#BFEBD2;}
+html .bk-status.bad{border-color:rgba(244,162,148,.45);color:#F7C3B9;}
+html .bk-status:empty{display:none;}
 html .bk-copy{margin-top:18px;}
 html .bk-copy textarea{min-height:170px;font-family:var(--mono);font-size:13px;}
 
@@ -306,28 +310,20 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
         </div>
         <div class="bk-hp" aria-hidden="true"><label>Leave this empty<input type="text" id="f-hp" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <p class="bk-err" id="err" role="alert"></p>
-        <div class="bk-nav"><button type="button" class="btn alt" data-back>Back</button><button type="button" class="btn" id="toread">See where you stand</button></div>
+        <div class="bk-nav"><button type="button" class="btn alt" data-back>Back</button><button type="button" class="btn" id="toread">Send and see where you stand</button></div>
       </section>
 
-      <!-- 6 read + send -->
+      <!-- 6 sent + read -->
       <section class="step" data-step="6" data-key="read">
-        <h2 tabindex="-1">Here is what your answers say</h2>
+        <h2 tabindex="-1" id="read-h">Here is what your answers say</h2>
+        <p class="bk-status" id="status" role="status" aria-live="polite"></p>
         <p class="read-sum" id="readsum"></p>
         <ul class="read" id="read"></ul>
-        <p class="sub" style="margin-top:22px">If this looks right, send it to me. I will look at it before we talk, so the call goes straight to the gaps.</p>
-        <p class="bk-err" id="err2" role="alert"></p>
-        <div class="bk-nav"><button type="button" class="btn alt" data-back>Back</button><button type="button" class="btn" id="send">Send to Caleb</button></div>
-      </section>
-
-      <!-- 7 sent -->
-      <section class="step bk-sent" data-step="7" data-key="sent">
-        <h2 tabindex="-1" id="sent-h">Your answers are ready to send</h2>
-        <p class="sub" id="sent-p"></p>
-        <div id="book-wrap" style="display:none;margin-bottom:6px"><a class="btn" id="book-link" href="#" target="_blank" rel="noopener">Pick a time</a></div>
+        <div id="book-wrap" style="display:none;margin-top:22px"><a class="btn" id="book-link" href="#" target="_blank" rel="noopener">Pick a time</a></div>
         <div class="bk-copy" id="copybox" style="display:none">
-          <label class="lb" for="copyta">Your answers, in case your email app did not open</label>
+          <label class="lb" for="copyta">Your answers, so you can email them to me</label>
           <textarea id="copyta" readonly></textarea>
-          <div class="bk-nav"><button type="button" class="btn alt" id="copy">Copy answers</button><a class="btn alt" href="mailto:caleb@unifiedguam.com">Open a blank email</a></div>
+          <div class="bk-nav"><button type="button" class="btn alt" id="copy">Copy answers</button><a class="btn alt" id="mailto" href="mailto:caleb@unifiedguam.com">Open an email to Caleb</a></div>
         </div>
       </section>
     </form>
@@ -473,6 +469,7 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
       :solid===0?"None of the four is fully in place yet. That is a normal place to start, and it tells us where to begin."
       :solid+" of 4 are in place. The rest is where I would start.";
     show(5);
+    submit();
   });
 
   function softList(){
@@ -516,41 +513,29 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
 
   function count(name){try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:name,title:name,event:true});}}catch(e){}}
 
-  function done(mode){
-    var h=document.getElementById("sent-h"),p=document.getElementById("sent-p");
+  var sending=false,sent=false;
+  function setStatus(kind,msg){var el=document.getElementById("status");el.className="bk-status"+(kind?" "+kind:"");el.textContent=msg;}
+
+  function showFallback(){
     var text=build();
-    if(mode==="posted"){
-      h.textContent="Got it. Thank you.";
-      p.textContent="Your answers are with me. I will read them and reply by email.";
-    }else{
-      h.textContent="One more step: press send in your email app";
-      p.textContent="Your email app should have opened with your answers filled in and addressed to me. Press send there and it reaches me. If nothing opened, copy your answers below and email them to "+TO+".";
-      document.getElementById("copyta").value=text;
-      document.getElementById("copybox").style.display="block";
-    }
-    if(BOOKING_URL){
-      document.getElementById("book-link").href=BOOKING_URL;
-      document.getElementById("book-wrap").style.display="block";
-    }
-    show(6);
+    var subject="Gym inquiry: "+val("f-name")+(val("f-loc")?" ("+val("f-loc")+")":"");
+    document.getElementById("copyta").value=text;
+    document.getElementById("mailto").href="mailto:"+TO+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(text);
+    document.getElementById("copybox").style.display="block";
+    setStatus("bad","That did not go through automatically. Please email your answers to "+TO+" so they reach me. The button below fills the email in for you.");
   }
 
-  document.getElementById("send").addEventListener("click",function(){
-    var btn=this,err=document.getElementById("err2");
-    err.textContent="";
-    var text=build();
+  function submit(){
+    if(sending||sent){return;}
+    if(val("f-hp")){sent=true;setStatus("ok","Sent.");return;}
     count("book-send");
-    function viaMail(){
-      var subject="Gym inquiry: "+val("f-name")+(val("f-loc")?" ("+val("f-loc")+")":"");
-      window.location.href="mailto:"+TO+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(text);
-      done("mailto");
-    }
-    if(!FORM_ENDPOINT){viaMail();return;}
-    if(val("f-hp")){done("posted");return;}
-    btn.disabled=true;btn.textContent="Sending";
+    if(!FORM_ENDPOINT){showFallback();return;}
+    sending=true;
+    setStatus("","Sending your answers to Caleb");
+    var text=build();
+    var subj="Gym inquiry: "+val("f-name")+(val("f-loc")?" ("+val("f-loc")+")":"");
     var payload={
-      subject:"Gym inquiry: "+val("f-name")+(val("f-loc")?" ("+val("f-loc")+")":""),
-      _subject:"Gym inquiry: "+val("f-name")+(val("f-loc")?" ("+val("f-loc")+")":""),
+      subject:subj,_subject:subj,
       _template:"table",_captcha:"false",_honey:val("f-hp"),
       from_name:"caleb-barretto.com",
       replyto:val("f-email"),
@@ -564,10 +549,14 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
     payload.message=text;
     if(ACCESS_KEY){payload.access_key=ACCESS_KEY;}
     fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
-      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success===false){throw new Error("bad");}});})
-      .then(function(){done("posted");})
-      .catch(function(){btn.disabled=false;btn.textContent="Send to Caleb";viaMail();});
-  });
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success===false||j.success==="false"){throw new Error("bad");}});})
+      .then(function(){
+        sent=true;sending=false;
+        setStatus("ok","Sent. Your answers are with me, and I will reply by email.");
+        if(BOOKING_URL){document.getElementById("book-link").href=BOOKING_URL;document.getElementById("book-wrap").style.display="block";}
+      })
+      .catch(function(){sending=false;showFallback();});
+  }
 
   document.getElementById("copy").addEventListener("click",function(){
     var ta=document.getElementById("copyta"),b=this;
