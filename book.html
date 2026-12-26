@@ -330,13 +330,13 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
 <script>
 (function(){
   "use strict";
-  /* Set these when ready.
-     FORM_ENDPOINT: the form service URL that emails you each submission.
-       Web3Forms: "https://api.web3forms.com/submit" and put your access key in ACCESS_KEY.
-       Formspree: your form URL, and leave ACCESS_KEY empty.
+  /* FORM_ENDPOINT: where submissions are posted. This uses FormSubmit, which emails each one to you.
+       First time only: send one test submission from the live page, then click the confirm link FormSubmit emails you.
+       After confirming, FormSubmit emails you a random alias. Replace the address below with it, so your email is not in the page code.
+       To use Web3Forms or Formspree instead, change this URL, and put a Web3Forms key in ACCESS_KEY.
        While FORM_ENDPOINT is empty, Send opens a prefilled email instead.
      BOOKING_URL: a scheduling link. When set, a "Pick a time" button shows after sending. */
-  var FORM_ENDPOINT="";
+  var FORM_ENDPOINT="https://formsubmit.co/ajax/caleb@unifiedguam.com";
   var ACCESS_KEY="";
   var BOOKING_URL="";
   var TO="caleb@unifiedguam.com";
@@ -531,6 +531,8 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
     btn.disabled=true;btn.textContent="Sending";
     var payload={
       subject:"Gym inquiry: "+val("f-name")+(val("f-loc")?" ("+val("f-loc")+")":""),
+      _subject:"Gym inquiry: "+val("f-name")+(val("f-loc")?" ("+val("f-loc")+")":""),
+      _template:"table",_captcha:"false",_honey:val("f-hp"),
       from_name:"caleb-barretto.com",
       replyto:val("f-email"),
       name:val("f-name"),email:val("f-email"),phone:val("f-phone"),
