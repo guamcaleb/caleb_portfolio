@@ -14,6 +14,7 @@ const DEFAULT_FORWARD = "https://formsubmit.co/ajax/caleb@unifiedguam.com";
 const ORIGINS = ["https://caleb-barretto.com", "https://www.caleb-barretto.com"];
 const MIN_SECONDS = 8;          // a person cannot answer four questions and a form faster than this
 const MAX_BODY = 20000;         // bytes
+const AREAS = ["Brand message", "Customer journey", "Operations", "Numbers"];
 const GOALS = ["Reduce churn", "Improve acquisitions"];
 const MEMBERS = ["Not open yet", "Under 50", "50 to 100", "100 to 200", "200 to 400", "Over 400"];
 const SQFT = ["", "Under 1,500 sq ft", "1,500 to 3,000 sq ft", "3,000 to 5,000 sq ft", "5,000 to 8,000 sq ft", "8,000 to 12,000 sq ft", "Over 12,000 sq ft", "Not sure"];
@@ -78,7 +79,8 @@ export async function onRequestPost({ request, env }) {
   const software = clean(b.software, 300);
   const members = clean(b.members, 30);
   const sqft = clean(b.facility_sqft, 40);
-  const price = clean(b.popular_membership_price, 30);
+  const price = clean(b.popular_membership_price, 40).replace(/[<>]/g, "");
+  const start = AREAS.includes(b.start_here) ? b.start_here : "";
   const ads = clean(b.ads, 60);
   const goal = clean(b.goal, 40);
   const sentence = clean(b.brand_sentence, 240);
@@ -89,9 +91,8 @@ export async function onRequestPost({ request, env }) {
   if (digits.length < 7 || digits.length > 15 || !/^[0-9+()\-.\s]+$/.test(phone)) return json({ success: false, error: "invalid" }, 400);
   if (location.length < 2 || !MEMBERS.includes(members) || !GOALS.includes(goal)) return json({ success: false, error: "invalid" }, 400);
   if (!SQFT.includes(sqft) || !ADS.includes(ads)) return json({ success: false, error: "invalid" }, 400);
-  if (!/^[\d$.,\s]*$/.test(price)) return json({ success: false, error: "invalid" }, 400);
   // links in free text are the signature of spam
-  if ([name, location, sentence, software].some(hasLink)) return json({ success: false, error: "invalid" }, 400);
+  if ([name, location, sentence, software, price].concat(audit.map(a => a[1])).some(hasLink)) return json({ success: false, error: "invalid" }, 400);
 
   // 7. Build the email ourselves. Nothing from the browser is passed through as a control field.
   const lines = [
@@ -109,6 +110,7 @@ export async function onRequestPost({ request, env }) {
     "Audit"
   ];
   audit.forEach(a => lines.push("- " + a[0] + ": " + (a[1] || "Not answered")));
+  if (start) lines.push("Told to start with: " + start);
   if (sentence) lines.push("", "Their message in one sentence: " + sentence);
 
   const subject = "Gym inquiry: " + name + " (" + location + ")";
@@ -122,7 +124,11 @@ export async function onRequestPost({ request, env }) {
   try {
     const r = await fetch(env.FORM_FORWARD_URL || DEFAULT_FORWARD, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      headers: {
+        "Content-Type": "application/json", "Accept": "application/json",
+        // the email service expects to see which website a form lives on
+        "Origin": origin, "Referer": origin + "/book.html"
+      },
       body: JSON.stringify(out)
     });
     const j = await r.json().catch(() => ({}));

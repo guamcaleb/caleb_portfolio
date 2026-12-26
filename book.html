@@ -104,14 +104,25 @@ html .bk-card .btn.alt:hover{background:#1A1A1E;filter:none;}
 html .bk-card .btn[disabled]{opacity:.4;cursor:not-allowed;filter:none;}
 html .bk-err{margin:14px 0 0;font-size:15px;color:#F4A294;min-height:1.2em;}
 
-html .read{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:12px;}
-html .read li{display:grid;grid-template-columns:150px 1fr;gap:6px 20px;padding:18px 20px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.03);}
-html .read h3{margin:0;font-size:17px;letter-spacing:-.01em;color:#F2F2EE;line-height:1.25;}
-html .read .pill{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid currentColor;}
-html .read .pill.s2{color:#8FD9B0;}
-html .read .pill.s1{color:#E8C877;}
-html .read .pill.s0{color:#F4A294;}
-html .read p{margin:0;font-size:16px;line-height:1.5;color:#D3D5DA;}
+html .read{list-style:none;margin:0;padding:0;display:grid;gap:12px;}
+html .read li{padding:20px 22px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.03);}
+html .rd-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;}
+html .bk-card .rd-top h3{margin:0;font-size:18px;letter-spacing:-.01em;color:#F2F2EE;line-height:1.25;}
+html .tag{flex:none;font-size:13px;font-weight:600;line-height:1;padding:7px 12px;border-radius:99px;white-space:nowrap;}
+html .tag.s2{color:#8FD9B0;background:rgba(143,217,176,.12);}
+html .tag.s1{color:#E8C877;background:rgba(232,200,119,.12);}
+html .tag.s0{color:#F4A294;background:rgba(244,162,148,.12);}
+html .read p,html .rd-start p{margin:0;font-size:16px;line-height:1.55;color:#D3D5DA;}
+html .read details{margin-top:12px;border-top:1px solid rgba(255,255,255,.09);}
+html .read summary{cursor:pointer;padding:12px 0 0;font-size:15px;font-weight:500;color:#9DB3FF;}
+html .rd-dl{margin:14px 0 0;display:grid;gap:14px;}
+html .rd-dl dt{font-size:14px;font-weight:600;color:#F2F2EE;margin:0 0 3px;}
+html .rd-dl dd{margin:0;font-size:16px;line-height:1.55;color:#D3D5DA;}
+html .rd-start{padding:clamp(20px,3vw,30px);margin:0 0 28px;border-radius:22px;border:1px solid rgba(107,141,255,.45);background:rgba(107,141,255,.1);}
+html .bk-card .rd-start h3{margin:0 0 10px;font-size:clamp(21px,2.4vw,27px);letter-spacing:-.025em;line-height:1.15;color:#fff;}
+html .bk-card .rd-h{margin:0 0 14px;font-size:19px;letter-spacing:-.015em;color:#F2F2EE;}
+html .rd-notes{margin:16px 0 0;display:grid;gap:10px;}
+html .bk-card .rd-notes p{margin:0;font-size:16px;line-height:1.55;color:#D3D5DA;}
 html .read-sum{font-size:clamp(18px,1.8vw,21px);color:#F2F2EE;margin:0 0 20px;max-width:30em;}
 html .bk-card a.btn{display:inline-block;text-decoration:none;}
 html .bk-status{margin:0 0 18px;font-size:16px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#D3D5DA;}
@@ -132,7 +143,6 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
 
 @media (max-width:700px){
   html .bk-grid{grid-template-columns:1fr;}
-  html .read li{grid-template-columns:1fr;}
   html .opt span{font-size:16px;padding:15px 16px 15px 50px;}
   html .opt span::before{left:17px;}
   html .bk-card{border-radius:28px;}
@@ -320,7 +330,10 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
         <h2 tabindex="-1" id="read-h">Here is what your answers say</h2>
         <p class="bk-status" id="status" role="status" aria-live="polite"></p>
         <p class="read-sum" id="readsum"></p>
+        <div class="rd-start" id="start"></div>
+        <h3 class="rd-h" id="rest-h">The rest of your audit</h3>
         <ul class="read" id="read"></ul>
+        <div class="rd-notes" id="notes"></div>
         <div id="book-wrap" style="display:none;margin-top:22px"><a class="btn" id="book-link" href="#" target="_blank" rel="noopener">Pick a time</a></div>
         <div class="bk-copy" id="copybox" style="display:none">
           <label class="lb" for="copyta">Your answers, so you can email them to me</label>
@@ -374,29 +387,93 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
   }
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var TEXT={
-    brand:{
-      2:"You can say who your gym is for and what changes for them, in one sentence. Everything else sits on top of that.",
-      1:"You have a sense of it, but it is not sharp or written down. A new member probably hears a slightly different story depending on who they talk to.",
-      0:"Right now the message lives in your head or shifts day to day. When it is unclear, prospects fill the gap themselves, and price is usually what they fill it with."
-    },
-    journey:{
-      2:"You could hand the journey to a new coach and they could run it. That is what lets a gym grow without you in every conversation.",
-      1:"Part of it exists, usually the sales end. The stretch between a member's first month and their first renewal is where it tends to thin out.",
-      0:"The journey happens by habit, not by design. Members get a great experience when the right coach is on, and an average one when they are not."
-    },
-    ops:{
-      2:"Someone owns each step and leads get a fast reply. The system does not depend on your memory.",
-      1:"Some steps have an owner and others depend on whoever notices. Those are the spots where leads and members slip through.",
-      0:"Follow up depends on you remembering. When the gym gets busy, it is the first thing to slip."
-    },
-    metrics:{
-      2:"You track churn and conversion, so you can see what a change actually did.",
-      1:"You track one of the two, or track them loosely. Half a picture can point you in the wrong direction.",
-      0:"Without churn and conversion you are steering by feel. Both are quick to calculate once you know where to look."
-    }
+  /* One assessment per answer, in the same order as the options on the page.
+     read: what the answer says. cost: what it tends to cost. move: first step. sign: how they know it worked. */
+  var OUT={
+    brand:[
+      {read:"Your message is clear and your coaches repeat it. Prospects can tell whether they belong before they ever talk to you.",
+       cost:"The risk now is drift. Messages loosen as you add programs, coaches and offers.",
+       move:"Read your last nine posts. Count how many speak to the person in your sentence. Rework the ones that could have come from any gym.",
+       sign:"New leads describe your gym in words close to your own."},
+      {read:"You know who you serve, but the wording changes with whoever is talking. A prospect can hear three versions of your gym in one week.",
+       cost:"Mixed messages bring in mixed leads. Some join for a gym you are not running, and they are the first to leave.",
+       move:"Write one sentence: who you help, what they want, and how you get them there. Ask each coach to say it back without reading it.",
+       sign:"Your website, your bio and your coaches all give the same answer."},
+      {read:"You are telling people what you offer and when. They still have to work out whether it is for them.",
+       cost:"When gyms look alike, people compare price and distance. That puts pressure on your rates.",
+       move:"List the ten members you most enjoy coaching and the ten who spend the most. Whoever is on both lists is who your homepage should speak to.",
+       sign:"Your first line names a person and a result before it names a class."},
+      {read:"You have not put it into words yet, so every post, ad and intro talk starts from zero.",
+       cost:"Marketing takes longer and works less, because nothing you publish builds on the last thing.",
+       move:"Ask three long-time members why they joined and why they stayed. Write down their exact words. Your message is usually in there.",
+       sign:"You can finish this without stopping: we help this person get this result."}
+    ],
+    journey:[
+      {read:"Each step has an owner and a date. A new coach could pick up the plan and run it.",
+       cost:"A written plan still goes stale. The usual weak spot is after month three, once the welcome steps run out.",
+       move:"Pull up five members between months four and twelve. Check when someone last sat down with each of them about their goals.",
+       sign:"Every member has a goal conversation on the calendar in the next 90 days."},
+      {read:"You have a plan for getting people in. Once they join, their experience depends on which coach they get.",
+       cost:"Members leave quietly in the stretch where nobody is assigned to notice them.",
+       move:"Write down four contacts for every new member: day 1, day 7, day 30 and day 90. Put one name beside each.",
+       sign:"You can name who is responsible for any member who joined this month."},
+      {read:"The journey works because you are there to run it. You are the system.",
+       cost:"Service drops when you are sick, traveling or coaching a full day. It also caps how many members you can look after.",
+       move:"Think of the last person who joined. Write down everything you did for them in the first 30 days. That list is your first draft.",
+       sign:"You take a week off and new members get the same welcome."},
+      {read:"People join and go straight into training. Nobody has agreed what should happen next, or when.",
+       cost:"Members who do not see progress stop coming, and most will not tell you why.",
+       move:"Book a short check-in with five current members. Ask what they came for, measure where they are, and agree on the next step.",
+       sign:"Every new member leaves the first week with a goal, a starting number and a date to review it."}
+    ],
+    ops:[
+      {read:"Leads get a fast, consistent reply, and it does not depend on who is working.",
+       cost:"The leads who said not yet are often the ones a good system forgets.",
+       move:"Find everyone who came in for an intro in the last six months and did not join. Send each one a personal message asking if they still want help.",
+       sign:"Old leads show up on your intro calendar every month."},
+      {read:"Leads get answered, but speed depends on the day. A busy evening looks like silence from the other side.",
+       cost:"People who ask about a gym are often asking more than one. A slow reply gives the others a head start.",
+       move:"Set an automatic first reply that asks one question about their goal. Then name one person who takes over each day.",
+       sign:"Every lead hears back within minutes, and a person follows up the same day."},
+      {read:"Follow up sits on your list with everything else you do. When the gym gets busy, it waits.",
+       cost:"You have already paid for these leads with your time, your content or your ads. Each one you miss has to be replaced.",
+       move:"Put every open lead in one list today. Block 20 minutes a day to work through it, and contact each person more than once.",
+       sign:"You can open one list and see where every lead stands."},
+      {read:"You cannot see how many leads you are missing, so you cannot tell whether you need more of them.",
+       cost:"It is easy to spend on marketing when the real loss is in your inbox.",
+       move:"Go through last month's messages, missed calls and form entries. Count how many came in and how many got a reply.",
+       sign:"You know how many leads came in last week without having to look for them."}
+    ],
+    metrics:[
+      {read:"You watch both numbers monthly, so you can tell whether a change worked.",
+       cost:"Averages can hide the problem. Overall churn can look healthy while new members leave early.",
+       move:"Split churn by how long people had been members: under 90 days, 3 to 12 months, and over a year.",
+       sign:"You know which stage loses the most people, and one person is working on it."},
+      {read:"You have part of the picture. One number without the other can send you after the wrong problem.",
+       cost:"Good sales can hide poor retention for months, until new leads slow down.",
+       move:"Work out the missing number for last month. Churn is members who left divided by members at the start. Conversion is new members divided by new leads.",
+       sign:"Both numbers sit side by side, updated on the same day each month."},
+      {read:"You are running on feel and you know it. This is the quickest of the four to fix.",
+       cost:"Without a baseline, you cannot tell which of your efforts are paying off.",
+       move:"Write down four counts for last month: members at the start, members who left, new leads and new members. You can get both numbers from those.",
+       sign:"You can say last month's churn and conversion from memory."},
+      {read:"You have not been shown how to work these out. The math is simple once you have four counts.",
+       cost:"Decisions on price, staff and ads get made without knowing what a member is worth to you.",
+       move:"Churn is members who left divided by members at the start of the month. Conversion is new members divided by new leads. Try it on last month.",
+       sign:"You have one month written down, and a date set to do the next one."}
+    ]
   };
+  /* First moves for people who have not opened yet */
+  var OPENING={
+    brand:"Interview ten people you would love to coach. Ask what they have tried and why it did not last. Write your one sentence from their answers.",
+    journey:"Write the first 90 days before you sell the first membership: day 1, day 7, day 30 and day 90, with a name beside each.",
+    ops:"Set up one place for every lead before you announce anything. Decide who replies, how fast, and what the first message says.",
+    metrics:"Start a simple monthly sheet now with four counts: members at the start, members who left, new leads and new members."
+  };
+  var ORDER={"Reduce churn":["journey","metrics","brand","ops"],"Improve acquisitions":["ops","brand","metrics","journey"]};
   var LABEL={2:"In place",1:"Partly there",0:"A gap"};
+  function notOpen(){return val("f-members")==="Not open yet";}
+  function label(n){return n===0&&notOpen()?"To build":LABEL[n];}
 
   function show(i,quiet){
     cur=i;
@@ -451,32 +528,66 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
     ["brand","journey","ops","metrics"].forEach(function(k){
       var el=chosen(k);
       var sec=form.querySelector('[data-key="'+k+'"]');
-      out.push({key:k,area:sec.getAttribute("data-area"),score:el?parseInt(el.value,10):0,answer:el?el.nextElementSibling.textContent:""});
+      out.push({key:k,area:sec.getAttribute("data-area"),score:el?parseInt(el.value,10):0,pick:el?[].indexOf.call(form.querySelectorAll('input[name="'+k+'"]'),el):3,answer:el?el.nextElementSibling.textContent:""});
     });
     return out;
   }
 
+  function el(tag,text,cls){var n=document.createElement(tag);if(cls){n.className=cls;}if(text){n.textContent=text;}return n;}
+  function dl(rows){
+    var d=el("dl","","rd-dl");
+    rows.forEach(function(r){var w=el("div");w.appendChild(el("dt",r[0]));w.appendChild(el("dd",r[1]));d.appendChild(w);});
+    return d;
+  }
+  function moveFor(r){return notOpen()&&r.score<2?OPENING[r.key]:OUT[r.key][r.pick].move;}
+  /* Weakest area first. The goal they picked breaks a tie. */
+  function startWith(sc){
+    var order=ORDER[(chosen("goal")||{}).value]||ORDER["Reduce churn"];
+    return sc.slice().sort(function(a,b){return a.score-b.score||order.indexOf(a.key)-order.indexOf(b.key);})[0];
+  }
+  function monthly(){var m=val("f-price").replace(/,/g,"").match(/\d+(\.\d+)?/);var n=m?parseFloat(m[0]):0;return n>=20&&n<=1000?n:0;}
+
   document.getElementById("toread").addEventListener("click",function(){
     if(!validateAbout()){return;}
-    var sc=scores();
-    var list=document.getElementById("read");
-    list.innerHTML="";
-    var solid=0;
+    var sc=scores(),first=startWith(sc),goal=chosen("goal").value;
+    var solid=sc.filter(function(r){return r.score===2;}).length;
+    var o=OUT[first.key][first.pick];
+
+    document.getElementById("readsum").textContent=
+      notOpen()?"You have not opened yet, so read this as a build list. It is easier to put these in place before the doors open."
+      :solid===4?"All four are in place. From here it is about finding the next improvement."
+      :solid===0?"None of the four is fully in place yet. You do not have to fix them all at once, so start with one."
+      :solid+" of 4 "+(solid===1?"is":"are")+" in place. Here is where I would go next.";
+
+    var box=document.getElementById("start");box.innerHTML="";
+    box.appendChild(el("h3","Start with "+(first.key==="metrics"?"your numbers":first.key==="ops"?"your operations":first.key==="brand"?"your brand message":"your customer journey")));
+    box.appendChild(el("p",o.read));
+    box.appendChild(dl([
+      ["Why this one first",(solid===4?"Everything is in place, so this is the area closest to your goal, ":sc.filter(function(r){return r.score===first.score;}).length===1?"It is the weakest of your four answers, and it affects your goal, ":"Of your weakest areas, it is the one closest to your goal, ")+(goal==="Reduce churn"?"reducing churn":"improving acquisitions")+"."],
+      [first.score===2?"What to watch for":"What it tends to cost",o.cost],
+      ["Your first move this week",moveFor(first)],
+      ["How you know it is working",o.sign]
+    ]));
+
+    var list=document.getElementById("read");list.innerHTML="";
     sc.forEach(function(r){
-      if(r.score===2){solid++;}
-      var li=document.createElement("li");
-      var left=document.createElement("div");
-      var h=document.createElement("h3");h.textContent=r.area;
-      var pill=document.createElement("span");pill.className="pill s"+r.score;pill.textContent=LABEL[r.score];
-      left.appendChild(h);left.appendChild(pill);
-      var p=document.createElement("p");p.textContent=TEXT[r.key][r.score];
-      li.appendChild(left);li.appendChild(p);
-      list.appendChild(li);
+      if(r.key===first.key){return;}
+      var x=OUT[r.key][r.pick],li=el("li"),top=el("div","","rd-top");
+      top.appendChild(el("h3",r.area));
+      top.appendChild(el("span",label(r.score),"tag s"+r.score));
+      li.appendChild(top);
+      li.appendChild(el("p",x.read));
+      var d=el("details");
+      d.appendChild(el("summary",r.score===2?"How to build on it":"What to do about it"));
+      d.appendChild(dl([[r.score===2?"What to watch for":"What it tends to cost",x.cost],["First move",moveFor(r)],["How you know it is working",x.sign]]));
+      li.appendChild(d);list.appendChild(li);
     });
-    var sum=document.getElementById("readsum");
-    sum.textContent=solid===4?"You have all four in place. The conversation is about what to improve, not what is missing."
-      :solid===0?"None of the four is fully in place yet. That is a normal place to start, and it tells us where to begin."
-      :solid+" of 4 are in place. The rest is where I would start.";
+
+    var notes=document.getElementById("notes");notes.innerHTML="";
+    var by={};sc.forEach(function(r){by[r.key]=r.score;});
+    var p=monthly(),ads=val("f-ads");
+    if(p&&!notOpen()){notes.appendChild(el("p","Your price in context: at $"+p.toLocaleString("en-US")+" a month, ten members who stay three months longer are worth $"+Math.round(p*30).toLocaleString("en-US")+" in revenue."));}
+    if(ads&&ads!=="Neither right now"&&(by.ops<2||by.metrics<2)){notes.appendChild(el("p","You are paying for leads through ads. Get follow up and tracking steady before you raise that budget."));}
     show(5);
     submit();
   });
@@ -515,7 +626,8 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
     fields().forEach(function(f){L.push(f[0]+": "+(f[1]||"Not answered"));});
     L.push("");
     L.push("Audit ("+sc.filter(function(r){return r.score===2;}).length+" of 4 in place)");
-    sc.forEach(function(r){L.push("- "+r.area+" ["+LABEL[r.score]+"]: "+r.answer);});
+    sc.forEach(function(r){L.push("- "+r.area+" ["+label(r.score)+"]: "+r.answer);});
+    L.push("Told to start with: "+startWith(sc).area);
     if(val("sentence")){L.push("");L.push("Their message in one sentence: "+val("sentence"));}
     return L.join("\n");
   }
@@ -555,7 +667,8 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
       goal:(chosen("goal")||{}).value||"",
       hp:val("f-hp"),elapsed:Date.now()-T0,turnstile:tsToken
     };
-    scores().forEach(function(r){payload["audit_"+r.key]=LABEL[r.score]+": "+r.answer;});
+    scores().forEach(function(r){payload["audit_"+r.key]=label(r.score)+": "+r.answer;});
+    payload.start_here=startWith(scores()).area;
     if(val("sentence")){payload.brand_sentence=val("sentence");}
     fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success!==true){throw new Error("bad");}});})
