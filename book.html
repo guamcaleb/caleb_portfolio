@@ -57,10 +57,11 @@ html .opt input:checked+span::before{border-color:#6B8DFF;background:radial-grad
 html .opt input:focus-visible+span{outline:3px solid #6B8DFF;outline-offset:2px;}
 
 html .bk-try{margin-top:22px;}
-html .bk-card label.lb{display:block;font-size:14px;color:#B7BAC1;margin:0 0 7px;font-weight:500;}
-html .bk-card label.lb em{font-style:normal;color:#8A8D94;font-weight:400;}
+html .bk-card .lb{display:block;font-size:14px;color:#B7BAC1;margin:0 0 7px;font-weight:500;}
+html .bk-card .lb em{font-style:normal;color:#8A8D94;font-weight:400;}
 html .bk-card input[type=text],
 html .bk-card input[type=email],
+html .bk-card input[type=tel],
 html .bk-card select,
 html .bk-card textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;color:#F2F2EE;background:#0E0E10;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:13px 16px;color-scheme:dark;}
 html .bk-card textarea{min-height:96px;resize:vertical;line-height:1.45;}
@@ -81,6 +82,11 @@ html .bk-chk label:hover span{border-color:rgba(255,255,255,.4);}
 html .bk-chk input:checked+span{border-color:#6B8DFF;background:rgba(107,141,255,.16);color:#fff;}
 html .bk-chk input:focus-visible+span{outline:3px solid #6B8DFF;outline-offset:2px;}
 
+html .bk-other{display:none;margin-top:14px;max-width:340px;}
+html .bk-other.on{display:block;}
+html .bk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+html .bk-grid fieldset .opt{max-width:420px;}
+html .bk-grid legend.lb{margin-bottom:10px;}
 html .bk-help{margin:16px 0 0;border-radius:16px;border:1px solid rgba(255,255,255,.1);padding:4px 18px;}
 html .bk-help summary{cursor:pointer;padding:12px 0;font-size:15px;color:#B7BAC1;list-style:none;}
 html .bk-help summary::-webkit-details-marker{display:none;}
@@ -224,21 +230,28 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
         <h2 tabindex="-1">Tell me about your gym</h2>
         <p class="sub">So I can read your answers in context. Only the starred fields are required.</p>
         <div class="bk-grid">
-          <div><label class="lb" for="f-name">Your name *</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
+          <div><label class="lb" for="f-name">Name *</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
           <div><label class="lb" for="f-email">Email *</label><input type="email" id="f-email" name="email" autocomplete="email" required></div>
-          <div><label class="lb" for="f-gym">Gym name, or working name *</label><input type="text" id="f-gym" name="gym" required></div>
-          <div><label class="lb" for="f-loc">City and state or country *</label><input type="text" id="f-loc" name="location" autocomplete="address-level2" required></div>
-          <div><label class="lb" for="f-stage">Where are you today? *</label>
-            <select id="f-stage" name="stage" required>
-              <option value="">Choose one</option>
-              <option>Open, CrossFit affiliate</option>
-              <option>Open, other strength or fitness gym</option>
-              <option>Opening in the next 12 months</option>
-              <option>Thinking about opening</option>
-            </select></div>
-          <div><label class="lb" for="f-members">Active members *</label>
+          <div><label class="lb" for="f-phone">Contact number *</label><input type="tel" id="f-phone" name="phone" autocomplete="tel" inputmode="tel" required></div>
+          <div><label class="lb" for="f-loc">Business location *</label><input type="text" id="f-loc" name="location" autocomplete="address-level2" placeholder="City and state or country" required></div>
+          <div class="full"><span class="lb" id="soft-l">Software you currently use <em>(select all that apply)</em></span>
+            <div class="bk-chk" role="group" aria-labelledby="soft-l">
+              <label><input type="checkbox" name="software" value="Wodify"><span>Wodify</span></label>
+              <label><input type="checkbox" name="software" value="Mindbody"><span>Mindbody</span></label>
+              <label><input type="checkbox" name="software" value="Glofox"><span>Glofox</span></label>
+              <label><input type="checkbox" name="software" value="PushPress"><span>PushPress</span></label>
+              <label><input type="checkbox" name="software" value="Zen Planner"><span>Zen Planner</span></label>
+              <label><input type="checkbox" name="software" value="TeamUp"><span>TeamUp</span></label>
+              <label><input type="checkbox" name="software" value="ABC Fitness"><span>ABC Fitness</span></label>
+              <label><input type="checkbox" name="software" value="Spreadsheets or paper"><span>Spreadsheets or paper</span></label>
+              <label><input type="checkbox" name="software" value="Other" id="soft-other"><span>Other</span></label>
+              <label><input type="checkbox" name="software" value="None"><span>None</span></label>
+            </div>
+            <div id="soft-other-wrap" class="bk-other"><label class="lb" for="f-soft-other">Which one?</label><input type="text" id="f-soft-other" name="software_other"></div>
+          </div>
+          <div><label class="lb" for="f-members">How many members do you have? *</label>
             <select id="f-members" name="members" required>
-              <option value="">Choose one</option>
+              <option value="">Choose a range</option>
               <option>Not open yet</option>
               <option>Under 50</option>
               <option>50 to 100</option>
@@ -246,43 +259,33 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
               <option>200 to 400</option>
               <option>Over 400</option>
             </select></div>
-          <div><label class="lb" for="f-years">How long have you been open?</label>
-            <select id="f-years" name="years">
+          <div><label class="lb" for="f-sqft">Facility size</label>
+            <select id="f-sqft" name="sqft">
+              <option value="">Choose a range</option>
+              <option>Under 1,500 sq ft</option>
+              <option>1,500 to 3,000 sq ft</option>
+              <option>3,000 to 5,000 sq ft</option>
+              <option>5,000 to 8,000 sq ft</option>
+              <option>8,000 to 12,000 sq ft</option>
+              <option>Over 12,000 sq ft</option>
+              <option>Not sure</option>
+            </select></div>
+          <div><label class="lb" for="f-price">Most popular membership, price per month</label><input type="text" id="f-price" name="price" inputmode="decimal" placeholder="For example, $149"></div>
+          <div><label class="lb" for="f-ads">Do you run Meta or Google ads?</label>
+            <select id="f-ads" name="ads">
               <option value="">Choose one</option>
-              <option>Not open yet</option>
-              <option>Under 1 year</option>
-              <option>1 to 3 years</option>
-              <option>3 to 7 years</option>
-              <option>7 years or more</option>
+              <option>Both Meta and Google</option>
+              <option>Meta (Facebook and Instagram)</option>
+              <option>Google</option>
+              <option>Neither right now</option>
             </select></div>
-          <div><label class="lb" for="f-site">Website or Instagram <em>(optional)</em></label><input type="text" id="f-site" name="site" placeholder="@yourgym or yourgym.com"></div>
-          <div class="full"><span class="lb" id="stuck-l">Where do you feel most stuck?</span>
-            <div class="bk-chk" role="group" aria-labelledby="stuck-l">
-              <label><input type="checkbox" name="stuck" value="Getting leads"><span>Getting leads</span></label>
-              <label><input type="checkbox" name="stuck" value="Turning leads into members"><span>Turning leads into members</span></label>
-              <label><input type="checkbox" name="stuck" value="Keeping members"><span>Keeping members</span></label>
-              <label><input type="checkbox" name="stuck" value="Brand and message"><span>Brand and message</span></label>
-              <label><input type="checkbox" name="stuck" value="Systems and follow up"><span>Systems and follow up</span></label>
-              <label><input type="checkbox" name="stuck" value="Not sure yet"><span>Not sure yet</span></label>
-            </div></div>
-          <div><label class="lb" for="f-when">When do you want to start?</label>
-            <select id="f-when" name="when">
-              <option value="">Choose one</option>
-              <option>This month</option>
-              <option>In the next 3 months</option>
-              <option>Just exploring</option>
-            </select></div>
-          <div><label class="lb" for="f-invest">If it is the right fit, what range could you invest? <em>(optional)</em></label>
-            <select id="f-invest" name="invest">
-              <option value="">Prefer to discuss</option>
-              <option>Under $1,000</option>
-              <option>$1,000 to $3,000</option>
-              <option>$3,000 to $7,500</option>
-              <option>$7,500 or more</option>
-              <option>Not sure yet</option>
-            </select></div>
-          <div class="full"><label class="lb" for="f-goal">What would a good outcome look like twelve months from now? <em>(optional)</em></label><textarea id="f-goal" name="goal"></textarea></div>
+          <div class="full"><fieldset>
+            <legend class="lb">Your immediate goal *</legend>
+            <label class="opt"><input type="radio" name="goal" value="Reduce churn"><span>Reduce churn</span></label>
+            <label class="opt"><input type="radio" name="goal" value="Improve acquisitions"><span>Improve acquisitions</span></label>
+          </fieldset></div>
         </div>
+        <div class="bk-hp" aria-hidden="true"><label>Leave this empty<input type="text" id="f-hp" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
         <p class="bk-err" id="err" role="alert"></p>
         <div class="bk-nav"><button type="button" class="btn alt" data-back>Back</button><button type="button" class="btn" id="toread">See where you stand</button></div>
       </section>
@@ -328,10 +331,14 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
 (function(){
   "use strict";
   /* Set these when ready.
-     BOOKING_URL: a scheduling link. When set, a "Pick a time" button shows after sending.
-     FORM_ENDPOINT: a form service URL that accepts JSON. When empty, the form opens a prefilled email instead. */
-  var BOOKING_URL="";
+     FORM_ENDPOINT: the form service URL that emails you each submission.
+       Web3Forms: "https://api.web3forms.com/submit" and put your access key in ACCESS_KEY.
+       Formspree: your form URL, and leave ACCESS_KEY empty.
+       While FORM_ENDPOINT is empty, Send opens a prefilled email instead.
+     BOOKING_URL: a scheduling link. When set, a "Pick a time" button shows after sending. */
   var FORM_ENDPOINT="";
+  var ACCESS_KEY="";
+  var BOOKING_URL="";
   var TO="caleb@unifiedguam.com";
 
   var form=document.getElementById("bk");
@@ -398,16 +405,20 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
   function val(id){var el=document.getElementById(id);return el?el.value.trim():"";}
 
   function validateAbout(){
-    var ids=["f-name","f-email","f-gym","f-loc","f-stage","f-members"];
-    var bad=null;
+    var ids=["f-name","f-email","f-phone","f-loc","f-members"];
+    var bad=null,msg="Please fill in the starred fields.";
     ids.forEach(function(id){
       var el=document.getElementById(id);
-      var ok=el.value.trim()!==""&&(el.type!=="email"||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+      var v=el.value.trim();
+      var ok=v!=="";
+      if(ok&&el.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){ok=false;if(!bad){msg="That email address does not look right.";}}
+      if(ok&&el.type==="tel"&&v.replace(/\D/g,"").length<7){ok=false;if(!bad){msg="That phone number looks too short.";}}
       el.setAttribute("aria-invalid",ok?"false":"true");
       if(!ok&&!bad){bad=el;}
     });
+    if(!bad&&!chosen("goal")){bad=form.querySelector('input[name="goal"]');msg="Please choose your immediate goal.";}
     var err=document.getElementById("err");
-    if(bad){err.textContent=bad.type==="email"&&bad.value.trim()!==""?"That email address does not look right.":"Please fill in the starred fields.";bad.focus();return false;}
+    if(bad){err.textContent=msg;bad.focus();return false;}
     err.textContent="";return true;
   }
 
@@ -445,27 +456,40 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
     show(5);
   });
 
-  function stuckList(){return [].map.call(form.querySelectorAll('input[name="stuck"]:checked'),function(c){return c.value;}).join(", ");}
+  function softList(){
+    var out=[].map.call(form.querySelectorAll('input[name="software"]:checked'),function(c){
+      return c.value==="Other"&&val("f-soft-other")?"Other ("+val("f-soft-other")+")":c.value;
+    });
+    return out.join(", ");
+  }
+  document.getElementById("soft-other").addEventListener("change",function(){
+    document.getElementById("soft-other-wrap").classList.toggle("on",this.checked);
+  });
+
+  function fields(){
+    var g=chosen("goal");
+    return [
+      ["Name",val("f-name")],
+      ["Email",val("f-email")],
+      ["Contact number",val("f-phone")],
+      ["Business location",val("f-loc")],
+      ["Software they use",softList()],
+      ["Members",val("f-members")],
+      ["Facility size",val("f-sqft")],
+      ["Most popular membership (per month)",val("f-price")],
+      ["Runs Meta or Google ads",val("f-ads")],
+      ["Immediate goal",g?g.value:""]
+    ];
+  }
 
   function build(){
     var sc=scores();
     var L=[];
     L.push("Gym owner inquiry from caleb-barretto.com/book");
     L.push("");
-    L.push("Name: "+val("f-name"));
-    L.push("Email: "+val("f-email"));
-    L.push("Gym: "+val("f-gym"));
-    L.push("Location: "+val("f-loc"));
-    L.push("Stage: "+val("f-stage"));
-    L.push("Active members: "+val("f-members"));
-    if(val("f-years")){L.push("Years open: "+val("f-years"));}
-    if(val("f-site")){L.push("Website or Instagram: "+val("f-site"));}
-    if(stuckList()){L.push("Most stuck on: "+stuckList());}
-    if(val("f-when")){L.push("Wants to start: "+val("f-when"));}
-    if(val("f-invest")){L.push("Investment range: "+val("f-invest"));}
-    if(val("f-goal")){L.push("Good outcome in 12 months: "+val("f-goal"));}
+    fields().forEach(function(f){L.push(f[0]+": "+(f[1]||"Not answered"));});
     L.push("");
-    L.push("Self check ("+sc.filter(function(r){return r.score===2;}).length+" of 4 in place)");
+    L.push("Audit ("+sc.filter(function(r){return r.score===2;}).length+" of 4 in place)");
     sc.forEach(function(r){L.push("- "+r.area+" ["+LABEL[r.score]+"]: "+r.answer);});
     if(val("sentence")){L.push("");L.push("Their message in one sentence: "+val("sentence"));}
     return L.join("\n");
@@ -498,14 +522,29 @@ html .bk-fit{margin-top:28px;font-size:17px;color:var(--body-dark);max-width:38e
     var text=build();
     count("book-send");
     function viaMail(){
-      var subject="Gym call request: "+val("f-gym");
+      var subject="Gym inquiry: "+val("f-name")+(val("f-loc")?" ("+val("f-loc")+")":"");
       window.location.href="mailto:"+TO+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(text);
       done("mailto");
     }
     if(!FORM_ENDPOINT){viaMail();return;}
+    if(val("f-hp")){done("posted");return;}
     btn.disabled=true;btn.textContent="Sending";
-    fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({name:val("f-name"),email:val("f-email"),gym:val("f-gym"),message:text})})
-      .then(function(r){if(!r.ok){throw new Error("bad");}done("posted");})
+    var payload={
+      subject:"Gym inquiry: "+val("f-name")+(val("f-loc")?" ("+val("f-loc")+")":""),
+      from_name:"caleb-barretto.com",
+      replyto:val("f-email"),
+      name:val("f-name"),email:val("f-email"),phone:val("f-phone"),
+      location:val("f-loc"),software:softList(),members:val("f-members"),
+      facility_sqft:val("f-sqft"),popular_membership_price:val("f-price"),ads:val("f-ads"),
+      goal:(chosen("goal")||{}).value||""
+    };
+    scores().forEach(function(r){payload["audit_"+r.key]=LABEL[r.score]+": "+r.answer;});
+    if(val("sentence")){payload.brand_sentence=val("sentence");}
+    payload.message=text;
+    if(ACCESS_KEY){payload.access_key=ACCESS_KEY;}
+    fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){if(!r.ok||j.success===false){throw new Error("bad");}});})
+      .then(function(){done("posted");})
       .catch(function(){btn.disabled=false;btn.textContent="Send to Caleb";viaMail();});
   });
 
